@@ -1,0 +1,287 @@
+{
+  "_meta": {
+    "format": "decode-moflex-subtitles-v1",
+    "program_id": "0x00040000000AFC00",
+    "timing_origin": "y2r_movie_start_elapsed_ms",
+    "movie_count": 6,
+    "languages": ["en", "pt", "ja"]
+  },
+  "movies": {
+    "movie/inGame1.moflex": {
+      "duration_ms": 60400,
+      "cues": [
+        {
+          "start_ms": 11150,
+          "end_ms": 11870,
+          "speaker": "Researcher",
+          "ja": "逃げろ！",
+          "en": "Run!",
+          "pt": "Fujam!"
+        },
+        {
+          "start_ms": 11960,
+          "end_ms": 12450,
+          "speaker": "Researcher",
+          "ja": "早く！",
+          "en": "Hurry!",
+          "pt": "Rápido!"
+        },
+        {
+          "start_ms": 12640,
+          "end_ms": 13380,
+          "speaker": "Researcher",
+          "ja": "あっ、どうした！",
+          "en": "Ah, what happened!",
+          "pt": "Ah, o que aconteceu!"
+        },
+        {
+          "start_ms": 16600,
+          "end_ms": 17230,
+          "speaker": "Commander",
+          "ja": "何事だ",
+          "en": "What is going on?",
+          "pt": "O que está acontecendo?"
+        },
+        {
+          "start_ms": 21000,
+          "end_ms": 21600,
+          "speaker": "Operator",
+          "ja": "ダメです！",
+          "en": "It's no use!",
+          "pt": "Não dá!"
+        },
+        {
+          "start_ms": 21800,
+          "end_ms": 22300,
+          "speaker": "Commander",
+          "ja": "なっ",
+          "en": "What?!",
+          "pt": "Quê?!"
+        },
+        {
+          "start_ms": 22430,
+          "end_ms": 23360,
+          "speaker": "Operator",
+          "ja": "制御できません！",
+          "en": "I can't control it!",
+          "pt": "Não consigo controlar!"
+        },
+        {
+          "start_ms": 23700,
+          "end_ms": 24160,
+          "speaker": "Commander",
+          "ja": "これは…",
+          "en": "This is...",
+          "pt": "Isso é..."
+        },
+        {
+          "start_ms": 25800,
+          "end_ms": 26820,
+          "speaker": "",
+          "ja": "ぐっ…うあぁっ！",
+          "en": "Guh... uwaah!",
+          "pt": "Guh... uaaah!"
+        },
+        {
+          "start_ms": 27400,
+          "end_ms": 28750,
+          "speaker": "",
+          "ja": "うわぁっ！",
+          "en": "Uwaah!",
+          "pt": "Uaaah!"
+        },
+        {
+          "start_ms": 30140,
+          "end_ms": 32100,
+          "speaker": "Operator",
+          "ja": "きゃあああ！",
+          "en": "Kyaaaah!",
+          "pt": "Aaaah!"
+        },
+        {
+          "start_ms": 36440,
+          "end_ms": 37120,
+          "speaker": "Commander",
+          "ja": "ううっ…",
+          "en": "Ugh...",
+          "pt": "Argh..."
+        },
+        {
+          "start_ms": 38540,
+          "end_ms": 39300,
+          "speaker": "Commander",
+          "ja": "全員退避！",
+          "en": "Everyone, evacuate!",
+          "pt": "Todos, evacuem!"
+        },
+        {
+          "start_ms": 39940,
+          "end_ms": 41960,
+          "speaker": "Commander",
+          "ja": "この部屋を閉鎖しろ！",
+          "en": "Seal off this room!",
+          "pt": "Selem esta sala!"
+        }
+      ]
+    },
+    "movie/inGame2.moflex": {
+      "duration_ms": 56155,
+      "cues": []
+    },
+    "movie/inGame3.moflex": {
+      "duration_ms": 57425,
+      "cues": [
+        {
+          "start_ms": 5400,
+          "end_ms": 6250,
+          "speaker": "",
+          "ja": "はぁ…",
+          "en": "Phew...",
+          "pt": "Ufa..."
+        },
+        {
+          "start_ms": 6700,
+          "end_ms": 8500,
+          "speaker": "",
+          "ja": "これでめでたし、と。",
+          "en": "And happily ever after.",
+          "pt": "E pronto, final feliz."
+        },
+        {
+          "start_ms": 9250,
+          "end_ms": 9750,
+          "speaker": "",
+          "ja": "あれ？",
+          "en": "Huh?",
+          "pt": "Ué?"
+        },
+        {
+          "start_ms": 12550,
+          "end_ms": 13650,
+          "speaker": "",
+          "ja": "おかしいな…",
+          "en": "That's strange...",
+          "pt": "Que estranho..."
+        },
+        {
+          "start_ms": 14550,
+          "end_ms": 22600,
+          "speaker": "News Anchor",
+          "ja": "世界各地で起こる異常気象は、いまだに衰えることなく、依然その勢力を強め、甚大な被害を及ぼしています。",
+          "en": "The abnormal weather occurring around the world shows no signs of subsiding, continuing to gain strength and causing severe damage.",
+          "pt": "Os fenômenos climáticos anormais que ocorrem por todo o mundo ainda não dão sinais de enfraquecer, continuando a ganhar força e causando danos gravíssimos."
+        },
+        {
+          "start_ms": 23000,
+          "end_ms": 23400,
+          "speaker": "",
+          "ja": "はっ",
+          "en": "(gasps)",
+          "pt": "(ofega)"
+        },
+        {
+          "start_ms": 24700,
+          "end_ms": 26600,
+          "speaker": "",
+          "ja": "メール…誰から？",
+          "en": "An email... Who's it from?",
+          "pt": "Um e-mail... De quem será?"
+        },
+        {
+          "start_ms": 30850,
+          "end_ms": 31950,
+          "speaker": "",
+          "ja": "うぅっ…",
+          "en": "Ugh...!",
+          "pt": "Argh...!"
+        },
+        {
+          "start_ms": 32800,
+          "end_ms": 33500,
+          "speaker": "",
+          "ja": "うわっ！",
+          "en": "Whoa!",
+          "pt": "Ai!"
+        },
+        {
+          "start_ms": 33750,
+          "end_ms": 37800,
+          "speaker": "",
+          "ja": "うわぁぁぁっ！",
+          "en": "Aaaahhh!",
+          "pt": "Aaaahhh!"
+        }
+      ]
+    },
+    "movie/inGame4.moflex": {
+      "duration_ms": 50343,
+      "cues": []
+    },
+    "movie/inGame5.moflex": {
+      "duration_ms": 38934,
+      "cues": [
+        {
+          "start_ms": 6150,
+          "end_ms": 7250,
+          "speaker": "",
+          "ja": "もうこんなに？",
+          "en": "Already this much?",
+          "pt": "Já tudo isso?"
+        },
+        {
+          "start_ms": 8300,
+          "end_ms": 11000,
+          "speaker": "",
+          "ja": "思ったより時間の経過を許してしまったようね。",
+          "en": "It seems I've let more time pass than I expected.",
+          "pt": "Parece que deixei passar mais tempo do que eu esperava."
+        },
+        {
+          "start_ms": 16500,
+          "end_ms": 16850,
+          "speaker": "",
+          "ja": "あら。",
+          "en": "Oh?",
+          "pt": "Ora."
+        },
+        {
+          "start_ms": 17250,
+          "end_ms": 18100,
+          "speaker": "",
+          "ja": "もう次？",
+          "en": "The next one already?",
+          "pt": "Já é o próximo?"
+        },
+        {
+          "start_ms": 18700,
+          "end_ms": 19200,
+          "speaker": "",
+          "ja": "いいわ。",
+          "en": "Very well.",
+          "pt": "Pois bem."
+        },
+        {
+          "start_ms": 20100,
+          "end_ms": 23450,
+          "speaker": "",
+          "ja": "この世界は、まだまだ私を楽しませてくれそうね。",
+          "en": "This world looks like it will keep entertaining me for a while yet.",
+          "pt": "Parece que este mundo ainda vai me divertir bastante."
+        }
+      ]
+    },
+    "movie/op3d.moflex": {
+      "duration_ms": 89127,
+      "cues": [
+        {
+          "start_ms": 56600,
+          "end_ms": 57800,
+          "speaker": "",
+          "ja": "うわぁ…",
+          "en": "Whoa...",
+          "pt": "Uau..."
+        }
+      ]
+    }
+  }
+}

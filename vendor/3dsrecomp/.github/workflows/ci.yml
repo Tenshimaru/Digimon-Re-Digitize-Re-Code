@@ -1,0 +1,19 @@
+# builds and tests 3dsrecomp on linux and windows, w/ a C compiler around for the header layout test
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --all-features
+      - run: cargo test --release --all-features

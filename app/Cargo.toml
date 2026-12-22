@@ -1,0 +1,31 @@
+[package]
+name = "digimon-redigitize-recode"
+version = "0.2.33"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT"
+description = "Standalone native PC port and launcher for Digimon Re:Digitize Re:Code"
+
+[[bin]]
+name = "Digimon-Re-Digitize-Re-Code"
+path = "src/main.rs"
+
+[features]
+default = []
+static-recomp = []
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+zakuro = { path = "../vendor/zakuro/crates/zakuro" }
+zakuro-fs = { path = "../vendor/zakuro/crates/zakuro-fs" }
+
+[dev-dependencies]
+zakuro-fs = { path = "../vendor/zakuro/crates/zakuro-fs", features = ["testing"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "unwind"
+debug = 1

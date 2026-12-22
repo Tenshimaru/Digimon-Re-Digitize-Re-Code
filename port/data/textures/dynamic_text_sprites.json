@@ -1,0 +1,1196 @@
+{
+  "format": "recode-dynamic-text-sprites-v1",
+  "description": "Plain UI-font sprite atlases rendered dynamically at runtime via ab_glyph.",
+  "sprite_count": 15,
+  "sprites": [
+    {
+      "id": "keep_map_nameplates_56",
+      "hash_rows": "F0005D8C3DBCF486",
+      "pica_format": 11,
+      "native_size": [
+        256,
+        512
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "a4_grid_atlas",
+        "font": "condensed",
+        "pad_x": 2,
+        "pad_y": 1,
+        "min_x_scale": 0.62,
+        "cells": [
+          {
+            "box": [
+              1,
+              0,
+              80,
+              9
+            ],
+            "text": {
+              "en": "File City",
+              "pt": "Cidade Arquivo",
+              "es": "Ciudad Archivo"
+            }
+          },
+          {
+            "box": [
+              82,
+              0,
+              161,
+              9
+            ],
+            "text": {
+              "en": "Colosseum",
+              "pt": "Coliseu",
+              "es": "Coliseo"
+            }
+          },
+          {
+            "box": [
+              1,
+              11,
+              80,
+              20
+            ],
+            "text": {
+              "en": "Railroad Plains",
+              "pt": "Planícies Férreas",
+              "es": "Llanura Férrea"
+            }
+          },
+          {
+            "box": [
+              82,
+              11,
+              161,
+              20
+            ],
+            "text": {
+              "en": "Signpost Forest",
+              "pt": "Floresta dos Sinais",
+              "es": "Bosque Señal"
+            }
+          },
+          {
+            "box": [
+              1,
+              22,
+              80,
+              31
+            ],
+            "text": {
+              "en": "Submerged Ruins",
+              "pt": "Ruínas Submersas",
+              "es": "Ruinas Sumergidas"
+            }
+          },
+          {
+            "box": [
+              82,
+              22,
+              161,
+              31
+            ],
+            "text": {
+              "en": "Ancient Bone Swamp",
+              "pt": "Pântano dos Ossos",
+              "es": "Pantano Óseo"
+            }
+          },
+          {
+            "box": [
+              1,
+              33,
+              80,
+              42
+            ],
+            "text": {
+              "en": "Sewer Maze",
+              "pt": "Labirinto Esgoto",
+              "es": "Laberinto Cloaca"
+            }
+          },
+          {
+            "box": [
+              82,
+              33,
+              161,
+              42
+            ],
+            "text": {
+              "en": "Fluorescent Cave",
+              "pt": "Caverna Fluoresc.",
+              "es": "Cueva Fluoresc."
+            }
+          },
+          {
+            "box": [
+              1,
+              44,
+              80,
+              53
+            ],
+            "text": {
+              "en": "Gravel Wasteland",
+              "pt": "Deserto Cascalho",
+              "es": "Yermo de Grava"
+            }
+          },
+          {
+            "box": [
+              82,
+              44,
+              161,
+              53
+            ],
+            "text": {
+              "en": "Night Canyon",
+              "pt": "Cânion Noturno",
+              "es": "Cañón Nocturno"
+            }
+          },
+          {
+            "box": [
+              1,
+              55,
+              80,
+              64
+            ],
+            "text": {
+              "en": "Boncano Volcano",
+              "pt": "Vulcão Boncano",
+              "es": "Volcán Boncano"
+            }
+          },
+          {
+            "box": [
+              82,
+              55,
+              161,
+              64
+            ],
+            "text": {
+              "en": "Powdery Cliff",
+              "pt": "Penhasco Nevado",
+              "es": "Acantilado Nieve"
+            }
+          },
+          {
+            "box": [
+              1,
+              66,
+              80,
+              75
+            ],
+            "text": {
+              "en": "Binary Castle",
+              "pt": "Castelo Binário",
+              "es": "Castillo Binario"
+            }
+          },
+          {
+            "box": [
+              82,
+              66,
+              161,
+              75
+            ],
+            "text": {
+              "en": "Jijimon's House",
+              "pt": "Casa do Jijimon",
+              "es": "Casa de Jijimon"
+            }
+          },
+          {
+            "box": [
+              1,
+              77,
+              80,
+              86
+            ],
+            "text": {
+              "en": "Training Gym",
+              "pt": "Academia Treino",
+              "es": "Gimnasio"
+            }
+          },
+          {
+            "box": [
+              82,
+              77,
+              161,
+              86
+            ],
+            "text": {
+              "en": "Warehouse",
+              "pt": "Armazém",
+              "es": "Almacén"
+            }
+          },
+          {
+            "box": [
+              1,
+              88,
+              80,
+              97
+            ],
+            "text": {
+              "en": "Item Shop",
+              "pt": "Loja de Itens",
+              "es": "Tienda Objetos"
+            }
+          },
+          {
+            "box": [
+              82,
+              88,
+              161,
+              97
+            ],
+            "text": {
+              "en": "Restaurant",
+              "pt": "Restaurante",
+              "es": "Restaurante"
+            }
+          },
+          {
+            "box": [
+              1,
+              99,
+              80,
+              108
+            ],
+            "text": {
+              "en": "Ange Clinic",
+              "pt": "Clínica Ange",
+              "es": "Clínica Ange"
+            }
+          },
+          {
+            "box": [
+              82,
+              99,
+              161,
+              108
+            ],
+            "text": {
+              "en": "DoReMiFa Manor",
+              "pt": "Resid. DóRéMiFá",
+              "es": "Mansión DoReMiFa"
+            }
+          },
+          {
+            "box": [
+              1,
+              110,
+              80,
+              119
+            ],
+            "text": {
+              "en": "Meat Field",
+              "pt": "Campo de Carne",
+              "es": "Campo de Carne"
+            }
+          },
+          {
+            "box": [
+              82,
+              110,
+              161,
+              119
+            ],
+            "text": {
+              "en": "Birdra Transport",
+              "pt": "Transp. Birdra",
+              "es": "Transp. Birdra"
+            }
+          },
+          {
+            "box": [
+              1,
+              121,
+              80,
+              130
+            ],
+            "text": {
+              "en": "DigiTrade",
+              "pt": "DigiTroca",
+              "es": "DigiTrueque"
+            }
+          },
+          {
+            "box": [
+              82,
+              121,
+              161,
+              130
+            ],
+            "text": {
+              "en": "Accessory Shop",
+              "pt": "Loja Acessórios",
+              "es": "Tienda Accesorios"
+            }
+          },
+          {
+            "box": [
+              1,
+              132,
+              80,
+              141
+            ],
+            "text": {
+              "en": "DigiMemory Charge",
+              "pt": "Carga DigiMemory",
+              "es": "Carga DigiMemory"
+            }
+          },
+          {
+            "box": [
+              82,
+              132,
+              161,
+              141
+            ],
+            "text": {
+              "en": "Secret Shop",
+              "pt": "Loja Secreta",
+              "es": "Tienda Secreta"
+            }
+          },
+          {
+            "box": [
+              1,
+              143,
+              80,
+              152
+            ],
+            "text": {
+              "en": "File Island Guide",
+              "pt": "Guia da Ilha",
+              "es": "Guía de la Isla"
+            }
+          },
+          {
+            "box": [
+              82,
+              143,
+              161,
+              152
+            ],
+            "text": {
+              "en": "Warp Device",
+              "pt": "Teletransporte",
+              "es": "Teletransporte"
+            }
+          },
+          {
+            "box": [
+              1,
+              154,
+              80,
+              163
+            ],
+            "text": {
+              "en": "1F",
+              "pt": "1F",
+              "es": "1F"
+            }
+          },
+          {
+            "box": [
+              82,
+              154,
+              161,
+              163
+            ],
+            "text": {
+              "en": "10F",
+              "pt": "10F",
+              "es": "10F"
+            }
+          },
+          {
+            "box": [
+              1,
+              165,
+              80,
+              174
+            ],
+            "text": {
+              "en": "20F",
+              "pt": "20F",
+              "es": "20F"
+            }
+          },
+          {
+            "box": [
+              82,
+              165,
+              161,
+              174
+            ],
+            "text": {
+              "en": "30F",
+              "pt": "30F",
+              "es": "30F"
+            }
+          },
+          {
+            "box": [
+              1,
+              176,
+              80,
+              185
+            ],
+            "text": {
+              "en": "40F",
+              "pt": "40F",
+              "es": "40F"
+            }
+          },
+          {
+            "box": [
+              82,
+              176,
+              161,
+              185
+            ],
+            "text": {
+              "en": "Battle Desk",
+              "pt": "Balcão Batalha",
+              "es": "Recepción Batalla"
+            }
+          },
+          {
+            "box": [
+              1,
+              187,
+              80,
+              196
+            ],
+            "text": {
+              "en": "News Log",
+              "pt": "Reg. Notícias",
+              "es": "Reg. Noticias"
+            }
+          },
+          {
+            "box": [
+              82,
+              187,
+              161,
+              196
+            ],
+            "text": {
+              "en": "Digital Storage",
+              "pt": "Armaz. Digital",
+              "es": "Almacén Digital"
+            }
+          },
+          {
+            "box": [
+              1,
+              198,
+              80,
+              207
+            ],
+            "text": {
+              "en": "King Scumon",
+              "pt": "Rei Scumon",
+              "es": "Rey Scumon"
+            }
+          },
+          {
+            "box": [
+              82,
+              198,
+              161,
+              207
+            ],
+            "text": {
+              "en": "Treasure Shop",
+              "pt": "Caça-Tesouros",
+              "es": "Caza-Tesoros"
+            }
+          },
+          {
+            "box": [
+              1,
+              209,
+              80,
+              218
+            ],
+            "text": {
+              "en": "Card Collector",
+              "pt": "Colec. Cartas",
+              "es": "Colec. Cartas"
+            }
+          },
+          {
+            "box": [
+              82,
+              209,
+              161,
+              218
+            ],
+            "text": {
+              "en": "Card Shop",
+              "pt": "Loja de Cartas",
+              "es": "Tienda Cartas"
+            }
+          },
+          {
+            "box": [
+              1,
+              220,
+              80,
+              229
+            ],
+            "text": {
+              "en": "Fortune Teller",
+              "pt": "Vidente",
+              "es": "Adivina"
+            }
+          },
+          {
+            "box": [
+              82,
+              220,
+              161,
+              229
+            ],
+            "text": {
+              "en": "Rapid Time Switch",
+              "pt": "Chave Rápida",
+              "es": "Switch Rápido"
+            }
+          },
+          {
+            "box": [
+              1,
+              231,
+              80,
+              240
+            ],
+            "text": {
+              "en": "Calm Time Switch",
+              "pt": "Chave Calma",
+              "es": "Switch Calmo"
+            }
+          },
+          {
+            "box": [
+              82,
+              231,
+              161,
+              240
+            ],
+            "text": {
+              "en": "Ranking Desk",
+              "pt": "Balcão Ranking",
+              "es": "Recepción Ranking"
+            }
+          },
+          {
+            "box": [
+              1,
+              242,
+              80,
+              251
+            ],
+            "text": {
+              "en": "Jureidake Lookout",
+              "pt": "Mirante Jurei",
+              "es": "Mirador Jurei"
+            }
+          },
+          {
+            "box": [
+              82,
+              242,
+              161,
+              251
+            ],
+            "text": {
+              "en": "Train Garage",
+              "pt": "Garagem de Trem",
+              "es": "Cochera de Tren"
+            }
+          },
+          {
+            "box": [
+              1,
+              253,
+              80,
+              262
+            ],
+            "text": {
+              "en": "Whamon",
+              "pt": "Whamon",
+              "es": "Whamon"
+            }
+          },
+          {
+            "box": [
+              82,
+              253,
+              161,
+              262
+            ],
+            "text": {
+              "en": "Clock Tower",
+              "pt": "Torre Relógio",
+              "es": "Torre del Reloj"
+            }
+          },
+          {
+            "box": [
+              1,
+              264,
+              80,
+              273
+            ],
+            "text": {
+              "en": "Sunken Ice Tanker",
+              "pt": "Navio no Gelo",
+              "es": "Buque Hundido"
+            }
+          },
+          {
+            "box": [
+              82,
+              264,
+              161,
+              273
+            ],
+            "text": {
+              "en": "Infinity Mountain",
+              "pt": "Montanha Infinita",
+              "es": "Montaña Infinita"
+            }
+          },
+          {
+            "box": [
+              1,
+              275,
+              80,
+              284
+            ],
+            "text": {
+              "en": "Dark Area",
+              "pt": "Área Sombria",
+              "es": "Área Oscura"
+            }
+          },
+          {
+            "box": [
+              82,
+              275,
+              161,
+              284
+            ],
+            "text": {
+              "en": "Parrot Carrier",
+              "pt": "Portador Parrot",
+              "es": "Portador Parrot"
+            }
+          },
+          {
+            "box": [
+              1,
+              286,
+              80,
+              295
+            ],
+            "text": {
+              "en": "Master Bar",
+              "pt": "Master Bar",
+              "es": "Master Bar"
+            }
+          },
+          {
+            "box": [
+              82,
+              286,
+              161,
+              295
+            ],
+            "text": {
+              "en": "Floor Terminal",
+              "pt": "Terminal Andar",
+              "es": "Terminal Piso"
+            }
+          },
+          {
+            "box": [
+              1,
+              297,
+              80,
+              306
+            ],
+            "text": {
+              "en": "Info Terminal",
+              "pt": "Terminal Info",
+              "es": "Terminal Info"
+            }
+          },
+          {
+            "box": [
+              82,
+              297,
+              161,
+              306
+            ],
+            "text": {
+              "en": "Wizarmon",
+              "pt": "Wizarmon",
+              "es": "Wizarmon"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "keep_care_menu_5",
+      "hash_rows": "843423CC763C8201",
+      "pica_format": 11,
+      "native_size": [
+        32,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "a4_grid_atlas",
+        "font": "condensed",
+        "pad_x": 1,
+        "pad_y": 1,
+        "min_x_scale": 0.58,
+        "keep_boxes_1x": [
+          [
+            0,
+            0,
+            32,
+            20
+          ]
+        ],
+        "cells": [
+          {
+            "box": [
+              1,
+              20,
+              30,
+              27
+            ],
+            "text": {
+              "en": "ITEMS",
+              "pt": "ITENS",
+              "es": "OBJETOS"
+            }
+          },
+          {
+            "box": [
+              1,
+              29,
+              30,
+              36
+            ],
+            "text": {
+              "en": "PRAISE",
+              "pt": "ELOGIAR",
+              "es": "ELOGIAR"
+            }
+          },
+          {
+            "box": [
+              1,
+              38,
+              30,
+              45
+            ],
+            "text": {
+              "en": "SCOLD",
+              "pt": "BRONCA",
+              "es": "REÑIR"
+            }
+          },
+          {
+            "box": [
+              1,
+              47,
+              30,
+              54
+            ],
+            "text": {
+              "en": "SLEEP",
+              "pt": "DORMIR",
+              "es": "DORMIR"
+            }
+          },
+          {
+            "box": [
+              1,
+              56,
+              30,
+              63
+            ],
+            "text": {
+              "en": "DIGIVICE",
+              "pt": "DIGIVICE",
+              "es": "DIGIVICE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "area_map_read_error",
+      "hash_rows": "6367C076AEC6D3B3",
+      "pica_format": 9,
+      "native_size": [
+        256,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "la_outlined_overlay",
+        "box": [
+          6,
+          26,
+          204,
+          60
+        ],
+        "font": "ui",
+        "align": "center",
+        "fill_lum": 20,
+        "stroke_lum": 242,
+        "stroke_px": 5,
+        "text": {
+          "en": "DIGIVICE READ ERROR!\nUnable to obtain this map data.",
+          "pt": "ERRO DE LEITURA DO DIGIVICE!\nImpossível obter dados deste mapa.",
+          "es": "¡ERROR DE LECTURA DIGIVICE!\nNo se pueden obtener datos del mapa."
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_00_protagonist",
+      "hash_rows": "DDA7AD694554013F",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          125,
+          38
+        ],
+        "role": {
+          "en": "Protagonist",
+          "pt": "Protagonista",
+          "es": "Protagonista"
+        },
+        "actor": {
+          "en": "Ryoko Shiraishi",
+          "pt": "Ryoko Shiraishi",
+          "es": "Ryoko Shiraishi"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_01_nikolai",
+      "hash_rows": "75CDD197CEE4FB61",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          104,
+          38
+        ],
+        "role": {
+          "en": "Nikolai Petrov",
+          "pt": "Nikolai Petrov",
+          "es": "Nikolai Petrov"
+        },
+        "actor": {
+          "en": "Satoshi Hino",
+          "pt": "Satoshi Hino",
+          "es": "Satoshi Hino"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_02_akiho",
+      "hash_rows": "BB2F9E4C805BB6F0",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          125,
+          39
+        ],
+        "role": {
+          "en": "Akiho Rindo",
+          "pt": "Akiho Rindo",
+          "es": "Akiho Rindo"
+        },
+        "actor": {
+          "en": "Satomi Sato",
+          "pt": "Satomi Sato",
+          "es": "Satomi Sato"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_03_mirei",
+      "hash_rows": "D196F519E2F7C551",
+      "pica_format": 4,
+      "native_size": [
+        256,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          146,
+          38
+        ],
+        "role": {
+          "en": "Mirei Mikagura",
+          "pt": "Mirei Mikagura",
+          "es": "Mirei Mikagura"
+        },
+        "actor": {
+          "en": "Miyuki Sawashiro",
+          "pt": "Miyuki Sawashiro",
+          "es": "Miyuki Sawashiro"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_04_yuuya",
+      "hash_rows": "773E9A0EBA8A1F2F",
+      "pica_format": 4,
+      "native_size": [
+        256,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          146,
+          38
+        ],
+        "role": {
+          "en": "Yuuya Kuga",
+          "pt": "Yuuya Kuga",
+          "es": "Yuuya Kuga"
+        },
+        "actor": {
+          "en": "Yuki Kaida",
+          "pt": "Yuki Kaida",
+          "es": "Yuki Kaida"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_05_petrov",
+      "hash_rows": "F5FFB7763C7DD7EA",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          125,
+          37
+        ],
+        "role": {
+          "en": "Dr. Petrov",
+          "pt": "Dr. Petrov",
+          "es": "Dr. Petrov"
+        },
+        "actor": {
+          "en": "Takaya Kuroda",
+          "pt": "Takaya Kuroda",
+          "es": "Takaya Kuroda"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_06_lili",
+      "hash_rows": "1F97D2A406E463AC",
+      "pica_format": 4,
+      "native_size": [
+        256,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          147,
+          37
+        ],
+        "role": {
+          "en": "Lili",
+          "pt": "Lili",
+          "es": "Lili"
+        },
+        "actor": {
+          "en": "Ami Koshimizu",
+          "pt": "Ami Koshimizu",
+          "es": "Ami Koshimizu"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_07_sebastian",
+      "hash_rows": "D3A7DD2329D7CD1A",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          125,
+          37
+        ],
+        "role": {
+          "en": "Sebastian",
+          "pt": "Sebastian",
+          "es": "Sebastian"
+        },
+        "actor": {
+          "en": "Hirohiko Kakegawa",
+          "pt": "Hirohiko Kakegawa",
+          "es": "Hirohiko Kakegawa"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_10_rina",
+      "hash_rows": "28C1EABFB871522C",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "role_actor",
+        "logical_size": [
+          125,
+          38
+        ],
+        "role": {
+          "en": "Rina Shinomiya",
+          "pt": "Rina Shinomiya",
+          "es": "Rina Shinomiya"
+        },
+        "actor": {
+          "en": "Haruka Tomatsu",
+          "pt": "Haruka Tomatsu",
+          "es": "Haruka Tomatsu"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_08_group1",
+      "hash_rows": "228D2D2F4645BA89",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "cast_list",
+        "logical_size": [
+          97,
+          95
+        ],
+        "text": {
+          "en": "Keiichiro Yamamoto\nAi Bandoh\nKozue Kamada\nMachiko Kawana\nHiroshi Okamoto",
+          "pt": "Keiichiro Yamamoto\nAi Bandoh\nKozue Kamada\nMachiko Kawana\nHiroshi Okamoto",
+          "es": "Keiichiro Yamamoto\nAi Bandoh\nKozue Kamada\nMachiko Kawana\nHiroshi Okamoto"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_09_group2",
+      "hash_rows": "2E8E1F225A81BA06",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "cast_list",
+        "logical_size": [
+          98,
+          95
+        ],
+        "text": {
+          "en": "Hiromu Miyazaki\nUmeka Shoji\nKenji Akabane\nYuka Saito\nMadoka Yamanaka",
+          "pt": "Hiromu Miyazaki\nUmeka Shoji\nKenji Akabane\nYuka Saito\nMadoka Yamanaka",
+          "es": "Hiromu Miyazaki\nUmeka Shoji\nKenji Akabane\nYuka Saito\nMadoka Yamanaka"
+        }
+      }
+    },
+    {
+      "id": "endroll_cast_11_group3",
+      "hash_rows": "7C4E1D95B18F5718",
+      "pica_format": 4,
+      "native_size": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "recipe": {
+        "kind": "endroll_card",
+        "subkind": "cast_list",
+        "logical_size": [
+          98,
+          77
+        ],
+        "text": {
+          "en": "Sota Arai\nRyohei Arai\nKota Nemoto\nKeiji Hirai",
+          "pt": "Sota Arai\nRyohei Arai\nKota Nemoto\nKeiji Hirai",
+          "es": "Sota Arai\nRyohei Arai\nKota Nemoto\nKeiji Hirai"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "format": "decode-utf8-override-v1",
+    "program_id": "0x00040000000AFC00",
+    "hook_address": "0x0031C07C",
+    "guest_ring_buffer": "0x00558500..0x00558FF0",
+    "entry_count": 17,
+    "locale": "pt-BR / en (sample)"
+  },
+  "0xb45bdc132206fdea#5010": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.22",
+    "text_id": 5010,
+    "fnv1a64_utf16_hex": "0xb45bdc132206fdea",
+    "jp_text": "セーブデータをチェックしています……",
+    "text": "Verificando dados de gravação... / Checking save data..."
+  },
+  "0xb45bdc132206fdea#5020": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.22",
+    "text_id": 5020,
+    "fnv1a64_utf16_hex": "0xb45bdc132206fdea",
+    "jp_text": "セーブデータをチェックしています……",
+    "text": "Verificando dados de gravação... / Checking save data..."
+  },
+  "0x7964c16135a8f955#5021": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.22",
+    "text_id": 5021,
+    "fnv1a64_utf16_hex": "0x7964c16135a8f955",
+    "jp_text": "セーブデータをフォーマットしています",
+    "text": "Formatando dados de gravação... / Formatting save data..."
+  },
+  "0x27a8cb8b70144a28#10108": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.22",
+    "text_id": 10108,
+    "fnv1a64_utf16_hex": "0x27a8cb8b70144a28",
+    "jp_text": "新しいセーブデータ",
+    "text": "Nova gravação / New Save Data"
+  },
+  "0xed9063c74c47b8c1#2610": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 2610,
+    "fnv1a64_utf16_hex": "0xed9063c74c47b8c1",
+    "jp_text": "はじめから",
+    "text": "Novo Jogo / New Game"
+  },
+  "0x6e4e92f13727c8a3#2611": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 2611,
+    "fnv1a64_utf16_hex": "0x6e4e92f13727c8a3",
+    "jp_text": "つづきから",
+    "text": "Continuar / Continue"
+  },
+  "0x058ca3914a08bffc#2613": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 2613,
+    "fnv1a64_utf16_hex": "0x058ca3914a08bffc",
+    "jp_text": "つよくてはじめから",
+    "text": "Novo Jogo+ / New Game+"
+  },
+  "0x6cbb3fd2d2f69284#2621": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 2621,
+    "fnv1a64_utf16_hex": "0x6cbb3fd2d2f69284",
+    "jp_text": "セーブデータを選択<r2_せんたく>して続<r1_つづ>きから遊<r1_あそ>びます",
+    "text": "Selecione uma gravação para continuar a aventura."
+  },
+  "0xcbcd8bb32765a8ce#821": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 821,
+    "fnv1a64_utf16_hex": "0xcbcd8bb32765a8ce",
+    "jp_text": "はい",
+    "text": "Sim / Yes"
+  },
+  "0x49528dc85a635935#822": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 822,
+    "fnv1a64_utf16_hex": "0x49528dc85a635935",
+    "jp_text": "いいえ",
+    "text": "Não / No"
+  },
+  "0x248e13af3fff7f43#6": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 6,
+    "fnv1a64_utf16_hex": "0x248e13af3fff7f43",
+    "jp_text": "攻撃力",
+    "text": "Ataque / ATK"
+  },
+  "0x4abe684bd91d5768#7": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 7,
+    "fnv1a64_utf16_hex": "0x4abe684bd91d5768",
+    "jp_text": "防御力",
+    "text": "Defesa / DEF"
+  },
+  "0x47699f311a359b35#8": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 8,
+    "fnv1a64_utf16_hex": "0x47699f311a359b35",
+    "jp_text": "素早さ",
+    "text": "Velocidade / SPD"
+  },
+  "0x0243e1c8b45e795e#9": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.15",
+    "text_id": 9,
+    "fnv1a64_utf16_hex": "0x0243e1c8b45e795e",
+    "jp_text": "賢さ",
+    "text": "Intelecto / BRN"
+  },
+  "0x89ba42f0ae428d53#1": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.0",
+    "text_id": 1,
+    "fnv1a64_utf16_hex": "0x89ba42f0ae428d53",
+    "jp_text": "回復<r2_かいふく>ディスク",
+    "text": "Disco de Recuperação / Recovery Disk"
+  },
+  "0x12a1f8a77db1966f#2": {
+    "archive_path": "Keep/LanguageKeep_jp.res#0.0",
+    "text_id": 2,
+    "fnv1a64_utf16_hex": "0x12a1f8a77db1966f",
+    "jp_text": "中回復<r3_ちゅうかいふく>ディスク",
+    "text": "Disco de Recuperação Médio / Medium Recovery Disk"
+  },
+  "0xa5ed221ee359f69d#1": {
+    "archive_path": "BattleEvent/battleTutorial.bin",
+    "text_id": 1,
+    "fnv1a64_utf16_hex": "0xa5ed221ee359f69d",
+    "jp_text": "バトル開始<r2_かいし>だよ！\n<n1001>！",
+    "text": "Início da batalha!\n<n1001>!"
+  }
+}

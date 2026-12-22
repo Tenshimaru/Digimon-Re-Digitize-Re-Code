@@ -1,0 +1,225 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Digimon Re:Digitize Re:Code",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your decrypted Japanese 3DS ROM of Digimon World Re:Digitize Decode (CTR-P-ADJJ), or a pre-patched .3ds/.cia image.",
+      "help": "Decrypted .3ds, .cci, .cxi, or .cia image (Title ID 00040000000afc00).",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": ["3ds", "cci", "cxi", "cia"]
+        }
+      ],
+      "check": {
+        "ids": ["00040000000afc00", "CTR-P-ADJJ"]
+      },
+      "dumps": [
+        {
+          "name": "Japan (Cartridge)",
+          "size": 1073741824,
+          "crc32": "eba2ce46"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["port/bin/Digimon Re-Digitize Re-Code.exe", "Digimon Re-Digitize Re-Code.exe"],
+    "args": ["{input:game}", "--data", "{data}"],
+    "env": {
+      "DECODE_WINDOW_PREFIX": "Digimon Re:Digitize Re:Code"
+    }
+  },
+  "saves": [
+    "{data}/user/savedata/00040000000AFC00",
+    "{data}/user/extdata"
+  ],
+  "folders": {
+    "saves": [
+      { "path": "{data}/user/savedata/00040000000AFC00" }
+    ],
+    "mods": [
+      { "path": "{data}/mods/00040000000AFC00" }
+    ],
+    "logs": [
+      { "path": "{data}" }
+    ]
+  },
+  "mods": {
+    "loader": "folder",
+    "starts_with": ["romfs", "exefs"]
+  },
+  "groups": [
+    { "id": "Gameplay" },
+    { "id": "Video" },
+    { "id": "Audio" },
+    { "id": "System", "advanced": true }
+  ],
+  "settings": [
+    {
+      "id": "gameplay_mode",
+      "label": "Gameplay mode",
+      "group": "Gameplay",
+      "in": "args",
+      "help": "Run with PC Quality-of-Life enhancements (3D mouse/C-Stick camera, smart AI, stage lifespan, fast text) or 1:1 original 3DS behavior.",
+      "choices": [
+        { "label": "Enhanced PC QoL (Default)", "args": [] },
+        { "label": "Vanilla 3DS (1:1 Original)", "args": ["--vanilla"] }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Text language",
+      "group": "Gameplay",
+      "in": "args",
+      "help": "Select active UTF-8 BTX translation table or original Japanese script.",
+      "choices": [
+        { "label": "English (Default)", "args": ["--lang", "en"] },
+        { "label": "Portuguese", "args": ["--lang", "pt"] },
+        { "label": "Japanese (Original)", "args": ["--lang", "ja"] }
+      ]
+    },
+    {
+      "id": "button_prompts",
+      "label": "Button prompts",
+      "group": "Gameplay",
+      "in": "args",
+      "help": "Select controller button icons and text tokens or auto-detect active input device.",
+      "choices": [
+        { "label": "Auto-Detect Active Device (Default)", "args": ["--button-prompts", "auto"] },
+        { "label": "Keyboard / Mouse", "args": ["--button-prompts", "kb"] },
+        { "label": "Xbox Controller", "args": ["--button-prompts", "xbox"] },
+        { "label": "PlayStation Controller", "args": ["--button-prompts", "ps"] },
+        { "label": "Nintendo 3DS (Original)", "args": ["--button-prompts", "3ds"] }
+      ]
+    },
+    {
+      "id": "widescreen",
+      "label": "Widescreen aspect ratio",
+      "group": "Video",
+      "in": "args",
+      "help": "Top screen projection aspect ratio (toggleable live in-game with F10).",
+      "choices": [
+        { "label": "16:9 Widescreen (Default)", "args": ["--widescreen", "16:9"] },
+        { "label": "21:9 Ultrawide", "args": ["--widescreen", "21:9"] },
+        { "label": "5:3 Console Original", "args": ["--widescreen", "off"] }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Screen layout",
+      "group": "Video",
+      "in": "args",
+      "help": "Single-screen smart HUD or classic dual-screen arrangement (F6 cycles HUD, F8 toggles dual deck, F9 cycles layouts).",
+      "choices": [
+        { "label": "Single Screen + Smart HUD (Default)", "args": ["--layout", "single"] },
+        { "label": "Large Top + Small Touch", "args": ["--layout", "large_top"] },
+        { "label": "Side by Side", "args": ["--layout", "side_by_side"] },
+        { "label": "Top Over Bottom", "args": ["--layout", "stacked"] },
+        { "label": "Top Screen Only", "args": ["--layout", "top_only"] },
+        { "label": "Bottom Touch Screen Only", "args": ["--layout", "bottom_only"] }
+      ]
+    },
+    {
+      "id": "single_screen_hud",
+      "label": "Single-screen HUD mode",
+      "group": "Video",
+      "in": "args",
+      "help": "Controls how the 3DS Digivice touch screen is composited when Single Screen layout is active (toggleable live with F6).",
+      "choices": [
+        { "label": "Auto Context-Aware (Default)", "args": ["--hud", "auto"] },
+        { "label": "Pinned Corner Minimap", "args": ["--hud", "minimap"] },
+        { "label": "Pinned 4:3 Digivice PiP", "args": ["--hud", "pip"] },
+        { "label": "Dual Deck Split", "args": ["--hud", "deck"] },
+        { "label": "Hidden (100% Top Screen)", "args": ["--hud", "hidden"] }
+      ]
+    },
+    {
+      "id": "renderer",
+      "label": "Presentation backend",
+      "group": "Video",
+      "in": "args",
+      "help": "Graphics API used to present the 3DS screens (Vulkan by default).",
+      "choices": [
+        { "label": "Vulkan (Default)", "args": ["--renderer", "vulkan"] },
+        { "label": "OpenGL", "args": ["--renderer", "gl"] },
+        { "label": "Software", "args": ["--renderer", "software"] }
+      ]
+    },
+    {
+      "id": "rasterizer",
+      "label": "3D rasterizer",
+      "group": "Video",
+      "in": "args",
+      "help": "Render PICA200 3D graphics on the host GPU via Vulkan or in CPU software.",
+      "choices": [
+        { "label": "Hardware (Vulkan GPU)", "args": ["--rasterizer", "hardware"] },
+        { "label": "Software (CPU)", "args": ["--rasterizer", "software"] }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Window scale",
+      "group": "Video",
+      "in": "args",
+      "help": "Window scale multiplier relative to the 400x480 combined 3DS screens.",
+      "choices": [
+        { "label": "2x (Default)", "args": ["--scale", "2"] },
+        { "label": "3x", "args": ["--scale", "3"] },
+        { "label": "4x", "args": ["--scale", "4"] },
+        { "label": "1x (Native)", "args": ["--scale", "1"] }
+      ]
+    },
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen on launch",
+      "group": "Video",
+      "in": "args",
+      "help": "Start directly in fullscreen mode (toggleable anytime with F11).",
+      "choices": [
+        { "label": "Windowed (Default)", "args": [] },
+        { "label": "Fullscreen", "args": ["--fullscreen"] }
+      ]
+    },
+    {
+      "id": "audio_mute",
+      "label": "Audio output",
+      "group": "Audio",
+      "in": "args",
+      "help": "Enable DSP audio output or mute sound.",
+      "choices": [
+        { "label": "Enabled (Default)", "args": [] },
+        { "label": "Muted", "args": ["--mute"] }
+      ]
+    },
+    {
+      "id": "console_mode",
+      "label": "Console hardware profile",
+      "group": "System",
+      "in": "args",
+      "help": "Run as standard Nintendo 3DS or New Nintendo 3DS.",
+      "choices": [
+        { "label": "Old 3DS (Default)", "args": [] },
+        { "label": "New 3DS", "args": ["--new3ds"] }
+      ]
+    },
+    {
+      "id": "execution_mode",
+      "label": "CPU execution backend",
+      "group": "System",
+      "in": "args",
+      "help": "Run statically linked ahead-of-time native x86_64 code or fall back to pure interpreter.",
+      "choices": [
+        { "label": "Recompiled AOT (Default)", "args": [] },
+        { "label": "Interpreter Only", "args": ["--interpreter"] }
+      ]
+    }
+  ],
+  "actions": [
+    { "id": "saves", "label": "Saves", "help": "Your 3DS save data.", "open": "saves" },
+    { "id": "mods", "label": "Mods", "help": "LayeredFS (romfs/exefs) mod folder.", "open": "mods" }
+  ]
+}

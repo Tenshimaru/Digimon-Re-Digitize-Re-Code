@@ -1,0 +1,6574 @@
+{
+  "metadata": {
+    "title": "P10_EXE",
+    "program_id": "00040000000AFC00",
+    "total_translation_units": 105,
+    "unique_cpp_filenames": 105,
+    "sht_init_array": {
+      "entry_count": 956,
+      "start_va": "0x004DC0A0",
+      "end_va": "0x004DCF90"
+    }
+  },
+  "translation_units": [
+    {
+      "source_file": "Camp_AttachmentShopObject.cpp",
+      "tu_hash": "7972dd1a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A8188",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_AttachmentShopObject_cpp_7972dd1a3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A8118",
+            "0x004A813C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A81E8",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_AttachmentShopObject_cpp_7972dd1a7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8150",
+            "0x004A8174"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A8118",
+        "0x004A813C",
+        "0x004A8150",
+        "0x004A8174"
+      ],
+      "rodata_span": {
+        "start": "0x004A8118",
+        "end": "0x004A81E8"
+      },
+      "text_own_method_span": {
+        "start": "0x003CBAAC",
+        "end": "0x003CCB74",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003CBAAC",
+        "0x003CCA88",
+        "0x003CCA98",
+        "0x003CCB64",
+        "0x003CCB74",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BaitListObject.cpp",
+      "tu_hash": "f4e2f30a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A8390",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_BaitListObject_cpp_f4e2f30a3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A82E8",
+            "0x004A830C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A83E8",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_BaitListObject_cpp_f4e2f30a3rhs3use4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::use::Slot",
+          "vtable_vas": [
+            "0x004A8320",
+            "0x004A8344"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8440",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_BaitListObject_cpp_f4e2f30a7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8358",
+            "0x004A837C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A82E8",
+        "0x004A830C",
+        "0x004A8320",
+        "0x004A8344",
+        "0x004A8358",
+        "0x004A837C"
+      ],
+      "rodata_span": {
+        "start": "0x004A82E8",
+        "end": "0x004A8440"
+      },
+      "text_own_method_span": {
+        "start": "0x00392DD0",
+        "end": "0x00394CA0",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00392DD0",
+        "0x00393FB0",
+        "0x00393FEC",
+        "0x00394C80",
+        "0x00394CA0",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BattleItemMenu.cpp",
+      "tu_hash": "d73dfd4e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A3308",
+          "mangled_name": "N4camp6battle47_GLOBAL__N__23_Camp_BattleItemMenu_cpp_d73dfd4e3rhs4name4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::name::Slot",
+          "vtable_vas": [
+            "0x004A3260",
+            "0x004A3284"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3364",
+          "mangled_name": "N4camp6battle47_GLOBAL__N__23_Camp_BattleItemMenu_cpp_d73dfd4e3rhs4item4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::item::Slot",
+          "vtable_vas": [
+            "0x004A3298",
+            "0x004A32BC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A33C0",
+          "mangled_name": "N4camp6battle47_GLOBAL__N__23_Camp_BattleItemMenu_cpp_d73dfd4e7operate4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A32D0",
+            "0x004A32F4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3260",
+        "0x004A3284",
+        "0x004A3298",
+        "0x004A32BC",
+        "0x004A32D0",
+        "0x004A32F4"
+      ],
+      "rodata_span": {
+        "start": "0x004A3260",
+        "end": "0x004A33C0"
+      },
+      "text_own_method_span": {
+        "start": "0x00420EE4",
+        "end": "0x0042270C",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x00420EE4",
+        "0x004223C4",
+        "0x00422460",
+        "0x0042259C",
+        "0x004226B8",
+        "0x0042270C",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BattleMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 8,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A36F8",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3uhs7command4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::uhs::command::Slot",
+          "vtable_vas": [
+            "0x004A3538",
+            "0x004A355C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3754",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3lhs4back4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::lhs::back::Slot",
+          "vtable_vas": [
+            "0x004A3570",
+            "0x004A3594"
+          ]
+        },
+        {
+          "type_info_va": "0x004A37AC",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3lhs7special4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::lhs::special::Slot",
+          "vtable_vas": [
+            "0x004A35A8",
+            "0x004A35CC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3808",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3lhs7operate4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::lhs::operate::Slot",
+          "vtable_vas": [
+            "0x004A35E0",
+            "0x004A3604"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3864",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3rhs4back4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::back::Slot",
+          "vtable_vas": [
+            "0x004A3618",
+            "0x004A363C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A38BC",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3rhs6summon4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::summon::Slot",
+          "vtable_vas": [
+            "0x004A3650",
+            "0x004A3674"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3914",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3rhs6gospel4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::gospel::Slot",
+          "vtable_vas": [
+            "0x004A3688",
+            "0x004A36AC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A396C",
+          "mangled_name": "N4camp6battle43_GLOBAL__N__19_Camp_BattleMenu_cpp_b30940ee3rhs7operate4SlotE",
+          "demangled_name": "camp::battle::(anonymous namespace)::rhs::operate::Slot",
+          "vtable_vas": [
+            "0x004A36C0",
+            "0x004A36E4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3538",
+        "0x004A355C",
+        "0x004A3570",
+        "0x004A3594",
+        "0x004A35A8",
+        "0x004A35CC",
+        "0x004A35E0",
+        "0x004A3604",
+        "0x004A3618",
+        "0x004A363C",
+        "0x004A3650",
+        "0x004A3674",
+        "0x004A3688",
+        "0x004A36AC",
+        "0x004A36C0",
+        "0x004A36E4"
+      ],
+      "rodata_span": {
+        "start": "0x004A3538",
+        "end": "0x004A396C"
+      },
+      "text_own_method_span": {
+        "start": "0x0041F8D4",
+        "end": "0x00420DC4",
+        "method_count": 14
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x0041F8D4",
+        "0x0041F904",
+        "0x0041F994",
+        "0x0041FA20",
+        "0x0041FB1C",
+        "0x0041FBA8",
+        "0x0041FBE0",
+        "0x0041FC6C",
+        "0x0041FD68",
+        "0x0041FDF4",
+        "0x0041FEF0",
+        "0x0041FF80",
+        "0x0041FFB0",
+        "0x00420DC4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BattleResultObject.cpp",
+      "tu_hash": "f4e2f30a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A857C",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_BattleResultObject_cpp_f4e2f30a4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A8544",
+            "0x004A8568"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A8544",
+        "0x004A8568"
+      ],
+      "rodata_span": {
+        "start": "0x004A8544",
+        "end": "0x004A857C"
+      },
+      "text_own_method_span": {
+        "start": "0x003C114C",
+        "end": "0x003C115C",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003C114C",
+        "0x003C115C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BattleSpGameObject.cpp",
+      "tu_hash": "807d0c59",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A86BC",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_BattleSpGameObject_cpp_807d0c593lhs4game4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::game::Slot",
+          "vtable_vas": [
+            "0x004A864C",
+            "0x004A8670"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8718",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_BattleSpGameObject_cpp_807d0c593rhs7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::operate::Slot",
+          "vtable_vas": [
+            "0x004A8684",
+            "0x004A86A8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A864C",
+        "0x004A8670",
+        "0x004A8684",
+        "0x004A86A8"
+      ],
+      "rodata_span": {
+        "start": "0x004A864C",
+        "end": "0x004A8718"
+      },
+      "text_own_method_span": {
+        "start": "0x003C123C",
+        "end": "0x003C2A58",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003C123C",
+        "0x003C1AD0",
+        "0x003C1AE0",
+        "0x003C2A48",
+        "0x003C2A58",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_BusObject.cpp",
+      "tu_hash": "ceeee9ca",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A88D4",
+          "mangled_name": "N4camp3obj42_GLOBAL__N__18_Camp_BusObject_cpp_ceeee9ca3lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004A882C",
+            "0x004A8850"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8928",
+          "mangled_name": "N4camp3obj42_GLOBAL__N__18_Camp_BusObject_cpp_ceeee9ca3rhs4deco4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::deco::Slot",
+          "vtable_vas": [
+            "0x004A8864",
+            "0x004A8888"
+          ]
+        },
+        {
+          "type_info_va": "0x004A897C",
+          "mangled_name": "N4camp3obj42_GLOBAL__N__18_Camp_BusObject_cpp_ceeee9ca7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A889C",
+            "0x004A88C0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A882C",
+        "0x004A8850",
+        "0x004A8864",
+        "0x004A8888",
+        "0x004A889C",
+        "0x004A88C0"
+      ],
+      "rodata_span": {
+        "start": "0x004A882C",
+        "end": "0x004A897C"
+      },
+      "text_own_method_span": {
+        "start": "0x0038A7CC",
+        "end": "0x0038A89C",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x0038A7CC",
+        "0x0038A840",
+        "0x0038A87C",
+        "0x0038A89C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFAttachMenu.cpp",
+      "tu_hash": "892fbe35",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A3B1C",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFAttachMenu_cpp_892fbe353rhs3pri7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::pri::operate::Slot",
+          "vtable_vas": [
+            "0x004A3A04",
+            "0x004A3A28"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3B78",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFAttachMenu_cpp_892fbe353rhs3set4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::set::Slot",
+          "vtable_vas": [
+            "0x004A3A3C",
+            "0x004A3A60"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3BCC",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFAttachMenu_cpp_892fbe353lhs3tab4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::tab::Slot",
+          "vtable_vas": [
+            "0x004A3A74",
+            "0x004A3A98"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3C20",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFAttachMenu_cpp_892fbe353lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A3AAC",
+            "0x004A3AD0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3C74",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFAttachMenu_cpp_892fbe357operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A3AE4",
+            "0x004A3B08"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3A04",
+        "0x004A3A28",
+        "0x004A3A3C",
+        "0x004A3A60",
+        "0x004A3A74",
+        "0x004A3A98",
+        "0x004A3AAC",
+        "0x004A3AD0",
+        "0x004A3AE4",
+        "0x004A3B08"
+      ],
+      "rodata_span": {
+        "start": "0x004A3A04",
+        "end": "0x004A3C74"
+      },
+      "text_own_method_span": {
+        "start": "0x0025CCF0",
+        "end": "0x0025EB60",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0025CCF0",
+        "0x0025CDAC",
+        "0x0025CE2C",
+        "0x0025DA80",
+        "0x0025DAC8",
+        "0x0025DB04",
+        "0x0025E728",
+        "0x0025EB60",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFCardMenu.cpp",
+      "tu_hash": "89d029c9",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 10,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A3F90",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93set3lhs4text4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::set::lhs::text::Slot",
+          "vtable_vas": [
+            "0x004A3D48",
+            "0x004A3D6C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A3FE8",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93set3lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::set::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A3D80",
+            "0x004A3DA4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4040",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c94list3lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::list::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A3DB8",
+            "0x004A3DDC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4098",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93uhs3set4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::uhs::set::Slot",
+          "vtable_vas": [
+            "0x004A3DF0",
+            "0x004A3E14"
+          ]
+        },
+        {
+          "type_info_va": "0x004A40EC",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93rhs4card4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::card::Slot",
+          "vtable_vas": [
+            "0x004A3E28",
+            "0x004A3E4C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4140",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93rhs4name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::name::Slot",
+          "vtable_vas": [
+            "0x004A3E60",
+            "0x004A3E84"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4194",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93lhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004A3E98",
+            "0x004A3EBC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A41E8",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93lhs3tab4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::tab::Slot",
+          "vtable_vas": [
+            "0x004A3ED0",
+            "0x004A3EF4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A423C",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c93lhs4card4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::card::Slot",
+          "vtable_vas": [
+            "0x004A3F08",
+            "0x004A3F2C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4290",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFCardMenu_cpp_89d029c97operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A3F40",
+            "0x004A3F64"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3D48",
+        "0x004A3D6C",
+        "0x004A3D80",
+        "0x004A3DA4",
+        "0x004A3DB8",
+        "0x004A3DDC",
+        "0x004A3DF0",
+        "0x004A3E14",
+        "0x004A3E28",
+        "0x004A3E4C",
+        "0x004A3E60",
+        "0x004A3E84",
+        "0x004A3E98",
+        "0x004A3EBC",
+        "0x004A3ED0",
+        "0x004A3EF4",
+        "0x004A3F08",
+        "0x004A3F2C",
+        "0x004A3F40",
+        "0x004A3F64"
+      ],
+      "rodata_span": {
+        "start": "0x004A3D48",
+        "end": "0x004A4290"
+      },
+      "text_own_method_span": {
+        "start": "0x00244CE4",
+        "end": "0x002A5DF0",
+        "method_count": 18
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00244CE4",
+        "0x00244D94",
+        "0x00244DF0",
+        "0x00246354",
+        "0x00246414",
+        "0x00248710",
+        "0x00248760",
+        "0x002488C0",
+        "0x00248938",
+        "0x00248A2C",
+        "0x00248A60",
+        "0x002493A0",
+        "0x002493DC",
+        "0x00249F58",
+        "0x00249FA4",
+        "0x0024A7E0",
+        "0x0024A800",
+        "0x0026F098",
+        "0x002A5DF0",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFChartMenu.cpp",
+      "tu_hash": "099bbb33",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A45E8",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFChartMenu_cpp_099bbb333lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A4528",
+            "0x004A454C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A463C",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFChartMenu_cpp_099bbb333rhs4comp4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::comp::Slot",
+          "vtable_vas": [
+            "0x004A4578",
+            "0x004A459C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4690",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFChartMenu_cpp_099bbb337operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A45B0",
+            "0x004A45D4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A4528",
+        "0x004A454C",
+        "0x004A4578",
+        "0x004A459C",
+        "0x004A45B0",
+        "0x004A45D4"
+      ],
+      "rodata_span": {
+        "start": "0x004A4528",
+        "end": "0x004A4690"
+      },
+      "text_own_method_span": {
+        "start": "0x00257540",
+        "end": "0x0025952C",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00257540",
+        "0x00258A60",
+        "0x00259400",
+        "0x0025952C",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFDFileMenu.cpp",
+      "tu_hash": "da78987c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A4860",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFDFileMenu_cpp_da78987c3lhs4name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::name::Slot",
+          "vtable_vas": [
+            "0x004A4768",
+            "0x004A478C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A48B4",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFDFileMenu_cpp_da78987c3lhs8resident4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::resident::Slot",
+          "vtable_vas": [
+            "0x004A47A0",
+            "0x004A47C4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A490C",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFDFileMenu_cpp_da78987c3rhs3map4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::map::Slot",
+          "vtable_vas": [
+            "0x004A47D8",
+            "0x004A47FC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4960",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFDFileMenu_cpp_da78987c7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A4810",
+            "0x004A4834"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A4768",
+        "0x004A478C",
+        "0x004A47A0",
+        "0x004A47C4",
+        "0x004A47D8",
+        "0x004A47FC",
+        "0x004A4810",
+        "0x004A4834"
+      ],
+      "rodata_span": {
+        "start": "0x004A4768",
+        "end": "0x004A4960"
+      },
+      "text_own_method_span": {
+        "start": "0x00259560",
+        "end": "0x0025AB48",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00259560",
+        "0x00259634",
+        "0x00259680",
+        "0x0025A280",
+        "0x0025A320",
+        "0x0025AAC0",
+        "0x0025AB48",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFDigimemoryMenu.cpp",
+      "tu_hash": "08388e07",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A4B0C",
+          "mangled_name": "N4camp2cf49_GLOBAL__N__25_Camp_CFDigimemoryMenu_cpp_08388e0712CircleEffectE",
+          "demangled_name": "camp::cf::(anonymous namespace)::CircleEffect",
+          "vtable_vas": [
+            "0x004A4A1C",
+            "0x004A4A44",
+            "0x004A4A58"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4B64",
+          "mangled_name": "N4camp2cf49_GLOBAL__N__25_Camp_CFDigimemoryMenu_cpp_08388e073lhs4name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::name::Slot",
+          "vtable_vas": [
+            "0x004A4A64",
+            "0x004A4A88"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4BBC",
+          "mangled_name": "N4camp2cf49_GLOBAL__N__25_Camp_CFDigimemoryMenu_cpp_08388e073lhs6memory4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::memory::Slot",
+          "vtable_vas": [
+            "0x004A4A9C",
+            "0x004A4AC0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4C18",
+          "mangled_name": "N4camp2cf49_GLOBAL__N__25_Camp_CFDigimemoryMenu_cpp_08388e077operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A4AD4",
+            "0x004A4AF8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A4A1C",
+        "0x004A4A44",
+        "0x004A4A58",
+        "0x004A4A64",
+        "0x004A4A88",
+        "0x004A4A9C",
+        "0x004A4AC0",
+        "0x004A4AD4",
+        "0x004A4AF8"
+      ],
+      "rodata_span": {
+        "start": "0x004A4A1C",
+        "end": "0x004A4C18"
+      },
+      "text_own_method_span": {
+        "start": "0x00148F88",
+        "end": "0x0045E7C8",
+        "method_count": 12
+      },
+      "virtual_method_vas": [
+        "0x00148F88",
+        "0x001DFD14",
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00336210",
+        "0x00336270",
+        "0x003362AC",
+        "0x00336334",
+        "0x00336370",
+        "0x00337DE4",
+        "0x00337E30",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0044EF8C",
+        "0x0044EF94",
+        "0x0045E7C8",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFDigimonSelectMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A4D0C",
+          "mangled_name": "N4camp2cf52_GLOBAL__N__28_Camp_CFDigimonSelectMenu_cpp_b30940ee4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A4CB4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A4D60",
+          "mangled_name": "N4camp2cf52_GLOBAL__N__28_Camp_CFDigimonSelectMenu_cpp_b30940ee7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A4CD4",
+            "0x004A4CF8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A4CB4",
+        "0x004A4CD4",
+        "0x004A4CF8"
+      ],
+      "rodata_span": {
+        "start": "0x004A4CB4",
+        "end": "0x004A4D60"
+      },
+      "text_own_method_span": {
+        "start": "0x00337E50",
+        "end": "0x00337F58",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x00337E50",
+        "0x00337EFC",
+        "0x00337F48",
+        "0x00337F58",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFEvolutionMenu.cpp",
+      "tu_hash": "7bf4971f",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A50D8",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFEvolutionMenu_cpp_7bf4971f3lhs4form4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::form::Slot",
+          "vtable_vas": [
+            "0x004A4FF8",
+            "0x004A501C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5130",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFEvolutionMenu_cpp_7bf4971f3lhs5chart4IconE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::chart::Icon",
+          "vtable_vas": [
+            "0x004A5030",
+            "0x004A5054"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5188",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFEvolutionMenu_cpp_7bf4971f3lhs5chart4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::chart::Slot",
+          "vtable_vas": [
+            "0x004A5068",
+            "0x004A508C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A51E0",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFEvolutionMenu_cpp_7bf4971f7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A50A0",
+            "0x004A50C4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A4FF8",
+        "0x004A501C",
+        "0x004A5030",
+        "0x004A5054",
+        "0x004A5068",
+        "0x004A508C",
+        "0x004A50A0",
+        "0x004A50C4"
+      ],
+      "rodata_span": {
+        "start": "0x004A4FF8",
+        "end": "0x004A51E0"
+      },
+      "text_own_method_span": {
+        "start": "0x00334A7C",
+        "end": "0x0033602C",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00334A7C",
+        "0x00334D20",
+        "0x00334ED8",
+        "0x0033518C",
+        "0x0033519C",
+        "0x00335FAC",
+        "0x0033602C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFHistoryMenu.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A5594",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFHistoryMenu_cpp_53f42fb83lhs10generation4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::generation::Slot",
+          "vtable_vas": [
+            "0x004A549C",
+            "0x004A54C0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A55F0",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFHistoryMenu_cpp_53f42fb83lhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004A54EC",
+            "0x004A5510"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5648",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFHistoryMenu_cpp_53f42fb83rhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004A5524",
+            "0x004A5548"
+          ]
+        },
+        {
+          "type_info_va": "0x004A56A0",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFHistoryMenu_cpp_53f42fb87operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A555C",
+            "0x004A5580"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A549C",
+        "0x004A54C0",
+        "0x004A54EC",
+        "0x004A5510",
+        "0x004A5524",
+        "0x004A5548",
+        "0x004A555C",
+        "0x004A5580"
+      ],
+      "rodata_span": {
+        "start": "0x004A549C",
+        "end": "0x004A56A0"
+      },
+      "text_own_method_span": {
+        "start": "0x00266594",
+        "end": "0x003316AC",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00266594",
+        "0x00267834",
+        "0x00267870",
+        "0x0026F098",
+        "0x00330930",
+        "0x003309C8",
+        "0x0033168C",
+        "0x003316AC",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFItemMenu.cpp",
+      "tu_hash": "1609a35e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A582C",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFItemMenu_cpp_1609a35e3rhs4name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::name::Slot",
+          "vtable_vas": [
+            "0x004A5784",
+            "0x004A57A8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5880",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFItemMenu_cpp_1609a35e3rhs4item4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::item::Slot",
+          "vtable_vas": [
+            "0x004A57BC",
+            "0x004A57E0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A58D4",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFItemMenu_cpp_1609a35e7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A57F4",
+            "0x004A5818"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A5784",
+        "0x004A57A8",
+        "0x004A57BC",
+        "0x004A57E0",
+        "0x004A57F4",
+        "0x004A5818"
+      ],
+      "rodata_span": {
+        "start": "0x004A5784",
+        "end": "0x004A58D4"
+      },
+      "text_own_method_span": {
+        "start": "0x0024A8B4",
+        "end": "0x0024C038",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0024A8B4",
+        "0x0024BD8C",
+        "0x0024BE28",
+        "0x0024BF2C",
+        "0x0024C038",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFKeyDataDetailObject.cpp",
+      "tu_hash": "f4e2f30a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A9804",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CFKeyDataDetailObject_cpp_f4e2f30a3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004A97CC",
+            "0x004A97F0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A97CC",
+        "0x004A97F0"
+      ],
+      "rodata_span": {
+        "start": "0x004A97CC",
+        "end": "0x004A9804"
+      },
+      "text_own_method_span": {
+        "start": "0x003D1734",
+        "end": "0x003D2ADC",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003D1734",
+        "0x003D2ACC",
+        "0x003D2ADC",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFKeyDataMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A59CC",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyDataMenu_cpp_b30940ee4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A5974"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5A18",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyDataMenu_cpp_b30940ee7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A5994",
+            "0x004A59B8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A5974",
+        "0x004A5994",
+        "0x004A59B8"
+      ],
+      "rodata_span": {
+        "start": "0x004A5974",
+        "end": "0x004A5A18"
+      },
+      "text_own_method_span": {
+        "start": "0x003316CC",
+        "end": "0x003317D4",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x003316CC",
+        "0x00331778",
+        "0x003317C4",
+        "0x003317D4",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFKeyItemMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A5BA4",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyItemMenu_cpp_b30940ee3rhs5index4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::index::Slot",
+          "vtable_vas": [
+            "0x004A5AE4",
+            "0x004A5B08"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5BFC",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyItemMenu_cpp_b30940ee3rhs4page4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::page::Slot",
+          "vtable_vas": [
+            "0x004A5B34",
+            "0x004A5B58"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5C54",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyItemMenu_cpp_b30940ee7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A5B6C",
+            "0x004A5B90"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A5AE4",
+        "0x004A5B08",
+        "0x004A5B34",
+        "0x004A5B58",
+        "0x004A5B6C",
+        "0x004A5B90"
+      ],
+      "rodata_span": {
+        "start": "0x004A5AE4",
+        "end": "0x004A5C54"
+      },
+      "text_own_method_span": {
+        "start": "0x00331AF4",
+        "end": "0x00333104",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00331AF4",
+        "0x003328C8",
+        "0x00332914",
+        "0x003330E4",
+        "0x00333104",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFKeyWordMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A5DE0",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyWordMenu_cpp_b30940ee3rhs5index4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::index::Slot",
+          "vtable_vas": [
+            "0x004A5D20",
+            "0x004A5D44"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5E38",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyWordMenu_cpp_b30940ee3rhs4page4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::page::Slot",
+          "vtable_vas": [
+            "0x004A5D70",
+            "0x004A5D94"
+          ]
+        },
+        {
+          "type_info_va": "0x004A5E90",
+          "mangled_name": "N4camp2cf46_GLOBAL__N__22_Camp_CFKeyWordMenu_cpp_b30940ee7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A5DA8",
+            "0x004A5DCC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A5D20",
+        "0x004A5D44",
+        "0x004A5D70",
+        "0x004A5D94",
+        "0x004A5DA8",
+        "0x004A5DCC"
+      ],
+      "rodata_span": {
+        "start": "0x004A5D20",
+        "end": "0x004A5E90"
+      },
+      "text_own_method_span": {
+        "start": "0x00333378",
+        "end": "0x00334A40",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00333378",
+        "0x00334184",
+        "0x003341D0",
+        "0x00334A20",
+        "0x00334A40",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFMailMenu.cpp",
+      "tu_hash": "1609a35e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A5FC8",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMailMenu_cpp_1609a35e3lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A5F20",
+            "0x004A5F44"
+          ]
+        },
+        {
+          "type_info_va": "0x004A601C",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMailMenu_cpp_1609a35e3rhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004A5F58",
+            "0x004A5F7C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6070",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMailMenu_cpp_1609a35e7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A5F90",
+            "0x004A5FB4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A5F20",
+        "0x004A5F44",
+        "0x004A5F58",
+        "0x004A5F7C",
+        "0x004A5F90",
+        "0x004A5FB4"
+      ],
+      "rodata_span": {
+        "start": "0x004A5F20",
+        "end": "0x004A6070"
+      },
+      "text_own_method_span": {
+        "start": "0x0024C2B0",
+        "end": "0x0024DE14",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0024C2B0",
+        "0x0024D5C4",
+        "0x0024D600",
+        "0x0024DDF4",
+        "0x0024DE14",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFMainMenu.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 6,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A62A8",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb83TagE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Tag",
+          "vtable_vas": [
+            "0x004A6110",
+            "0x004A6134"
+          ]
+        },
+        {
+          "type_info_va": "0x004A62F0",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb83lhs3pri4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::pri::Slot",
+          "vtable_vas": [
+            "0x004A6190",
+            "0x004A61B4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6344",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb83lhs3sec4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::sec::Slot",
+          "vtable_vas": [
+            "0x004A61C8",
+            "0x004A61EC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6398",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb83rhs3pri4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::pri::Slot",
+          "vtable_vas": [
+            "0x004A6200",
+            "0x004A6224"
+          ]
+        },
+        {
+          "type_info_va": "0x004A63EC",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb83rhs3sec4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::sec::Slot",
+          "vtable_vas": [
+            "0x004A6238",
+            "0x004A625C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6440",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFMainMenu_cpp_53f42fb87operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A6270",
+            "0x004A6294"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A6110",
+        "0x004A6134",
+        "0x004A6190",
+        "0x004A61B4",
+        "0x004A61C8",
+        "0x004A61EC",
+        "0x004A6200",
+        "0x004A6224",
+        "0x004A6238",
+        "0x004A625C",
+        "0x004A6270",
+        "0x004A6294"
+      ],
+      "rodata_span": {
+        "start": "0x004A6110",
+        "end": "0x004A6440"
+      },
+      "text_own_method_span": {
+        "start": "0x0024DEDC",
+        "end": "0x002522FC",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0024DEDC",
+        "0x0024E0C0",
+        "0x0025135C",
+        "0x002513B8",
+        "0x002522A0",
+        "0x002522DC",
+        "0x002522FC",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFMapMenu.cpp",
+      "tu_hash": "2116c522",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A65A0",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFMapMenu_cpp_2116c5223lhs4name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::name::Slot",
+          "vtable_vas": [
+            "0x004A6530",
+            "0x004A6554"
+          ]
+        },
+        {
+          "type_info_va": "0x004A65F4",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFMapMenu_cpp_2116c5227operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A6568",
+            "0x004A658C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A6530",
+        "0x004A6554",
+        "0x004A6568",
+        "0x004A658C"
+      ],
+      "rodata_span": {
+        "start": "0x004A6530",
+        "end": "0x004A65F4"
+      },
+      "text_own_method_span": {
+        "start": "0x0023EA00",
+        "end": "0x0023F414",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0023EA00",
+        "0x0023F328",
+        "0x0023F338",
+        "0x0023F404",
+        "0x0023F414",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFMapSelectMenu.cpp",
+      "tu_hash": "b30940ee",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A66E0",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFMapSelectMenu_cpp_b30940ee4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A6688"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6730",
+          "mangled_name": "N4camp2cf48_GLOBAL__N__24_Camp_CFMapSelectMenu_cpp_b30940ee7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A66A8",
+            "0x004A66CC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A6688",
+        "0x004A66A8",
+        "0x004A66CC"
+      ],
+      "rodata_span": {
+        "start": "0x004A6688",
+        "end": "0x004A6730"
+      },
+      "text_own_method_span": {
+        "start": "0x0033604C",
+        "end": "0x00336154",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x0033604C",
+        "0x003360F8",
+        "0x00336144",
+        "0x00336154",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFMapSubMenu.cpp",
+      "tu_hash": "941d0225",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A6874",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFMapSubMenu_cpp_941d02254name4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::name::Slot",
+          "vtable_vas": [
+            "0x004A67CC",
+            "0x004A67F0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A68C4",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFMapSubMenu_cpp_941d02253lhs4icon4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::icon::Slot",
+          "vtable_vas": [
+            "0x004A6804",
+            "0x004A6828"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6918",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFMapSubMenu_cpp_941d02253rhs3map4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::map::Slot",
+          "vtable_vas": [
+            "0x004A683C",
+            "0x004A6860"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A67CC",
+        "0x004A67F0",
+        "0x004A6804",
+        "0x004A6828",
+        "0x004A683C",
+        "0x004A6860"
+      ],
+      "rodata_span": {
+        "start": "0x004A67CC",
+        "end": "0x004A6918"
+      },
+      "text_own_method_span": {
+        "start": "0x0025F4CC",
+        "end": "0x00260D18",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0025F4CC",
+        "0x0025F518",
+        "0x00260C68",
+        "0x00260D18",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFOptionMenu.cpp",
+      "tu_hash": "bfd8948e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A6A6C",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFOptionMenu_cpp_bfd8948e3rhs6option4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::option::Slot",
+          "vtable_vas": [
+            "0x004A69FC",
+            "0x004A6A20"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6AC4",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFOptionMenu_cpp_bfd8948e7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A6A34",
+            "0x004A6A58"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A69FC",
+        "0x004A6A20",
+        "0x004A6A34",
+        "0x004A6A58"
+      ],
+      "rodata_span": {
+        "start": "0x004A69FC",
+        "end": "0x004A6AC4"
+      },
+      "text_own_method_span": {
+        "start": "0x00260D54",
+        "end": "0x00262318",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00260D54",
+        "0x0026222C",
+        "0x0026223C",
+        "0x00262308",
+        "0x00262318",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFRecordMenu.cpp",
+      "tu_hash": "49ecf131",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A6C24",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFRecordMenu_cpp_49ecf1313lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A6B5C",
+            "0x004A6B80"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6C78",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFRecordMenu_cpp_49ecf1313lhs10reel_param4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel_param::Slot",
+          "vtable_vas": [
+            "0x004A6B94"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6CD4",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFRecordMenu_cpp_49ecf1313lhs4form4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::form::Slot",
+          "vtable_vas": [
+            "0x004A6BB4",
+            "0x004A6BD8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A6D28",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFRecordMenu_cpp_49ecf1317operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A6BEC",
+            "0x004A6C10"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A6B5C",
+        "0x004A6B80",
+        "0x004A6B94",
+        "0x004A6BB4",
+        "0x004A6BD8",
+        "0x004A6BEC",
+        "0x004A6C10"
+      ],
+      "rodata_span": {
+        "start": "0x004A6B5C",
+        "end": "0x004A6D28"
+      },
+      "text_own_method_span": {
+        "start": "0x00262410",
+        "end": "0x00264174",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x00262410",
+        "0x00263640",
+        "0x002636E8",
+        "0x00263724",
+        "0x00264114",
+        "0x00264174",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFSaveMenu.cpp",
+      "tu_hash": "7bf4971f",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A7114",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFSaveMenu_cpp_7bf4971f3lhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004A7034",
+            "0x004A7058"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7168",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFSaveMenu_cpp_7bf4971f3rhs5index4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::index::Slot",
+          "vtable_vas": [
+            "0x004A706C",
+            "0x004A7090"
+          ]
+        },
+        {
+          "type_info_va": "0x004A71BC",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFSaveMenu_cpp_7bf4971f3rhs4save4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::save::Slot",
+          "vtable_vas": [
+            "0x004A70A4",
+            "0x004A70C8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7210",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFSaveMenu_cpp_7bf4971f7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A70DC",
+            "0x004A7100"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7034",
+        "0x004A7058",
+        "0x004A706C",
+        "0x004A7090",
+        "0x004A70A4",
+        "0x004A70C8",
+        "0x004A70DC",
+        "0x004A7100"
+      ],
+      "rodata_span": {
+        "start": "0x004A7034",
+        "end": "0x004A7210"
+      },
+      "text_own_method_span": {
+        "start": "0x00252394",
+        "end": "0x00255DC0",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00252394",
+        "0x00254D78",
+        "0x00254DAC",
+        "0x00255CF0",
+        "0x00255D44",
+        "0x00255DC0",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFSkillMenu.cpp",
+      "tu_hash": "08388e07",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 9,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A74D4",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e079SkillSlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::SkillSlot",
+          "vtable_vas": [
+            "0x004A72C4",
+            "0x004A72E8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7524",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073lhs3pri6normal4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::pri::normal::Slot",
+          "vtable_vas": [
+            "0x004A72FC",
+            "0x004A7320"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7580",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073lhs3sec6normal4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::sec::normal::Slot",
+          "vtable_vas": [
+            "0x004A7334",
+            "0x004A7358"
+          ]
+        },
+        {
+          "type_info_va": "0x004A75DC",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073rhs3pri2sp4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::pri::sp::Slot",
+          "vtable_vas": [
+            "0x004A736C",
+            "0x004A7390"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7634",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073rhs3pri6normal4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::pri::normal::Slot",
+          "vtable_vas": [
+            "0x004A73A4",
+            "0x004A73C8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7690",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073rhs3sec6folder6SelectE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::sec::folder::Select",
+          "vtable_vas": [
+            "0x004A73F4",
+            "0x004A7418"
+          ]
+        },
+        {
+          "type_info_va": "0x004A76EC",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e073rhs3sec6folder4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::sec::folder::Slot",
+          "vtable_vas": [
+            "0x004A742C",
+            "0x004A7450"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7748",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e077operate6Slot_0E",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot_0",
+          "vtable_vas": [
+            "0x004A7464",
+            "0x004A7488"
+          ]
+        },
+        {
+          "type_info_va": "0x004A779C",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFSkillMenu_cpp_08388e077operate6Slot_1E",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot_1",
+          "vtable_vas": [
+            "0x004A749C",
+            "0x004A74C0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A72C4",
+        "0x004A72E8",
+        "0x004A72FC",
+        "0x004A7320",
+        "0x004A7334",
+        "0x004A7358",
+        "0x004A736C",
+        "0x004A7390",
+        "0x004A73A4",
+        "0x004A73C8",
+        "0x004A73F4",
+        "0x004A7418",
+        "0x004A742C",
+        "0x004A7450",
+        "0x004A7464",
+        "0x004A7488",
+        "0x004A749C",
+        "0x004A74C0"
+      ],
+      "rodata_span": {
+        "start": "0x004A72C4",
+        "end": "0x004A779C"
+      },
+      "text_own_method_span": {
+        "start": "0x0025AB84",
+        "end": "0x0025C90C",
+        "method_count": 13
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0025AB84",
+        "0x0025ACD4",
+        "0x0025AED8",
+        "0x0025AF64",
+        "0x0025C3B8",
+        "0x0025C424",
+        "0x0025C510",
+        "0x0025C6D0",
+        "0x0025C6E0",
+        "0x0025C874",
+        "0x0025C8EC",
+        "0x0025C8FC",
+        "0x0025C90C",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFSystemMenu.cpp",
+      "tu_hash": "70136d42",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A789C",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFSystemMenu_cpp_70136d424SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A7844"
+          ]
+        },
+        {
+          "type_info_va": "0x004A78E8",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFSystemMenu_cpp_70136d427operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A7864",
+            "0x004A7888"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7844",
+        "0x004A7864",
+        "0x004A7888"
+      ],
+      "rodata_span": {
+        "start": "0x004A7844",
+        "end": "0x004A78E8"
+      },
+      "text_own_method_span": {
+        "start": "0x002641F0",
+        "end": "0x002642FC",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x002641F0",
+        "0x002642A0",
+        "0x002642EC",
+        "0x002642FC",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFTamerMenu.cpp",
+      "tu_hash": "25ae4ca9",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A79D8",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFTamerMenu_cpp_25ae4ca94SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A7980"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7A24",
+          "mangled_name": "N4camp2cf44_GLOBAL__N__20_Camp_CFTamerMenu_cpp_25ae4ca97operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A79A0",
+            "0x004A79C4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7980",
+        "0x004A79A0",
+        "0x004A79C4"
+      ],
+      "rodata_span": {
+        "start": "0x004A7980",
+        "end": "0x004A7A24"
+      },
+      "text_own_method_span": {
+        "start": "0x0025C92C",
+        "end": "0x0025CA34",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0025C92C",
+        "0x0025C9D8",
+        "0x0025CA24",
+        "0x0025CA34",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFTamerMenuObject.cpp",
+      "tu_hash": "1c106613",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A9914",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CFTamerMenuObject_cpp_1c1066133lhs6status4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::status::Slot",
+          "vtable_vas": [
+            "0x004A98A4",
+            "0x004A98C8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9970",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CFTamerMenuObject_cpp_1c1066133rhs7picture4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::picture::Slot",
+          "vtable_vas": [
+            "0x004A98DC",
+            "0x004A9900"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A98A4",
+        "0x004A98C8",
+        "0x004A98DC",
+        "0x004A9900"
+      ],
+      "rodata_span": {
+        "start": "0x004A98A4",
+        "end": "0x004A9970"
+      },
+      "text_own_method_span": {
+        "start": "0x003B45D8",
+        "end": "0x003B46E0",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003B45D8",
+        "0x003B45E8",
+        "0x003B46D0",
+        "0x003B46E0",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFTopMenu.cpp",
+      "tu_hash": "1609a35e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A7C14",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFTopMenu_cpp_1609a35e3lhs5index4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004A7AFC",
+            "0x004A7B20"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7C68",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFTopMenu_cpp_1609a35e3rhs3map4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::map::Slot",
+          "vtable_vas": [
+            "0x004A7B34",
+            "0x004A7B58"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7CB8",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFTopMenu_cpp_1609a35e3rhs3log4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::log::Slot",
+          "vtable_vas": [
+            "0x004A7B6C",
+            "0x004A7B90"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7D08",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFTopMenu_cpp_1609a35e3rhs6member4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::member::Slot",
+          "vtable_vas": [
+            "0x004A7BA4",
+            "0x004A7BC8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7D5C",
+          "mangled_name": "N4camp2cf42_GLOBAL__N__18_Camp_CFTopMenu_cpp_1609a35e2up4data4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::up::data::Slot",
+          "vtable_vas": [
+            "0x004A7BDC",
+            "0x004A7C00"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7AFC",
+        "0x004A7B20",
+        "0x004A7B34",
+        "0x004A7B58",
+        "0x004A7B6C",
+        "0x004A7B90",
+        "0x004A7BA4",
+        "0x004A7BC8",
+        "0x004A7BDC",
+        "0x004A7C00"
+      ],
+      "rodata_span": {
+        "start": "0x004A7AFC",
+        "end": "0x004A7D5C"
+      },
+      "text_own_method_span": {
+        "start": "0x0023F4FC",
+        "end": "0x00244AB0",
+        "method_count": 10
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0023F4FC",
+        "0x0023F6B0",
+        "0x0023F6EC",
+        "0x0023FFC0",
+        "0x0024000C",
+        "0x00241784",
+        "0x002417D0",
+        "0x002436B4",
+        "0x0024379C",
+        "0x00244AB0",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFTrophyMenu.cpp",
+      "tu_hash": "ee357cbf",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A7E98",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFTrophyMenu_cpp_ee357cbf3lhs4reel4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A7DD8",
+            "0x004A7DFC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7EEC",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFTrophyMenu_cpp_ee357cbf3rhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004A7E28",
+            "0x004A7E4C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A7F40",
+          "mangled_name": "N4camp2cf45_GLOBAL__N__21_Camp_CFTrophyMenu_cpp_ee357cbf7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A7E60",
+            "0x004A7E84"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7DD8",
+        "0x004A7DFC",
+        "0x004A7E28",
+        "0x004A7E4C",
+        "0x004A7E60",
+        "0x004A7E84"
+      ],
+      "rodata_span": {
+        "start": "0x004A7DD8",
+        "end": "0x004A7F40"
+      },
+      "text_own_method_span": {
+        "start": "0x002645CC",
+        "end": "0x00266558",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002645CC",
+        "0x00265514",
+        "0x00266538",
+        "0x00266558",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CFViewMenu.cpp",
+      "tu_hash": "5c0a443d",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A803C",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFViewMenu_cpp_5c0a443d3lhs4info4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004A7FCC",
+            "0x004A7FF0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8090",
+          "mangled_name": "N4camp2cf43_GLOBAL__N__19_Camp_CFViewMenu_cpp_5c0a443d7operate4SlotE",
+          "demangled_name": "camp::cf::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8004",
+            "0x004A8028"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A7FCC",
+        "0x004A7FF0",
+        "0x004A8004",
+        "0x004A8028"
+      ],
+      "rodata_span": {
+        "start": "0x004A7FCC",
+        "end": "0x004A8090"
+      },
+      "text_own_method_span": {
+        "start": "0x00255DFC",
+        "end": "0x00257324",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x00255DFC",
+        "0x00257238",
+        "0x00257248",
+        "0x00257314",
+        "0x00257324",
+        "0x0026F098",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CardCollectListObject.cpp",
+      "tu_hash": "7972dd1a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A8A84",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CardCollectListObject_cpp_7972dd1a3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A8A14",
+            "0x004A8A38"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8AE4",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CardCollectListObject_cpp_7972dd1a7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8A4C",
+            "0x004A8A70"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A8A14",
+        "0x004A8A38",
+        "0x004A8A4C",
+        "0x004A8A70"
+      ],
+      "rodata_span": {
+        "start": "0x004A8A14",
+        "end": "0x004A8AE4"
+      },
+      "text_own_method_span": {
+        "start": "0x003D2EE8",
+        "end": "0x003D466C",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003D2EE8",
+        "0x003D4554",
+        "0x003D4564",
+        "0x003D465C",
+        "0x003D466C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CardResultObject.cpp",
+      "tu_hash": "8e6f5946",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A8C30",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_CardResultObject_cpp_8e6f59463lhs4card4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::card::Slot",
+          "vtable_vas": [
+            "0x004A8B88",
+            "0x004A8BAC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8C8C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_CardResultObject_cpp_8e6f59463rhs4take4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::take::Slot",
+          "vtable_vas": [
+            "0x004A8BC0",
+            "0x004A8BE4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8CE8",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_CardResultObject_cpp_8e6f59467operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8BF8",
+            "0x004A8C1C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A8B88",
+        "0x004A8BAC",
+        "0x004A8BC0",
+        "0x004A8BE4",
+        "0x004A8BF8",
+        "0x004A8C1C"
+      ],
+      "rodata_span": {
+        "start": "0x004A8B88",
+        "end": "0x004A8CE8"
+      },
+      "text_own_method_span": {
+        "start": "0x003A0854",
+        "end": "0x003A1C50",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003A0854",
+        "0x003A10F4",
+        "0x003A1130",
+        "0x003A1BC8",
+        "0x003A1C50",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CardSetListObject.cpp",
+      "tu_hash": "cc83f764",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A8E74",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CardSetListObject_cpp_cc83f7643lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A8D94",
+            "0x004A8DB8"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8ED0",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CardSetListObject_cpp_cc83f7643rhs4drop4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::drop::Slot",
+          "vtable_vas": [
+            "0x004A8DCC",
+            "0x004A8DF0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8F2C",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CardSetListObject_cpp_cc83f7643uhs4comp4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::uhs::comp::Slot",
+          "vtable_vas": [
+            "0x004A8E04",
+            "0x004A8E28"
+          ]
+        },
+        {
+          "type_info_va": "0x004A8F88",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_CardSetListObject_cpp_cc83f7647operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A8E3C",
+            "0x004A8E60"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A8D94",
+        "0x004A8DB8",
+        "0x004A8DCC",
+        "0x004A8DF0",
+        "0x004A8E04",
+        "0x004A8E28",
+        "0x004A8E3C",
+        "0x004A8E60"
+      ],
+      "rodata_span": {
+        "start": "0x004A8D94",
+        "end": "0x004A8F88"
+      },
+      "text_own_method_span": {
+        "start": "0x003B496C",
+        "end": "0x003B5AC4",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003B496C",
+        "0x003B56A4",
+        "0x003B56E0",
+        "0x003B5A68",
+        "0x003B5AA4",
+        "0x003B5AC4",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CardShopObject.cpp",
+      "tu_hash": "9bb28bd2",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A90FC",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_CardShopObject_cpp_9bb28bd28ShoppingE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Shopping",
+          "vtable_vas": [
+            "0x004A9028"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9150",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_CardShopObject_cpp_9bb28bd23lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A9054",
+            "0x004A9078"
+          ]
+        },
+        {
+          "type_info_va": "0x004A91A8",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_CardShopObject_cpp_9bb28bd23rhs4take4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::take::Slot",
+          "vtable_vas": [
+            "0x004A908C",
+            "0x004A90B0"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9200",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_CardShopObject_cpp_9bb28bd27operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A90C4",
+            "0x004A90E8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A9028",
+        "0x004A9054",
+        "0x004A9078",
+        "0x004A908C",
+        "0x004A90B0",
+        "0x004A90C4",
+        "0x004A90E8"
+      ],
+      "rodata_span": {
+        "start": "0x004A9028",
+        "end": "0x004A9200"
+      },
+      "text_own_method_span": {
+        "start": "0x00394E18",
+        "end": "0x003B2118",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x00394E18",
+        "0x00396008",
+        "0x00396060",
+        "0x00396A7C",
+        "0x00396AFC",
+        "0x00396B0C",
+        "0x00396B7C",
+        "0x003B2118",
+        "0x003B2278",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CardTradeObject.cpp",
+      "tu_hash": "70136d42",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 8,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A94A0",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423uhs3tab4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::uhs::tab::Slot",
+          "vtable_vas": [
+            "0x004A92E0",
+            "0x004A9304"
+          ]
+        },
+        {
+          "type_info_va": "0x004A94F8",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423lhs6choice4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::choice::Slot",
+          "vtable_vas": [
+            "0x004A9318",
+            "0x004A933C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9554",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423lhs4card4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::card::Slot",
+          "vtable_vas": [
+            "0x004A9350",
+            "0x004A9374"
+          ]
+        },
+        {
+          "type_info_va": "0x004A95AC",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423lhs4name4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::name::Slot",
+          "vtable_vas": [
+            "0x004A9388",
+            "0x004A93AC"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9604",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423lhs2ox4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::ox::Slot",
+          "vtable_vas": [
+            "0x004A93C0",
+            "0x004A93E4"
+          ]
+        },
+        {
+          "type_info_va": "0x004A965C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423rhs4card4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::card::Slot",
+          "vtable_vas": [
+            "0x004A93F8",
+            "0x004A941C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A96B4",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d423rhs4item4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::item::Slot",
+          "vtable_vas": [
+            "0x004A9430",
+            "0x004A9454"
+          ]
+        },
+        {
+          "type_info_va": "0x004A970C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_CardTradeObject_cpp_70136d427operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A9468",
+            "0x004A948C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A92E0",
+        "0x004A9304",
+        "0x004A9318",
+        "0x004A933C",
+        "0x004A9350",
+        "0x004A9374",
+        "0x004A9388",
+        "0x004A93AC",
+        "0x004A93C0",
+        "0x004A93E4",
+        "0x004A93F8",
+        "0x004A941C",
+        "0x004A9430",
+        "0x004A9454",
+        "0x004A9468",
+        "0x004A948C"
+      ],
+      "rodata_span": {
+        "start": "0x004A92E0",
+        "end": "0x004A970C"
+      },
+      "text_own_method_span": {
+        "start": "0x00398EBC",
+        "end": "0x0039BE8C",
+        "method_count": 14
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x00398EBC",
+        "0x00398F50",
+        "0x00398F9C",
+        "0x0039A4E4",
+        "0x0039A58C",
+        "0x0039A6F0",
+        "0x0039A700",
+        "0x0039A9A4",
+        "0x0039AA38",
+        "0x0039B1D0",
+        "0x0039BD94",
+        "0x0039BDD0",
+        "0x0039BE6C",
+        "0x0039BE8C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_CrossBattleListObject.cpp",
+      "tu_hash": "cab2f724",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A9DA8",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CrossBattleListObject_cpp_cab2f7243lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004A9D00",
+            "0x004A9D24"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9E08",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CrossBattleListObject_cpp_cab2f7243lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004A9D38",
+            "0x004A9D5C"
+          ]
+        },
+        {
+          "type_info_va": "0x004A9E68",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_CrossBattleListObject_cpp_cab2f7247operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004A9D70",
+            "0x004A9D94"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A9D00",
+        "0x004A9D24",
+        "0x004A9D38",
+        "0x004A9D5C",
+        "0x004A9D70",
+        "0x004A9D94"
+      ],
+      "rodata_span": {
+        "start": "0x004A9D00",
+        "end": "0x004A9E68"
+      },
+      "text_own_method_span": {
+        "start": "0x003D480C",
+        "end": "0x003D5D04",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003D480C",
+        "0x003D5C30",
+        "0x003D5C88",
+        "0x003D5D04",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DFileDetailObject.cpp",
+      "tu_hash": "f4e2f30a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A9F2C",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DFileDetailObject_cpp_f4e2f30a3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004A9EF4",
+            "0x004A9F18"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A9EF4",
+        "0x004A9F18"
+      ],
+      "rodata_span": {
+        "start": "0x004A9EF4",
+        "end": "0x004A9F2C"
+      },
+      "text_own_method_span": {
+        "start": "0x003B6B88",
+        "end": "0x003B6B98",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003B6B88",
+        "0x003B6B98",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DigiTradeObject.cpp",
+      "tu_hash": "5303a83b",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AAD58",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_DigiTradeObject_cpp_5303a83b8ShoppingE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Shopping",
+          "vtable_vas": [
+            "0x004AAC84"
+          ]
+        },
+        {
+          "type_info_va": "0x004AADAC",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_DigiTradeObject_cpp_5303a83b3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AACB0",
+            "0x004AACD4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAE04",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_DigiTradeObject_cpp_5303a83b3rhs4take4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::take::Slot",
+          "vtable_vas": [
+            "0x004AACE8",
+            "0x004AAD0C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAE5C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_DigiTradeObject_cpp_5303a83b7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AAD20",
+            "0x004AAD44"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AAC84",
+        "0x004AACB0",
+        "0x004AACD4",
+        "0x004AACE8",
+        "0x004AAD0C",
+        "0x004AAD20",
+        "0x004AAD44"
+      ],
+      "rodata_span": {
+        "start": "0x004AAC84",
+        "end": "0x004AAE5C"
+      },
+      "text_own_method_span": {
+        "start": "0x0039BF30",
+        "end": "0x003B21C8",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x0039BF30",
+        "0x0039D104",
+        "0x0039D140",
+        "0x0039D98C",
+        "0x0039D9AC",
+        "0x0039D9BC",
+        "0x0039D9EC",
+        "0x003B21C8",
+        "0x003B2278",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DigimemoryModelObject.cpp",
+      "tu_hash": "8e6f5946",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A9F84",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_DigimemoryModelObject_cpp_8e6f59466_ModelE",
+          "demangled_name": "camp::obj::(anonymous namespace)::_Model",
+          "vtable_vas": [
+            "0x004A9FE0",
+            "0x004AA008",
+            "0x004AA01C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A9FE0",
+        "0x004AA008",
+        "0x004AA01C"
+      ],
+      "rodata_span": {
+        "start": "0x004A9F84",
+        "end": "0x004AA01C"
+      },
+      "text_own_method_span": {
+        "start": "0x003D5D14",
+        "end": "0x003D5DDC",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x0013D070",
+        "0x0013D0E8",
+        "0x003D5D14",
+        "0x003D5DDC",
+        "0x0044DD34",
+        "0x0044DD3C",
+        "0x0045E7C4"
+      ]
+    },
+    {
+      "source_file": "Camp_DigimonExplanationObject.cpp",
+      "tu_hash": "a6952336",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AA0C0",
+          "mangled_name": "N4camp3obj57_GLOBAL__N__33_Camp_DigimonExplanationObject_cpp_a69523363lhs6status4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::status::Slot",
+          "vtable_vas": [
+            "0x004AA050",
+            "0x004AA074"
+          ]
+        },
+        {
+          "type_info_va": "0x004AA124",
+          "mangled_name": "N4camp3obj57_GLOBAL__N__33_Camp_DigimonExplanationObject_cpp_a69523363rhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004AA088",
+            "0x004AA0AC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AA050",
+        "0x004AA074",
+        "0x004AA088",
+        "0x004AA0AC"
+      ],
+      "rodata_span": {
+        "start": "0x004AA050",
+        "end": "0x004AA124"
+      },
+      "text_own_method_span": {
+        "start": "0x003DE300",
+        "end": "0x003DF460",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003DE300",
+        "0x003DF278",
+        "0x003DF288",
+        "0x003DF370",
+        "0x003DF450",
+        "0x003DF460",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DigistorageCardCheckObject.cpp",
+      "tu_hash": "1609a35e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AA27C",
+          "mangled_name": "N4camp3obj59_GLOBAL__N__35_Camp_DigistorageCardCheckObject_cpp_1609a35e7partner3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::lhs::Slot",
+          "vtable_vas": [
+            "0x004AA20C",
+            "0x004AA230"
+          ]
+        },
+        {
+          "type_info_va": "0x004AA2E4",
+          "mangled_name": "N4camp3obj59_GLOBAL__N__35_Camp_DigistorageCardCheckObject_cpp_1609a35e7partner3rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::rhs::Slot",
+          "vtable_vas": [
+            "0x004AA244",
+            "0x004AA268"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AA20C",
+        "0x004AA230",
+        "0x004AA244",
+        "0x004AA268"
+      ],
+      "rodata_span": {
+        "start": "0x004AA20C",
+        "end": "0x004AA2E4"
+      },
+      "text_own_method_span": {
+        "start": "0x003E4E68",
+        "end": "0x003E5E00",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003E4E68",
+        "0x003E4E78",
+        "0x003E5DF0",
+        "0x003E5E00",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DigistorageIndexObject.cpp",
+      "tu_hash": "f6c44fc3",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AA3F0",
+          "mangled_name": "N4camp3obj55_GLOBAL__N__31_Camp_DigistorageIndexObject_cpp_f6c44fc34SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004AA398"
+          ]
+        },
+        {
+          "type_info_va": "0x004AA448",
+          "mangled_name": "N4camp3obj55_GLOBAL__N__31_Camp_DigistorageIndexObject_cpp_f6c44fc37operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AA3B8",
+            "0x004AA3DC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AA398",
+        "0x004AA3B8",
+        "0x004AA3DC"
+      ],
+      "rodata_span": {
+        "start": "0x004AA398",
+        "end": "0x004AA448"
+      },
+      "text_own_method_span": {
+        "start": "0x003D6C70",
+        "end": "0x003D6DA4",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x003D6C70",
+        "0x003D6D48",
+        "0x003D6D94",
+        "0x003D6DA4",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DigistorageObject.cpp",
+      "tu_hash": "3f88ce77",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 8,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AA964",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce774IconE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Icon",
+          "vtable_vas": [
+            "0x004AA814",
+            "0x004AA838"
+          ]
+        },
+        {
+          "type_info_va": "0x004AA9B8",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce777partner3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::lhs::Slot",
+          "vtable_vas": [
+            "0x004AA7A4",
+            "0x004AA7C8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAA18",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce777partner3rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::rhs::Slot",
+          "vtable_vas": [
+            "0x004AA7DC",
+            "0x004AA800"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAA78",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce773lhs5title4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::title::Slot",
+          "vtable_vas": [
+            "0x004AA84C",
+            "0x004AA870"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAAD4",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce773lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004AA884",
+            "0x004AA8A8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAB30",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce773lhs7storage4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::storage::Slot",
+          "vtable_vas": [
+            "0x004AA8BC",
+            "0x004AA8E0"
+          ]
+        },
+        {
+          "type_info_va": "0x004AAB90",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce773rhs3set4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::set::Slot",
+          "vtable_vas": [
+            "0x004AA8F4",
+            "0x004AA918"
+          ]
+        },
+        {
+          "type_info_va": "0x004AABEC",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_DigistorageObject_cpp_3f88ce777operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AA92C",
+            "0x004AA950"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AA7A4",
+        "0x004AA7C8",
+        "0x004AA7DC",
+        "0x004AA800",
+        "0x004AA814",
+        "0x004AA838",
+        "0x004AA84C",
+        "0x004AA870",
+        "0x004AA884",
+        "0x004AA8A8",
+        "0x004AA8BC",
+        "0x004AA8E0",
+        "0x004AA8F4",
+        "0x004AA918",
+        "0x004AA92C",
+        "0x004AA950"
+      ],
+      "rodata_span": {
+        "start": "0x004AA7A4",
+        "end": "0x004AABEC"
+      },
+      "text_own_method_span": {
+        "start": "0x003B6CC0",
+        "end": "0x003BA004",
+        "method_count": 14
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003B6CC0",
+        "0x003B6CD8",
+        "0x003B6D14",
+        "0x003B6D80",
+        "0x003B6DF4",
+        "0x003B6E30",
+        "0x003B6E74",
+        "0x003B6E84",
+        "0x003B7184",
+        "0x003B71A4",
+        "0x003B7298",
+        "0x003B9354",
+        "0x003B9390",
+        "0x003BA004",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_DotRainObject.cpp",
+      "tu_hash": "9bb28bd2",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AAEB4",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_DotRainObject_cpp_9bb28bd26BulletE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Bullet",
+          "vtable_vas": [
+            "0x004AAF04",
+            "0x004AAF24",
+            "0x004AAF44"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AAF04",
+        "0x004AAF24",
+        "0x004AAF44"
+      ],
+      "rodata_span": {
+        "start": "0x004AAEB4",
+        "end": "0x004AAF44"
+      },
+      "text_own_method_span": {
+        "start": "0x0038F7C8",
+        "end": "0x004608B8",
+        "method_count": 11
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002A51D4",
+        "0x0038F7C8",
+        "0x0038F7D0",
+        "0x0038F920",
+        "0x00405990",
+        "0x00405A64",
+        "0x00405AF8",
+        "0x00406084",
+        "0x00406280",
+        "0x0045F354",
+        "0x0046085C",
+        "0x004608B8"
+      ]
+    },
+    {
+      "source_file": "Camp_EggSelectObject.cpp",
+      "tu_hash": "25ae4ca9",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AB300",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_EggSelectObject_cpp_25ae4ca93rhs5stand4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::stand::Slot",
+          "vtable_vas": [
+            "0x004AB1E8",
+            "0x004AB20C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AB35C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_EggSelectObject_cpp_25ae4ca93rhs6window4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::window::Slot",
+          "vtable_vas": [
+            "0x004AB220",
+            "0x004AB244"
+          ]
+        },
+        {
+          "type_info_va": "0x004AB3B8",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_EggSelectObject_cpp_25ae4ca93lhs6select4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::select::Slot",
+          "vtable_vas": [
+            "0x004AB258",
+            "0x004AB27C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AB414",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_EggSelectObject_cpp_25ae4ca93lhs3dot4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::dot::Slot",
+          "vtable_vas": [
+            "0x004AB290",
+            "0x004AB2B4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AB46C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_EggSelectObject_cpp_25ae4ca94deco4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::deco::Slot",
+          "vtable_vas": [
+            "0x004AB2C8",
+            "0x004AB2EC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AB1E8",
+        "0x004AB20C",
+        "0x004AB220",
+        "0x004AB244",
+        "0x004AB258",
+        "0x004AB27C",
+        "0x004AB290",
+        "0x004AB2B4",
+        "0x004AB2C8",
+        "0x004AB2EC"
+      ],
+      "rodata_span": {
+        "start": "0x004AB1E8",
+        "end": "0x004AB46C"
+      },
+      "text_own_method_span": {
+        "start": "0x0039DA28",
+        "end": "0x0039EB70",
+        "method_count": 9
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x0039DA28",
+        "0x0039DDC0",
+        "0x0039DDFC",
+        "0x0039DEDC",
+        "0x0039DF18",
+        "0x0039DF48",
+        "0x0039DF84",
+        "0x0039EB50",
+        "0x0039EB70",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_ElevatorObject.cpp",
+      "tu_hash": "39d3cdcc",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AB574",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_ElevatorObject_cpp_39d3cdcc3lhs5floor4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::floor::Slot",
+          "vtable_vas": [
+            "0x004AB504",
+            "0x004AB528"
+          ]
+        },
+        {
+          "type_info_va": "0x004AB5CC",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_ElevatorObject_cpp_39d3cdcc7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AB53C",
+            "0x004AB560"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AB504",
+        "0x004AB528",
+        "0x004AB53C",
+        "0x004AB560"
+      ],
+      "rodata_span": {
+        "start": "0x004AB504",
+        "end": "0x004AB5CC"
+      },
+      "text_own_method_span": {
+        "start": "0x00396BAC",
+        "end": "0x003979A4",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00396BAC",
+        "0x003978B8",
+        "0x003978C8",
+        "0x00397994",
+        "0x003979A4",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_EndrollObject.cpp",
+      "tu_hash": "3f88ce77",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AB9B0",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_EndrollObject_cpp_3f88ce774BaseE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Base",
+          "vtable_vas": [
+            "0x004AB87C",
+            "0x004AB8A0"
+          ]
+        },
+        {
+          "type_info_va": "0x004ABA00",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_EndrollObject_cpp_3f88ce7711BulletTitleE",
+          "demangled_name": "camp::obj::(anonymous namespace)::BulletTitle",
+          "vtable_vas": [
+            "0x004AB8B4",
+            "0x004AB8D8"
+          ]
+        },
+        {
+          "type_info_va": "0x004ABA58",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_EndrollObject_cpp_3f88ce7710BulletNameE",
+          "demangled_name": "camp::obj::(anonymous namespace)::BulletName",
+          "vtable_vas": [
+            "0x004AB8EC",
+            "0x004AB910"
+          ]
+        },
+        {
+          "type_info_va": "0x004ABAAC",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_EndrollObject_cpp_3f88ce7710BulletTextE",
+          "demangled_name": "camp::obj::(anonymous namespace)::BulletText",
+          "vtable_vas": [
+            "0x004AB924",
+            "0x004AB948"
+          ]
+        },
+        {
+          "type_info_va": "0x004ABB00",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_EndrollObject_cpp_3f88ce7711CopyTextureE",
+          "demangled_name": "camp::obj::(anonymous namespace)::CopyTexture",
+          "vtable_vas": [
+            "0x004AB95C",
+            "0x004AB97C",
+            "0x004AB99C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AB87C",
+        "0x004AB8A0",
+        "0x004AB8B4",
+        "0x004AB8D8",
+        "0x004AB8EC",
+        "0x004AB910",
+        "0x004AB924",
+        "0x004AB948",
+        "0x004AB95C",
+        "0x004AB97C",
+        "0x004AB99C"
+      ],
+      "rodata_span": {
+        "start": "0x004AB87C",
+        "end": "0x004ABB00"
+      },
+      "text_own_method_span": {
+        "start": "0x00295364",
+        "end": "0x00460920",
+        "method_count": 12
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF614",
+        "0x0026F098",
+        "0x00295364",
+        "0x00295420",
+        "0x002A51D4",
+        "0x0038F988",
+        "0x0038FA28",
+        "0x0038FA38",
+        "0x0038FA50",
+        "0x0038FA60",
+        "0x0038FA78",
+        "0x0038FA88",
+        "0x0038FAF0",
+        "0x003EFE48",
+        "0x00423BF4",
+        "0x0045E9DC",
+        "0x0045F3DC",
+        "0x00460920",
+        "0x004609E4"
+      ]
+    },
+    {
+      "source_file": "Camp_Fade.cpp",
+      "tu_hash": "e70e5185",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A2F9C",
+          "mangled_name": "N4camp4fade37_GLOBAL__N__13_Camp_Fade_cpp_e70e51858InSpriteE",
+          "demangled_name": "camp::fade::(anonymous namespace)::InSprite",
+          "vtable_vas": [
+            "0x004A3034",
+            "0x004A3054",
+            "0x004A3074"
+          ]
+        },
+        {
+          "type_info_va": "0x004A2FE8",
+          "mangled_name": "N4camp4fade37_GLOBAL__N__13_Camp_Fade_cpp_e70e51859OutSpriteE",
+          "demangled_name": "camp::fade::(anonymous namespace)::OutSprite",
+          "vtable_vas": [
+            "0x004A3088",
+            "0x004A30A8",
+            "0x004A30C8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3034",
+        "0x004A3054",
+        "0x004A3074",
+        "0x004A3088",
+        "0x004A30A8",
+        "0x004A30C8"
+      ],
+      "rodata_span": {
+        "start": "0x004A2F9C",
+        "end": "0x004A30C8"
+      },
+      "text_own_method_span": {
+        "start": "0x0040D5F8",
+        "end": "0x00460D08",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002A51CC",
+        "0x002A51D4",
+        "0x0040D5F8",
+        "0x0040D65C",
+        "0x0040D694",
+        "0x0040D6F8",
+        "0x004609E4",
+        "0x00460C08",
+        "0x00460C6C",
+        "0x00460CA4",
+        "0x00460D08"
+      ]
+    },
+    {
+      "source_file": "Camp_FishLogObject.cpp",
+      "tu_hash": "2f10d257",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ABBB4",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_FishLogObject_cpp_2f10d2573lhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004ABB7C",
+            "0x004ABBA0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ABB7C",
+        "0x004ABBA0"
+      ],
+      "rodata_span": {
+        "start": "0x004ABB7C",
+        "end": "0x004ABBB4"
+      },
+      "text_own_method_span": {
+        "start": "0x00391644",
+        "end": "0x00391654",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x00391644",
+        "0x00391654",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_FoodResultObject.cpp",
+      "tu_hash": "2f10d257",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ABC8C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FoodResultObject_cpp_2f10d2574SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004ABC54",
+            "0x004ABC78"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ABC54",
+        "0x004ABC78"
+      ],
+      "rodata_span": {
+        "start": "0x004ABC54",
+        "end": "0x004ABC8C"
+      },
+      "text_own_method_span": {
+        "start": "0x003A372C",
+        "end": "0x003A373C",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003A372C",
+        "0x003A373C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_FriendListObject.cpp",
+      "tu_hash": "cc83f764",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC060",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FriendListObject_cpp_cc83f7643lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004ABF48",
+            "0x004ABF6C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AC0BC",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FriendListObject_cpp_cc83f7643lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004ABF80",
+            "0x004ABFA4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AC118",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FriendListObject_cpp_cc83f7643lhs5rival4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::rival::Slot",
+          "vtable_vas": [
+            "0x004ABFB8",
+            "0x004ABFDC"
+          ]
+        },
+        {
+          "type_info_va": "0x004AC174",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FriendListObject_cpp_cc83f7643lhs6player4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::player::Slot",
+          "vtable_vas": [
+            "0x004ABFF0",
+            "0x004AC014"
+          ]
+        },
+        {
+          "type_info_va": "0x004AC1D0",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_FriendListObject_cpp_cc83f7647operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AC028",
+            "0x004AC04C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ABF48",
+        "0x004ABF6C",
+        "0x004ABF80",
+        "0x004ABFA4",
+        "0x004ABFB8",
+        "0x004ABFDC",
+        "0x004ABFF0",
+        "0x004AC014",
+        "0x004AC028",
+        "0x004AC04C"
+      ],
+      "rodata_span": {
+        "start": "0x004ABF48",
+        "end": "0x004AC1D0"
+      },
+      "text_own_method_span": {
+        "start": "0x003A3824",
+        "end": "0x003A71C8",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003A3824",
+        "0x003A4724",
+        "0x003A4784",
+        "0x003A47C0",
+        "0x003A5C14",
+        "0x003A71A8",
+        "0x003A71C8",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_GenericAttachmentReelObject.cpp",
+      "tu_hash": "8150ad4d",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC2C4",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_GenericAttachmentReelObject_cpp_8150ad4d3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AC28C",
+            "0x004AC2B0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC28C",
+        "0x004AC2B0"
+      ],
+      "rodata_span": {
+        "start": "0x004AC28C",
+        "end": "0x004AC2C4"
+      },
+      "text_own_method_span": {
+        "start": "0x003E9984",
+        "end": "0x003EA4E0",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003E9984",
+        "0x003EA4D0",
+        "0x003EA4E0",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_GenericReelObject.cpp",
+      "tu_hash": "8150ad4d",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC3C4",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_GenericReelObject_cpp_8150ad4d3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AC38C",
+            "0x004AC3B0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC38C",
+        "0x004AC3B0"
+      ],
+      "rodata_span": {
+        "start": "0x004AC38C",
+        "end": "0x004AC3C4"
+      },
+      "text_own_method_span": {
+        "start": "0x003BA09C",
+        "end": "0x003BAB58",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003BA09C",
+        "0x003BAB48",
+        "0x003BAB58",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_HexRiseObject.cpp",
+      "tu_hash": "941d0225",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC428",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_HexRiseObject_cpp_941d02256BulletE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Bullet",
+          "vtable_vas": [
+            "0x004AC478",
+            "0x004AC4A0",
+            "0x004AC4B4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC478",
+        "0x004AC4A0",
+        "0x004AC4B4"
+      ],
+      "rodata_span": {
+        "start": "0x004AC428",
+        "end": "0x004AC4B4"
+      },
+      "text_own_method_span": {
+        "start": "0x0035CB70",
+        "end": "0x00391870",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x0013D070",
+        "0x0013D0E8",
+        "0x0035CB70",
+        "0x0035CBE4",
+        "0x0035CC78",
+        "0x00391740",
+        "0x00391870",
+        "0x0044DD34",
+        "0x0044DD3C",
+        "0x0045E7C4"
+      ]
+    },
+    {
+      "source_file": "Camp_ItemTargetObject.cpp",
+      "tu_hash": "cc83f764",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC750",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_ItemTargetObject_cpp_cc83f7643lhs6target4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::target::Slot",
+          "vtable_vas": [
+            "0x004AC718",
+            "0x004AC73C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC718",
+        "0x004AC73C"
+      ],
+      "rodata_span": {
+        "start": "0x004AC718",
+        "end": "0x004AC750"
+      },
+      "text_own_method_span": {
+        "start": "0x003A7240",
+        "end": "0x003A8060",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003A7240",
+        "0x003A8050",
+        "0x003A8060",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_LobbyColorObject.cpp",
+      "tu_hash": "abb8f783",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC840",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_LobbyColorObject_cpp_abb8f7833rhs4team4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::team::Slot",
+          "vtable_vas": [
+            "0x004AC808",
+            "0x004AC82C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC808",
+        "0x004AC82C"
+      ],
+      "rodata_span": {
+        "start": "0x004AC808",
+        "end": "0x004AC840"
+      },
+      "text_own_method_span": {
+        "start": "0x003A8168",
+        "end": "0x003A8F98",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003A8168",
+        "0x003A8F88",
+        "0x003A8F98",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_LobbyIndexObject.cpp",
+      "tu_hash": "39d3cdcc",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC908",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_LobbyIndexObject_cpp_39d3cdcc3rhs6select4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::select::Slot",
+          "vtable_vas": [
+            "0x004AC8D0",
+            "0x004AC8F4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC8D0",
+        "0x004AC8F4"
+      ],
+      "rodata_span": {
+        "start": "0x004AC8D0",
+        "end": "0x004AC908"
+      },
+      "text_own_method_span": {
+        "start": "0x003A9090",
+        "end": "0x003AA0B4",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003A9090",
+        "0x003AA0A4",
+        "0x003AA0B4",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_LobbyRuleObject.cpp",
+      "tu_hash": "abb8f783",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AC9EC",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_LobbyRuleObject_cpp_abb8f7833rhs4rule4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::rule::Slot",
+          "vtable_vas": [
+            "0x004AC9B4",
+            "0x004AC9D8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AC9B4",
+        "0x004AC9D8"
+      ],
+      "rodata_span": {
+        "start": "0x004AC9B4",
+        "end": "0x004AC9EC"
+      },
+      "text_own_method_span": {
+        "start": "0x0039EC14",
+        "end": "0x0039FA4C",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x0039EC14",
+        "0x0039FA3C",
+        "0x0039FA4C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_LobbyViewerObject.cpp",
+      "tu_hash": "da78987c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ACCF8",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_LobbyViewerObject_cpp_da78987c3lhs4view4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::view::Slot",
+          "vtable_vas": [
+            "0x004ACC88",
+            "0x004ACCAC"
+          ]
+        },
+        {
+          "type_info_va": "0x004ACD54",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_LobbyViewerObject_cpp_da78987c7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004ACCC0",
+            "0x004ACCE4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ACC88",
+        "0x004ACCAC",
+        "0x004ACCC0",
+        "0x004ACCE4"
+      ],
+      "rodata_span": {
+        "start": "0x004ACC88",
+        "end": "0x004ACD54"
+      },
+      "text_own_method_span": {
+        "start": "0x003BAC70",
+        "end": "0x003BCC7C",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003BAC70",
+        "0x003BCB58",
+        "0x003BCB68",
+        "0x003BCC6C",
+        "0x003BCC7C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_Log.cpp",
+      "tu_hash": "25ae4ca9",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A30DC",
+          "mangled_name": "N4camp36_GLOBAL__N__12_Camp_Log_cpp_25ae4ca94SlotE",
+          "demangled_name": "camp::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004A3134",
+            "0x004A3158"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A3134",
+        "0x004A3158"
+      ],
+      "rodata_span": {
+        "start": "0x004A30DC",
+        "end": "0x004A3158"
+      },
+      "text_own_method_span": {
+        "start": "0x003570E4",
+        "end": "0x0045E8F0",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002A6280",
+        "0x003570E4",
+        "0x003570F4",
+        "0x003EFE48",
+        "0x0045E8F0"
+      ]
+    },
+    {
+      "source_file": "Camp_LogoObject.cpp",
+      "tu_hash": "8dce6b6c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ACE50",
+          "mangled_name": "N4camp3obj43_GLOBAL__N__19_Camp_LogoObject_cpp_8dce6b6c7_SpriteE",
+          "demangled_name": "camp::obj::(anonymous namespace)::_Sprite",
+          "vtable_vas": [
+            "0x004ACDFC",
+            "0x004ACE1C",
+            "0x004ACE3C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ACDFC",
+        "0x004ACE1C",
+        "0x004ACE3C"
+      ],
+      "rodata_span": {
+        "start": "0x004ACDFC",
+        "end": "0x004ACE50"
+      },
+      "text_own_method_span": {
+        "start": "0x00292EAC",
+        "end": "0x0045E464",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF614",
+        "0x00292EAC",
+        "0x0038A8E8",
+        "0x0038A8F0",
+        "0x0038AEE4",
+        "0x00423BF4",
+        "0x0045E414",
+        "0x0045E464"
+      ]
+    },
+    {
+      "source_file": "Camp_MailDetailObject.cpp",
+      "tu_hash": "1b1c0e96",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ACF4C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_MailDetailObject_cpp_1b1c0e963lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004ACF14",
+            "0x004ACF38"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ACF14",
+        "0x004ACF38"
+      ],
+      "rodata_span": {
+        "start": "0x004ACF14",
+        "end": "0x004ACF4C"
+      },
+      "text_own_method_span": {
+        "start": "0x003AA260",
+        "end": "0x003ABC84",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003AA260",
+        "0x003ABC74",
+        "0x003ABC84",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_MansionElevatorObject.cpp",
+      "tu_hash": "da78987c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AD054",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_MansionElevatorObject_cpp_da78987c3lhs5floor4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::floor::Slot",
+          "vtable_vas": [
+            "0x004ACFE4",
+            "0x004AD008"
+          ]
+        },
+        {
+          "type_info_va": "0x004AD0B4",
+          "mangled_name": "N4camp3obj54_GLOBAL__N__30_Camp_MansionElevatorObject_cpp_da78987c7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AD01C",
+            "0x004AD040"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ACFE4",
+        "0x004AD008",
+        "0x004AD01C",
+        "0x004AD040"
+      ],
+      "rodata_span": {
+        "start": "0x004ACFE4",
+        "end": "0x004AD0B4"
+      },
+      "text_own_method_span": {
+        "start": "0x003D5E10",
+        "end": "0x003D6B68",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003D5E10",
+        "0x003D6A7C",
+        "0x003D6A8C",
+        "0x003D6B58",
+        "0x003D6B68",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_MapMenuObject.cpp",
+      "tu_hash": "c8994f8e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AD170",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_MapMenuObject_cpp_c8994f8e3lhs3map4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::map::Slot",
+          "vtable_vas": [
+            "0x004AD138",
+            "0x004AD15C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AD138",
+        "0x004AD15C"
+      ],
+      "rodata_span": {
+        "start": "0x004AD138",
+        "end": "0x004AD170"
+      },
+      "text_own_method_span": {
+        "start": "0x00391994",
+        "end": "0x00392964",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00391994",
+        "0x00392954",
+        "0x00392964",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_MessageObject.cpp",
+      "tu_hash": "3f34bc74",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AD26C",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_MessageObject_cpp_3f34bc748QuestionE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Question",
+          "vtable_vas": [
+            "0x004AD234",
+            "0x004AD258"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AD234",
+        "0x004AD258"
+      ],
+      "rodata_span": {
+        "start": "0x004AD234",
+        "end": "0x004AD26C"
+      },
+      "text_own_method_span": {
+        "start": "0x00392ACC",
+        "end": "0x00392B7C",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x00392ACC",
+        "0x00392B6C",
+        "0x00392B7C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_MgmElevatorObject.cpp",
+      "tu_hash": "a6952336",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AD474",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_MgmElevatorObject_cpp_a69523363lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AD394",
+            "0x004AD3B8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AD4D0",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_MgmElevatorObject_cpp_a69523363lhs4deco4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::deco::Slot",
+          "vtable_vas": [
+            "0x004AD3CC",
+            "0x004AD3F0"
+          ]
+        },
+        {
+          "type_info_va": "0x004AD52C",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_MgmElevatorObject_cpp_a69523363rhs4deco4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::deco::Slot",
+          "vtable_vas": [
+            "0x004AD404",
+            "0x004AD428"
+          ]
+        },
+        {
+          "type_info_va": "0x004AD588",
+          "mangled_name": "N4camp3obj50_GLOBAL__N__26_Camp_MgmElevatorObject_cpp_a69523367operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AD43C",
+            "0x004AD460"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AD394",
+        "0x004AD3B8",
+        "0x004AD3CC",
+        "0x004AD3F0",
+        "0x004AD404",
+        "0x004AD428",
+        "0x004AD43C",
+        "0x004AD460"
+      ],
+      "rodata_span": {
+        "start": "0x004AD394",
+        "end": "0x004AD588"
+      },
+      "text_own_method_span": {
+        "start": "0x003BCDB8",
+        "end": "0x003BDE68",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003BCDB8",
+        "0x003BCDEC",
+        "0x003BDCF0",
+        "0x003BDD48",
+        "0x003BDE68",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_MiniMapObject.cpp",
+      "tu_hash": "a89a8849",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ADAAC",
+          "mangled_name": "N4camp3obj46_GLOBAL__N__22_Camp_MiniMapObject_cpp_a89a88499TexDrawerE",
+          "demangled_name": "camp::obj::(anonymous namespace)::TexDrawer",
+          "vtable_vas": [
+            "0x004ADA74",
+            "0x004ADA98"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ADA74",
+        "0x004ADA98"
+      ],
+      "rodata_span": {
+        "start": "0x004ADA74",
+        "end": "0x004ADAAC"
+      },
+      "text_own_method_span": {
+        "start": "0x00392C60",
+        "end": "0x0045E96C",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002A6280",
+        "0x00392C60",
+        "0x00392C70",
+        "0x003EFE48",
+        "0x0045E96C"
+      ]
+    },
+    {
+      "source_file": "Camp_NewsObject.cpp",
+      "tu_hash": "38443bd5",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ADC3C",
+          "mangled_name": "N4camp3obj43_GLOBAL__N__19_Camp_NewsObject_cpp_38443bd53lhs5title4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::title::Slot",
+          "vtable_vas": [
+            "0x004ADB94",
+            "0x004ADBB8"
+          ]
+        },
+        {
+          "type_info_va": "0x004ADC90",
+          "mangled_name": "N4camp3obj43_GLOBAL__N__19_Camp_NewsObject_cpp_38443bd53lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004ADBCC",
+            "0x004ADBF0"
+          ]
+        },
+        {
+          "type_info_va": "0x004ADCE4",
+          "mangled_name": "N4camp3obj43_GLOBAL__N__19_Camp_NewsObject_cpp_38443bd57operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004ADC04",
+            "0x004ADC28"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ADB94",
+        "0x004ADBB8",
+        "0x004ADBCC",
+        "0x004ADBF0",
+        "0x004ADC04",
+        "0x004ADC28"
+      ],
+      "rodata_span": {
+        "start": "0x004ADB94",
+        "end": "0x004ADCE4"
+      },
+      "text_own_method_span": {
+        "start": "0x0038B09C",
+        "end": "0x0038C6CC",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x0038B09C",
+        "0x0038BB38",
+        "0x0038C6AC",
+        "0x0038C6CC",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_PartnerGaugeObject.cpp",
+      "tu_hash": "cab2f724",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004ADE20",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_PartnerGaugeObject_cpp_cab2f7243lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004ADDB0",
+            "0x004ADDD4"
+          ]
+        },
+        {
+          "type_info_va": "0x004ADE78",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_PartnerGaugeObject_cpp_cab2f7243rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::Slot",
+          "vtable_vas": [
+            "0x004ADDE8",
+            "0x004ADE0C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ADDB0",
+        "0x004ADDD4",
+        "0x004ADDE8",
+        "0x004ADE0C"
+      ],
+      "rodata_span": {
+        "start": "0x004ADDB0",
+        "end": "0x004ADE78"
+      },
+      "text_own_method_span": {
+        "start": "0x003C2BC0",
+        "end": "0x003C45C8",
+        "method_count": 6
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003C2BC0",
+        "0x003C42F4",
+        "0x003C4304",
+        "0x003C4448",
+        "0x003C45B8",
+        "0x003C45C8",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RankingBattleIndexObject.cpp",
+      "tu_hash": "f6c44fc3",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AE010",
+          "mangled_name": "N4camp3obj57_GLOBAL__N__33_Camp_RankingBattleIndexObject_cpp_f6c44fc34SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004ADFB8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AE068",
+          "mangled_name": "N4camp3obj57_GLOBAL__N__33_Camp_RankingBattleIndexObject_cpp_f6c44fc37operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004ADFD8",
+            "0x004ADFFC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004ADFB8",
+        "0x004ADFD8",
+        "0x004ADFFC"
+      ],
+      "rodata_span": {
+        "start": "0x004ADFB8",
+        "end": "0x004AE068"
+      },
+      "text_own_method_span": {
+        "start": "0x003DF53C",
+        "end": "0x003DF64C",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x003DF53C",
+        "0x003DF5F0",
+        "0x003DF63C",
+        "0x003DF64C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RankingBattleListObject.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AE44C",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingBattleListObject_cpp_53f42fb83lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004AE334",
+            "0x004AE358"
+          ]
+        },
+        {
+          "type_info_va": "0x004AE4B0",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingBattleListObject_cpp_53f42fb83lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AE36C",
+            "0x004AE390"
+          ]
+        },
+        {
+          "type_info_va": "0x004AE510",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingBattleListObject_cpp_53f42fb83lhs5rival4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::rival::Slot",
+          "vtable_vas": [
+            "0x004AE3A4",
+            "0x004AE3C8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AE574",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingBattleListObject_cpp_53f42fb83lhs6player4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::player::Slot",
+          "vtable_vas": [
+            "0x004AE3DC",
+            "0x004AE400"
+          ]
+        },
+        {
+          "type_info_va": "0x004AE5D8",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingBattleListObject_cpp_53f42fb87operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AE414",
+            "0x004AE438"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AE334",
+        "0x004AE358",
+        "0x004AE36C",
+        "0x004AE390",
+        "0x004AE3A4",
+        "0x004AE3C8",
+        "0x004AE3DC",
+        "0x004AE400",
+        "0x004AE414",
+        "0x004AE438"
+      ],
+      "rodata_span": {
+        "start": "0x004AE334",
+        "end": "0x004AE5D8"
+      },
+      "text_own_method_span": {
+        "start": "0x003D90B0",
+        "end": "0x003DCAA4",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003D90B0",
+        "0x003DA000",
+        "0x003DA060",
+        "0x003DA09C",
+        "0x003DB4F0",
+        "0x003DCA84",
+        "0x003DCAA4",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RankingBattleResultObject.cpp",
+      "tu_hash": "1e61fe5e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AE6AC",
+          "mangled_name": "N4camp3obj58_GLOBAL__N__34_Camp_RankingBattleResultObject_cpp_1e61fe5e4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004AE674",
+            "0x004AE698"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AE674",
+        "0x004AE698"
+      ],
+      "rodata_span": {
+        "start": "0x004AE674",
+        "end": "0x004AE6AC"
+      },
+      "text_own_method_span": {
+        "start": "0x003E2204",
+        "end": "0x003E2214",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003E2204",
+        "0x003E2214",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RankingPlayerDataObject.cpp",
+      "tu_hash": "da78987c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AE764",
+          "mangled_name": "N4camp3obj56_GLOBAL__N__32_Camp_RankingPlayerDataObject_cpp_da78987c3lhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004AE72C",
+            "0x004AE750"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AE72C",
+        "0x004AE750"
+      ],
+      "rodata_span": {
+        "start": "0x004AE72C",
+        "end": "0x004AE764"
+      },
+      "text_own_method_span": {
+        "start": "0x003DE1F8",
+        "end": "0x003DE208",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003DE1F8",
+        "0x003DE208",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RankingTournamentListObject.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AEB38",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_RankingTournamentListObject_cpp_53f42fb83lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004AEA20",
+            "0x004AEA44"
+          ]
+        },
+        {
+          "type_info_va": "0x004AEBA0",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_RankingTournamentListObject_cpp_53f42fb83lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AEA58",
+            "0x004AEA7C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AEC04",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_RankingTournamentListObject_cpp_53f42fb83lhs5rival4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::rival::Slot",
+          "vtable_vas": [
+            "0x004AEA90",
+            "0x004AEAB4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AEC6C",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_RankingTournamentListObject_cpp_53f42fb83lhs6player4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::player::Slot",
+          "vtable_vas": [
+            "0x004AEAC8",
+            "0x004AEAEC"
+          ]
+        },
+        {
+          "type_info_va": "0x004AECD4",
+          "mangled_name": "N4camp3obj60_GLOBAL__N__36_Camp_RankingTournamentListObject_cpp_53f42fb87operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AEB00",
+            "0x004AEB24"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AEA20",
+        "0x004AEA44",
+        "0x004AEA58",
+        "0x004AEA7C",
+        "0x004AEA90",
+        "0x004AEAB4",
+        "0x004AEAC8",
+        "0x004AEAEC",
+        "0x004AEB00",
+        "0x004AEB24"
+      ],
+      "rodata_span": {
+        "start": "0x004AEA20",
+        "end": "0x004AECD4"
+      },
+      "text_own_method_span": {
+        "start": "0x003EA5F8",
+        "end": "0x003EE34C",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EA5F8",
+        "0x003EB8DC",
+        "0x003EB93C",
+        "0x003EB978",
+        "0x003ECDB4",
+        "0x003EE32C",
+        "0x003EE34C",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RestaurantObject.cpp",
+      "tu_hash": "c26b794f",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AEE14",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_RestaurantObject_cpp_c26b794f3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AED6C",
+            "0x004AED90"
+          ]
+        },
+        {
+          "type_info_va": "0x004AEE70",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_RestaurantObject_cpp_c26b794f3rhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004AEDA4",
+            "0x004AEDC8"
+          ]
+        },
+        {
+          "type_info_va": "0x004AEECC",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_RestaurantObject_cpp_c26b794f7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AEDDC",
+            "0x004AEE00"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AED6C",
+        "0x004AED90",
+        "0x004AEDA4",
+        "0x004AEDC8",
+        "0x004AEDDC",
+        "0x004AEE00"
+      ],
+      "rodata_span": {
+        "start": "0x004AED6C",
+        "end": "0x004AEECC"
+      },
+      "text_own_method_span": {
+        "start": "0x003ABDA4",
+        "end": "0x003AD720",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003ABDA4",
+        "0x003ACB7C",
+        "0x003ACBB8",
+        "0x003AD6B4",
+        "0x003AD720",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RoomIndexObject.cpp",
+      "tu_hash": "75fcfc44",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AEFFC",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_RoomIndexObject_cpp_75fcfc444SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004AEFA4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AF04C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_RoomIndexObject_cpp_75fcfc447operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AEFC4",
+            "0x004AEFE8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AEFA4",
+        "0x004AEFC4",
+        "0x004AEFE8"
+      ],
+      "rodata_span": {
+        "start": "0x004AEFA4",
+        "end": "0x004AF04C"
+      },
+      "text_own_method_span": {
+        "start": "0x0039FB28",
+        "end": "0x0039FC30",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x0039FB28",
+        "0x0039FBD4",
+        "0x0039FC20",
+        "0x0039FC30",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_RoomListObject.cpp",
+      "tu_hash": "9015479c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AF3D0",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_RoomListObject_cpp_9015479c3lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004AF328",
+            "0x004AF34C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AF428",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_RoomListObject_cpp_9015479c3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004AF360",
+            "0x004AF384"
+          ]
+        },
+        {
+          "type_info_va": "0x004AF480",
+          "mangled_name": "N4camp3obj47_GLOBAL__N__23_Camp_RoomListObject_cpp_9015479c7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AF398",
+            "0x004AF3BC"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AF328",
+        "0x004AF34C",
+        "0x004AF360",
+        "0x004AF384",
+        "0x004AF398",
+        "0x004AF3BC"
+      ],
+      "rodata_span": {
+        "start": "0x004AF328",
+        "end": "0x004AF480"
+      },
+      "text_own_method_span": {
+        "start": "0x00397AC8",
+        "end": "0x00398E04",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x00397AC8",
+        "0x00398D28",
+        "0x00398D88",
+        "0x00398E04",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_ShopCommonObject.cpp",
+      "tu_hash": "ee357cbf",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AF58C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_ShopCommonObject_cpp_ee357cbf3bit4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::bit::Slot",
+          "vtable_vas": [
+            "0x004AF51C",
+            "0x004AF540"
+          ]
+        },
+        {
+          "type_info_va": "0x004AF5E0",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_ShopCommonObject_cpp_ee357cbf4shop4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::shop::Slot",
+          "vtable_vas": [
+            "0x004AF554",
+            "0x004AF578"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AF51C",
+        "0x004AF540",
+        "0x004AF554",
+        "0x004AF578"
+      ],
+      "rodata_span": {
+        "start": "0x004AF51C",
+        "end": "0x004AF5E0"
+      },
+      "text_own_method_span": {
+        "start": "0x003AD75C",
+        "end": "0x003AD90C",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003AD75C",
+        "0x003AD7F4",
+        "0x003AD804",
+        "0x003AD8FC",
+        "0x003AD90C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_ShopEntranceMenu.cpp",
+      "tu_hash": "2116c522",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B14CC",
+          "mangled_name": "N4camp4shop49_GLOBAL__N__25_Camp_ShopEntranceMenu_cpp_2116c5226SelectE",
+          "demangled_name": "camp::shop::(anonymous namespace)::Select",
+          "vtable_vas": [
+            "0x004B1520"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B1520"
+      ],
+      "rodata_span": {
+        "start": "0x004B14CC",
+        "end": "0x004B1520"
+      },
+      "text_own_method_span": {
+        "start": "0x003F1520",
+        "end": "0x00410F14",
+        "method_count": 10
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x003F1520",
+        "0x003F1524",
+        "0x0040F3A4",
+        "0x0040F408",
+        "0x0040F590",
+        "0x0040F5A0",
+        "0x0040F6B8",
+        "0x0040F788",
+        "0x0040F7A8",
+        "0x00410F14"
+      ]
+    },
+    {
+      "source_file": "Camp_ShopMainMenu.cpp",
+      "tu_hash": "cc83f764",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B166C",
+          "mangled_name": "N4camp4shop45_GLOBAL__N__21_Camp_ShopMainMenu_cpp_cc83f7648ShoppingE",
+          "demangled_name": "camp::shop::(anonymous namespace)::Shopping",
+          "vtable_vas": [
+            "0x004B1598"
+          ]
+        },
+        {
+          "type_info_va": "0x004B16C0",
+          "mangled_name": "N4camp4shop45_GLOBAL__N__21_Camp_ShopMainMenu_cpp_cc83f7643lhs4reel4SlotE",
+          "demangled_name": "camp::shop::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004B15C4",
+            "0x004B15E8"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1718",
+          "mangled_name": "N4camp4shop45_GLOBAL__N__21_Camp_ShopMainMenu_cpp_cc83f7643rhs4take4SlotE",
+          "demangled_name": "camp::shop::(anonymous namespace)::rhs::take::Slot",
+          "vtable_vas": [
+            "0x004B15FC",
+            "0x004B1620"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1770",
+          "mangled_name": "N4camp4shop45_GLOBAL__N__21_Camp_ShopMainMenu_cpp_cc83f7647operate4SlotE",
+          "demangled_name": "camp::shop::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004B1634",
+            "0x004B1658"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B1598",
+        "0x004B15C4",
+        "0x004B15E8",
+        "0x004B15FC",
+        "0x004B1620",
+        "0x004B1634",
+        "0x004B1658"
+      ],
+      "rodata_span": {
+        "start": "0x004B1598",
+        "end": "0x004B1770"
+      },
+      "text_own_method_span": {
+        "start": "0x0040DA48",
+        "end": "0x0040F394",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x003B2278",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0040DA48",
+        "0x0040E9C8",
+        "0x0040EA04",
+        "0x0040F2F0",
+        "0x0040F310",
+        "0x0040F320",
+        "0x0040F354",
+        "0x0040F394",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_ShopObject.cpp",
+      "tu_hash": "1b1c0e96",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AF6CC",
+          "mangled_name": "N4camp3obj43_GLOBAL__N__19_Camp_ShopObject_cpp_1b1c0e964SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004AF694",
+            "0x004AF6B8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AF694",
+        "0x004AF6B8"
+      ],
+      "rodata_span": {
+        "start": "0x004AF694",
+        "end": "0x004AF6CC"
+      },
+      "text_own_method_span": {
+        "start": "0x0038C71C",
+        "end": "0x0038DC5C",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x0038C71C",
+        "0x0038DC4C",
+        "0x0038DC5C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_StatusViewerObject.cpp",
+      "tu_hash": "1c106613",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AF9B8",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_StatusViewerObject_cpp_1c1066135tamer3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::tamer::lhs::Slot",
+          "vtable_vas": [
+            "0x004AF858",
+            "0x004AF87C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AFA14",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_StatusViewerObject_cpp_1c1066135tamer3rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::tamer::rhs::Slot",
+          "vtable_vas": [
+            "0x004AF890",
+            "0x004AF8B4"
+          ]
+        },
+        {
+          "type_info_va": "0x004AFA70",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_StatusViewerObject_cpp_1c1066137partner3lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::lhs::Slot",
+          "vtable_vas": [
+            "0x004AF910",
+            "0x004AF934"
+          ]
+        },
+        {
+          "type_info_va": "0x004AFAD0",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_StatusViewerObject_cpp_1c1066137partner3rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::partner::rhs::Slot",
+          "vtable_vas": [
+            "0x004AF948",
+            "0x004AF96C"
+          ]
+        },
+        {
+          "type_info_va": "0x004AFB30",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_StatusViewerObject_cpp_1c1066137operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004AF980",
+            "0x004AF9A4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AF858",
+        "0x004AF87C",
+        "0x004AF890",
+        "0x004AF8B4",
+        "0x004AF910",
+        "0x004AF934",
+        "0x004AF948",
+        "0x004AF96C",
+        "0x004AF980",
+        "0x004AF9A4"
+      ],
+      "rodata_span": {
+        "start": "0x004AF858",
+        "end": "0x004AFB30"
+      },
+      "text_own_method_span": {
+        "start": "0x003C5FD8",
+        "end": "0x003CA2D4",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003C5FD8",
+        "0x003C6014",
+        "0x003C6050",
+        "0x003C611C",
+        "0x003C6210",
+        "0x003C93A4",
+        "0x003C93FC",
+        "0x003CA2D4",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_StoreMainMenu.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 5,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B1974",
+          "mangled_name": "N4camp5store46_GLOBAL__N__22_Camp_StoreMainMenu_cpp_53f42fb83lhs5store4SlotE",
+          "demangled_name": "camp::store::(anonymous namespace)::lhs::store::Slot",
+          "vtable_vas": [
+            "0x004B185C",
+            "0x004B1880"
+          ]
+        },
+        {
+          "type_info_va": "0x004B19D0",
+          "mangled_name": "N4camp5store46_GLOBAL__N__22_Camp_StoreMainMenu_cpp_53f42fb83lhs4reel4SlotE",
+          "demangled_name": "camp::store::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004B1894",
+            "0x004B18B8"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1A28",
+          "mangled_name": "N4camp5store46_GLOBAL__N__22_Camp_StoreMainMenu_cpp_53f42fb83rhs4info4SlotE",
+          "demangled_name": "camp::store::(anonymous namespace)::rhs::info::Slot",
+          "vtable_vas": [
+            "0x004B18CC",
+            "0x004B18F0"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1A80",
+          "mangled_name": "N4camp5store46_GLOBAL__N__22_Camp_StoreMainMenu_cpp_53f42fb83uhs4take4SlotE",
+          "demangled_name": "camp::store::(anonymous namespace)::uhs::take::Slot",
+          "vtable_vas": [
+            "0x004B1904",
+            "0x004B1928"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1AD8",
+          "mangled_name": "N4camp5store46_GLOBAL__N__22_Camp_StoreMainMenu_cpp_53f42fb87operate4SlotE",
+          "demangled_name": "camp::store::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004B193C",
+            "0x004B1960"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B185C",
+        "0x004B1880",
+        "0x004B1894",
+        "0x004B18B8",
+        "0x004B18CC",
+        "0x004B18F0",
+        "0x004B1904",
+        "0x004B1928",
+        "0x004B193C",
+        "0x004B1960"
+      ],
+      "rodata_span": {
+        "start": "0x004B185C",
+        "end": "0x004B1AD8"
+      },
+      "text_own_method_span": {
+        "start": "0x00415020",
+        "end": "0x00416600",
+        "method_count": 7
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x00415020",
+        "0x00415B7C",
+        "0x00415BB8",
+        "0x00415BF4",
+        "0x004165A4",
+        "0x004165E0",
+        "0x00416600",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_StoreObject.cpp",
+      "tu_hash": "e9857b3c",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AFC20",
+          "mangled_name": "N4camp3obj44_GLOBAL__N__20_Camp_StoreObject_cpp_e9857b3c4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004AFBE8",
+            "0x004AFC0C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AFBE8",
+        "0x004AFC0C"
+      ],
+      "rodata_span": {
+        "start": "0x004AFBE8",
+        "end": "0x004AFC20"
+      },
+      "text_own_method_span": {
+        "start": "0x0038DD9C",
+        "end": "0x0038EE3C",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x0038DD9C",
+        "0x0038EE2C",
+        "0x0038EE3C",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TalkNamePlateObject.cpp",
+      "tu_hash": "01c606b8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004AFCE8",
+          "mangled_name": "N4camp3obj52_GLOBAL__N__28_Camp_TalkNamePlateObject_cpp_01c606b83lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004AFD98",
+            "0x004AFDBC"
+          ]
+        },
+        {
+          "type_info_va": "0x004AFD40",
+          "mangled_name": "N4camp3obj52_GLOBAL__N__28_Camp_TalkNamePlateObject_cpp_01c606b83rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::Slot",
+          "vtable_vas": [
+            "0x004AFDD0",
+            "0x004AFDF4"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004AFD98",
+        "0x004AFDBC",
+        "0x004AFDD0",
+        "0x004AFDF4"
+      ],
+      "rodata_span": {
+        "start": "0x004AFCE8",
+        "end": "0x004AFDF4"
+      },
+      "text_own_method_span": {
+        "start": "0x003CB74C",
+        "end": "0x003CB844",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003CB74C",
+        "0x003CB75C",
+        "0x003CB834",
+        "0x003CB844",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TalkText.cpp",
+      "tu_hash": "5dbee85e",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B1E78",
+          "mangled_name": "N4camp4talk41_GLOBAL__N__17_Camp_TalkText_cpp_5dbee85e7MessageE",
+          "demangled_name": "camp::talk::(anonymous namespace)::Message",
+          "vtable_vas": [
+            "0x004B1E24",
+            "0x004B1E44",
+            "0x004B1E64"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B1E24",
+        "0x004B1E44",
+        "0x004B1E64"
+      ],
+      "rodata_span": {
+        "start": "0x004B1E24",
+        "end": "0x004B1E78"
+      },
+      "text_own_method_span": {
+        "start": "0x00410FD4",
+        "end": "0x0045F2E8",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x002A4CE4",
+        "0x002A4CEC",
+        "0x00410FD4",
+        "0x00410FD8",
+        "0x0045F1D8",
+        "0x0045F2E0",
+        "0x0045F2E8"
+      ]
+    },
+    {
+      "source_file": "Camp_TitleControlObject.cpp",
+      "tu_hash": "53f42fb8",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 4,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B01C4",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TitleControlObject_cpp_53f42fb84SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004B00AC",
+            "0x004B00D0"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0218",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TitleControlObject_cpp_53f42fb89CopyrightE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Copyright",
+          "vtable_vas": [
+            "0x004B011C",
+            "0x004B013C",
+            "0x004B015C"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0270",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TitleControlObject_cpp_53f42fb89TitleFontE",
+          "demangled_name": "camp::obj::(anonymous namespace)::TitleFont",
+          "vtable_vas": [
+            "0x004B0170",
+            "0x004B0190",
+            "0x004B01B0"
+          ]
+        },
+        {
+          "type_info_va": "0x004B02C8",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TitleControlObject_cpp_53f42fb85telop4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::telop::Slot",
+          "vtable_vas": [
+            "0x004B00E4",
+            "0x004B0108"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B00AC",
+        "0x004B00D0",
+        "0x004B00E4",
+        "0x004B0108",
+        "0x004B011C",
+        "0x004B013C",
+        "0x004B015C",
+        "0x004B0170",
+        "0x004B0190",
+        "0x004B01B0"
+      ],
+      "rodata_span": {
+        "start": "0x004B00AC",
+        "end": "0x004B02C8"
+      },
+      "text_own_method_span": {
+        "start": "0x003CA360",
+        "end": "0x004609AC",
+        "method_count": 14
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A4CE4",
+        "0x002A4CEC",
+        "0x002A51CC",
+        "0x002A51D4",
+        "0x003CA360",
+        "0x003CA3F0",
+        "0x003CA400",
+        "0x003CA534",
+        "0x003CA7CC",
+        "0x003CA7DC",
+        "0x003CA898",
+        "0x003CA8B8",
+        "0x003CA8F0",
+        "0x003CA910",
+        "0x003EFE48",
+        "0x0045E9DC",
+        "0x0045F1D8",
+        "0x0045F280",
+        "0x0045F2A4",
+        "0x00460988",
+        "0x004609AC",
+        "0x004609E4"
+      ]
+    },
+    {
+      "source_file": "Camp_TournamentInfomationObject.cpp",
+      "tu_hash": "c0fe3f05",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0384",
+          "mangled_name": "N4camp3obj59_GLOBAL__N__35_Camp_TournamentInfomationObject_cpp_c0fe3f053lhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004B034C",
+            "0x004B0370"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B034C",
+        "0x004B0370"
+      ],
+      "rodata_span": {
+        "start": "0x004B034C",
+        "end": "0x004B0384"
+      },
+      "text_own_method_span": {
+        "start": "0x003E79F4",
+        "end": "0x003E7A04",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003E79F4",
+        "0x003E7A04",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TournamentListObject.cpp",
+      "tu_hash": "7972dd1a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B04C4",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_TournamentListObject_cpp_7972dd1a3lhs4reel4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::reel::Slot",
+          "vtable_vas": [
+            "0x004B0454",
+            "0x004B0478"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0524",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_TournamentListObject_cpp_7972dd1a7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004B048C",
+            "0x004B04B0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0454",
+        "0x004B0478",
+        "0x004B048C",
+        "0x004B04B0"
+      ],
+      "rodata_span": {
+        "start": "0x004B0454",
+        "end": "0x004B0524"
+      },
+      "text_own_method_span": {
+        "start": "0x003CCD3C",
+        "end": "0x003CDD64",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x003CCD3C",
+        "0x003CDC78",
+        "0x003CDC88",
+        "0x003CDD54",
+        "0x003CDD64",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TournamentObject.cpp",
+      "tu_hash": "878b590a",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0850",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_TournamentObject_cpp_878b590a7_CameraE",
+          "demangled_name": "camp::obj::(anonymous namespace)::_Camera",
+          "vtable_vas": [
+            "0x004B07BC"
+          ]
+        },
+        {
+          "type_info_va": "0x004B08A4",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_TournamentObject_cpp_878b590a5title4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::title::Slot",
+          "vtable_vas": [
+            "0x004B07E0",
+            "0x004B0804"
+          ]
+        },
+        {
+          "type_info_va": "0x004B08FC",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_TournamentObject_cpp_878b590a4main4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::main::Slot",
+          "vtable_vas": [
+            "0x004B0818",
+            "0x004B083C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B07BC",
+        "0x004B07E0",
+        "0x004B0804",
+        "0x004B0818",
+        "0x004B083C"
+      ],
+      "rodata_span": {
+        "start": "0x004B07BC",
+        "end": "0x004B08FC"
+      },
+      "text_own_method_span": {
+        "start": "0x001EF118",
+        "end": "0x003ADFB0",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF118",
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003AD9F0",
+        "0x003ADD94",
+        "0x003ADDA4",
+        "0x003ADE7C",
+        "0x003ADE8C",
+        "0x003ADF48",
+        "0x003ADFB0",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TournamentResultObject.cpp",
+      "tu_hash": "2f10d257",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B09B0",
+          "mangled_name": "N4camp3obj55_GLOBAL__N__31_Camp_TournamentResultObject_cpp_2f10d2573lhs4info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::info::Slot",
+          "vtable_vas": [
+            "0x004B0978",
+            "0x004B099C"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0978",
+        "0x004B099C"
+      ],
+      "rodata_span": {
+        "start": "0x004B0978",
+        "end": "0x004B09B0"
+      },
+      "text_own_method_span": {
+        "start": "0x003D8FA8",
+        "end": "0x003D8FB8",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003D8FA8",
+        "0x003D8FB8",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TrainingNameObject.cpp",
+      "tu_hash": "2f10d257",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0AB4",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TrainingNameObject_cpp_2f10d2574name4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::name::Slot",
+          "vtable_vas": [
+            "0x004B0A44",
+            "0x004B0A68"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0B0C",
+          "mangled_name": "N4camp3obj51_GLOBAL__N__27_Camp_TrainingNameObject_cpp_2f10d2574info4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::info::Slot",
+          "vtable_vas": [
+            "0x004B0A7C",
+            "0x004B0AA0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0A44",
+        "0x004B0A68",
+        "0x004B0A7C",
+        "0x004B0AA0"
+      ],
+      "rodata_span": {
+        "start": "0x004B0A44",
+        "end": "0x004B0B0C"
+      },
+      "text_own_method_span": {
+        "start": "0x003CA990",
+        "end": "0x003CB5CC",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003CA990",
+        "0x003CB4BC",
+        "0x003CB4CC",
+        "0x003CB5BC",
+        "0x003CB5CC",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TrainingResultObject.cpp",
+      "tu_hash": "41af75bd",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0BCC",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_TrainingResultObject_cpp_41af75bd4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::Slot",
+          "vtable_vas": [
+            "0x004B0B94",
+            "0x004B0BB8"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0B94",
+        "0x004B0BB8"
+      ],
+      "rodata_span": {
+        "start": "0x004B0B94",
+        "end": "0x004B0BCC"
+      },
+      "text_own_method_span": {
+        "start": "0x003CFF90",
+        "end": "0x003CFFA0",
+        "method_count": 2
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003CFF90",
+        "0x003CFFA0",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TrainingSelectObject.cpp",
+      "tu_hash": "9bb28bd2",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0CC4",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_TrainingSelectObject_cpp_9bb28bd23uhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::uhs::Slot",
+          "vtable_vas": [
+            "0x004B0C54",
+            "0x004B0C78"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0D1C",
+          "mangled_name": "N4camp3obj53_GLOBAL__N__29_Camp_TrainingSelectObject_cpp_9bb28bd23dhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::dhs::Slot",
+          "vtable_vas": [
+            "0x004B0C8C",
+            "0x004B0CB0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0C54",
+        "0x004B0C78",
+        "0x004B0C8C",
+        "0x004B0CB0"
+      ],
+      "rodata_span": {
+        "start": "0x004B0C54",
+        "end": "0x004B0D1C"
+      },
+      "text_own_method_span": {
+        "start": "0x003D0084",
+        "end": "0x003D15E4",
+        "method_count": 5
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003D0084",
+        "0x003D14E0",
+        "0x003D14F0",
+        "0x003D15D4",
+        "0x003D15E4",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_TransportObject.cpp",
+      "tu_hash": "c26b794f",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 3,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B0E7C",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_TransportObject_cpp_c26b794f3lhs5index4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::index::Slot",
+          "vtable_vas": [
+            "0x004B0DD4",
+            "0x004B0DF8"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0ED8",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_TransportObject_cpp_c26b794f3rhs4deco4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::deco::Slot",
+          "vtable_vas": [
+            "0x004B0E0C",
+            "0x004B0E30"
+          ]
+        },
+        {
+          "type_info_va": "0x004B0F30",
+          "mangled_name": "N4camp3obj48_GLOBAL__N__24_Camp_TransportObject_cpp_c26b794f7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::operate::Slot",
+          "vtable_vas": [
+            "0x004B0E44",
+            "0x004B0E68"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B0DD4",
+        "0x004B0DF8",
+        "0x004B0E0C",
+        "0x004B0E30",
+        "0x004B0E44",
+        "0x004B0E68"
+      ],
+      "rodata_span": {
+        "start": "0x004B0DD4",
+        "end": "0x004B0F30"
+      },
+      "text_own_method_span": {
+        "start": "0x0039FD18",
+        "end": "0x003A0704",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x0039FD18",
+        "0x003A06A8",
+        "0x003A06E4",
+        "0x003A0704",
+        "0x003EFE48",
+        "0x003F6BA4",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_VSNameInfoObject.cpp",
+      "tu_hash": "a7411263",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 6,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B116C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112634fire4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::fire::Slot",
+          "vtable_vas": [
+            "0x004B101C",
+            "0x004B1040"
+          ]
+        },
+        {
+          "type_info_va": "0x004B11C4",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112632vs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::vs::Slot",
+          "vtable_vas": [
+            "0x004B1054",
+            "0x004B1078"
+          ]
+        },
+        {
+          "type_info_va": "0x004B1218",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112633lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004B108C",
+            "0x004B10B0"
+          ]
+        },
+        {
+          "type_info_va": "0x004B126C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112633lhs7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::operate::Slot",
+          "vtable_vas": [
+            "0x004B10C4",
+            "0x004B10E8"
+          ]
+        },
+        {
+          "type_info_va": "0x004B12C8",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112633rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::Slot",
+          "vtable_vas": [
+            "0x004B10FC",
+            "0x004B1120"
+          ]
+        },
+        {
+          "type_info_va": "0x004B131C",
+          "mangled_name": "N4camp3obj49_GLOBAL__N__25_Camp_VSNameInfoObject_cpp_a74112633rhs7operate4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::operate::Slot",
+          "vtable_vas": [
+            "0x004B1134",
+            "0x004B1158"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B101C",
+        "0x004B1040",
+        "0x004B1054",
+        "0x004B1078",
+        "0x004B108C",
+        "0x004B10B0",
+        "0x004B10C4",
+        "0x004B10E8",
+        "0x004B10FC",
+        "0x004B1120",
+        "0x004B1134",
+        "0x004B1158"
+      ],
+      "rodata_span": {
+        "start": "0x004B101C",
+        "end": "0x004B131C"
+      },
+      "text_own_method_span": {
+        "start": "0x003ADFC0",
+        "end": "0x003AF048",
+        "method_count": 8
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x003ADFC0",
+        "0x003AE00C",
+        "0x003AE754",
+        "0x003AE790",
+        "0x003AEDFC",
+        "0x003AEE38",
+        "0x003AEE70",
+        "0x003AF048",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "Camp_VSNameObject.cpp",
+      "tu_hash": "75fcfc44",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 2,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004B142C",
+          "mangled_name": "N4camp3obj45_GLOBAL__N__21_Camp_VSNameObject_cpp_75fcfc443lhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::lhs::Slot",
+          "vtable_vas": [
+            "0x004B13BC",
+            "0x004B13E0"
+          ]
+        },
+        {
+          "type_info_va": "0x004B147C",
+          "mangled_name": "N4camp3obj45_GLOBAL__N__21_Camp_VSNameObject_cpp_75fcfc443rhs4SlotE",
+          "demangled_name": "camp::obj::(anonymous namespace)::rhs::Slot",
+          "vtable_vas": [
+            "0x004B13F4",
+            "0x004B1418"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004B13BC",
+        "0x004B13E0",
+        "0x004B13F4",
+        "0x004B1418"
+      ],
+      "rodata_span": {
+        "start": "0x004B13BC",
+        "end": "0x004B147C"
+      },
+      "text_own_method_span": {
+        "start": "0x0038F0D0",
+        "end": "0x0038F1F0",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x0026F098",
+        "0x002A6280",
+        "0x0038F0D0",
+        "0x0038F0E0",
+        "0x0038F1E0",
+        "0x0038F1F0",
+        "0x003EFE48",
+        "0x0045E9DC"
+      ]
+    },
+    {
+      "source_file": "NetworkProtocol_RR.cpp",
+      "tu_hash": "88cd48b9",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A2E74",
+          "mangled_name": "N2tc3net46_GLOBAL__N__22_NetworkProtocol_RR_cpp_88cd48b916NetworkClient_RRE",
+          "demangled_name": "tc::net::(anonymous namespace)::NetworkClient_RR",
+          "vtable_vas": [
+            "0x004A2E80"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A2E80"
+      ],
+      "rodata_span": {
+        "start": "0x004A2E74",
+        "end": "0x004A2E80"
+      },
+      "text_own_method_span": {
+        "start": "0x001EED3C",
+        "end": "0x001EED3C",
+        "method_count": 1
+      },
+      "virtual_method_vas": [
+        "0x001EED3C"
+      ]
+    },
+    {
+      "source_file": "ResourceInit.cpp",
+      "tu_hash": "cc83f764",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A2D3C",
+          "mangled_name": "N40_GLOBAL__N__16_ResourceInit_cpp_cc83f76419ResourceInitializerE",
+          "demangled_name": "(anonymous namespace)::ResourceInitializer",
+          "vtable_vas": [
+            "0x004A2D90"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A2D90"
+      ],
+      "rodata_span": {
+        "start": "0x004A2D3C",
+        "end": "0x004A2D90"
+      },
+      "text_own_method_span": {
+        "start": "0x002128C4",
+        "end": "0x00215D18",
+        "method_count": 3
+      },
+      "virtual_method_vas": [
+        "0x001EF5E8",
+        "0x001EF5EC",
+        "0x002128C4",
+        "0x00212954",
+        "0x00215D18"
+      ]
+    },
+    {
+      "source_file": "ScreenBreakEffect.cpp",
+      "tu_hash": "d403d5da",
+      "provenance": "rtti_anonymous_namespace",
+      "anonymous_class_count": 1,
+      "anonymous_classes": [
+        {
+          "type_info_va": "0x004A2DB4",
+          "mangled_name": "N45_GLOBAL__N__21_ScreenBreakEffect_cpp_d403d5da16HexaEffectObjectE",
+          "demangled_name": "(anonymous namespace)::HexaEffectObject",
+          "vtable_vas": [
+            "0x004A2DC0"
+          ]
+        }
+      ],
+      "co_located_public_classes": [],
+      "vtable_vas": [
+        "0x004A2DC0"
+      ],
+      "rodata_span": {
+        "start": "0x004A2DB4",
+        "end": "0x004A2DC0"
+      },
+      "text_own_method_span": {
+        "start": "0x0015DD74",
+        "end": "0x00215B54",
+        "method_count": 4
+      },
+      "virtual_method_vas": [
+        "0x0015DD74",
+        "0x00215AB0",
+        "0x00215B10",
+        "0x00215B54"
+      ]
+    }
+  ]
+}

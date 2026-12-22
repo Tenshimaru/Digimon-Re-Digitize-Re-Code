@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "title_id": "00040000000AFC00",
+  "camera_frame": {
+    "width": 400,
+    "height": 240,
+    "reticle_crop": [
+      120,
+      40,
+      280,
+      200
+    ]
+  },
+  "cards": [
+    {
+      "id": "qr_01_receptionist_power",
+      "filename": "qr_01_receptionist_power.png",
+      "code": "RECODE1FCOL0001",
+      "title": "Colosseum 1F: Receptionist's True Power",
+      "category": "Colosseum Special Battle",
+      "floor": "1F"
+    },
+    {
+      "id": "qr_02_orders_mean_nothing",
+      "filename": "qr_02_orders_mean_nothing.png",
+      "code": "RECODE10FCOL002",
+      "title": "Colosseum 10F: Orders Mean Nothing",
+      "category": "Colosseum Special Battle",
+      "floor": "10F"
+    },
+    {
+      "id": "qr_03_flow_of_time",
+      "filename": "qr_03_flow_of_time.png",
+      "code": "RECODE20FCOL003",
+      "title": "Colosseum 20F: The Flow of Time Is Cruel",
+      "category": "Colosseum Special Battle",
+      "floor": "20F"
+    },
+    {
+      "id": "qr_04_jogress_evolve",
+      "filename": "qr_04_jogress_evolve.png",
+      "code": "RECODE30FCOL004",
+      "title": "Colosseum 30F: Let's Jogress Evolve!",
+      "category": "Colosseum Special Battle",
+      "floor": "30F"
+    },
+    {
+      "id": "qr_05_godspeed_knight",
+      "filename": "qr_05_godspeed_knight.png",
+      "code": "RECODE40FULFV05",
+      "title": "Colosseum 40F: The Unseen Godspeed Knight (UlforceV-dramon)",
+      "category": "Colosseum Special Battle",
+      "floor": "40F"
+    },
+    {
+      "id": "qr_06_storage_omegamon",
+      "filename": "qr_06_storage_omegamon.png",
+      "code": "RECODECARDOMEGA",
+      "title": "DigiStorage Summon Card: Omegamon",
+      "category": "DigiStorage Card",
+      "floor": "1F Terminal"
+    },
+    {
+      "id": "qr_07_storage_dukemon",
+      "filename": "qr_07_storage_dukemon.png",
+      "code": "RECODECARDDUKE7",
+      "title": "DigiStorage Summon Card: Dukemon",
+      "category": "DigiStorage Card",
+      "floor": "1F Terminal"
+    },
+    {
+      "id": "qr_08_supply_pack",
+      "filename": "qr_08_supply_pack.png",
+      "code": "RECODESUPPLY008",
+      "title": "Tamer Supply Mail Pack",
+      "category": "Item Mail",
+      "floor": "1F Terminal"
+    }
+  ]
+}

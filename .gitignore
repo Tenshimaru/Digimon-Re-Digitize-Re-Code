@@ -1,0 +1,53 @@
+# 3DS ROMs and container images
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.cfa
+*.ncch
+
+# Extracted game assets and binaries
+extracted/
+
+# Build artifacts, compiled runtime binaries, and user state
+target/
+vendor/**/target/
+port/bin/
+port/*.dll
+port/*.pdb
+port/*.lib
+port/*.exp
+release/
+/data/
+.impeccable/
+.ruff_cache/
+*.pem
+*.key
+*.log
+
+# Internal development docs and strategies (keep README showcase media tracked)
+AGENTS.md
+docs/*
+!docs/screenshots/
+!docs/videos/
+
+# Internal tooling, server ops, mod builders, and dev test suites
+# (keep only the three pure-ROM scripts needed to generate ReCodeUI.ttf when building from source)
+tools/*
+!tools/build_ui_font_ttf.py
+!tools/arcv_3ds.py
+!tools/extract_3ds.py
+
+# User runtime data and large/copyright-derived mod packs
+# (project translations, subtitles, and QR catalogs in port/data/{strings,subtitles,qr} stay tracked)
+port/data/*.dll
+port/data/*.hints
+port/data/installed_rom.txt
+port/data/recode_config.json
+port/data/installed_manifest.json
+port/data/user/
+port/data/cheats/
+port/data/cache/
+port/data/mods/
+port/data/mods_available/
+port/data/fonts/
