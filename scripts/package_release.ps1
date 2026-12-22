@@ -280,8 +280,8 @@ $manifest = [ordered]@{
             mirror_urls = @("https://mirror.odmo.dev/releases/Digimon-Re-Digitize-Re-Code-v$Version-update.zip")
             sha256     = $otaHash
             size_bytes = $otaSize
-            notes_pt   = 'Edição nativa para PC, Widescreen 16:9, texturas HD EN/PT-BR, Coliseu Online, troca na nuvem e leitor QR.'
-            notes_en   = 'Native PC edition, 16:9 widescreen, HD EN/PT-BR textures, Online Colosseum, cloud card sync, and QR scanner.'
+            notes_pt   = 'Edição nativa para PC, Widescreen 16:9/21:9, fonte ReCodeUI.ttf, sprites dinâmicos, texturas HD EN/PT-BR, Coliseu Online, troca na nuvem e leitor QR.'
+            notes_en   = 'Native PC edition, 16:9/21:9 widescreen, ReCodeUI.ttf font, dynamic UI sprites, HD EN/PT-BR textures, Online Colosseum, cloud card sync, and QR scanner.'
         }
     )
     launcher         = [ordered]@{
