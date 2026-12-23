@@ -216,16 +216,24 @@ where
     if let Some(dir) = &options.dump_textures {
         set_env_live("DECODE_DUMP_TEXTURES", dir);
         set_env_live("ZAKURO_DUMP_TEXTURES", dir);
+        active.dump_textures = true;
     }
     if let Some(scale) = options.dump_textures_scale {
         let s = scale.to_string();
         set_env_live("DECODE_DUMP_SCALE", &s);
         set_env_live("ZAKURO_DUMP_SCALE", &s);
+        active.dump_textures_scale = scale.clamp(1, 8);
     }
     if let Some(hashes) = &options.texture_hashes {
         set_env_live("DECODE_TEXTURE_HASHES", hashes);
         set_env_live("ZAKURO_TEXTURE_HASHES", hashes);
     }
+    sync_dump_textures_runtime(
+        &active,
+        options.dump_textures.as_deref(),
+        data_dir.as_deref(),
+        Some(single_screen::DECODE_PROGRAM_ID),
+    );
     let gamepads = gamepad::Gamepads::new(settings.pad.clone());
     let detected_input_family = std::env::var("DECODE_INPUT_GLYPHS")
         .ok()
@@ -986,6 +994,12 @@ impl App {
         self.single_screen.reset();
         self.quick_swap_return_layout = None;
         sync_widescreen_env(self.active.top_shape);
+        sync_dump_textures_runtime(
+            &self.active,
+            self.options.dump_textures.as_deref(),
+            self.data_dir.as_deref(),
+            program_id.or(Some(single_screen::DECODE_PROGRAM_ID)),
+        );
         let started = self.start_game(path);
         if started.is_err() {
             self.active = self.settings.clone();
@@ -1237,15 +1251,11 @@ impl App {
         self.menus.toast = Some((format!("Screen view: {}", next.name()), Instant::now()));
     }
 
-    /// arranges the screens another way, for the running game alone when it has an arrangement of its own
+    /// arranges the screens another way
     fn set_layout(&mut self, layout: Screens) {
         self.startup_layout = None;
         self.quick_swap_return_layout = None;
-        let own = self.program_id().and_then(|id| self.settings.per_game.get_mut(&settings::game_key(id)));
-        match own.filter(|own| own.layout.is_some()) {
-            Some(own) => own.layout = Some(layout),
-            None => self.settings.layout = layout,
-        }
+        self.settings.layout = layout;
         self.settings.save();
         self.active = self.settings.for_game(self.program_id());
         if let Some(top_shape) = self.startup_widescreen {
@@ -1261,11 +1271,7 @@ impl App {
     /// cycles top screen aspect ratio (5:3 -> 16:9 -> 21:9) and syncs DECODE_WIDESCREEN_ASPECT live
     fn set_top_shape(&mut self, top_shape: settings::TopShape) {
         self.startup_widescreen = None;
-        let own = self.program_id().and_then(|id| self.settings.per_game.get_mut(&settings::game_key(id)));
-        match own.filter(|own| own.top_shape.is_some()) {
-            Some(own) => own.top_shape = Some(top_shape),
-            None => self.settings.top_shape = top_shape,
-        }
+        self.settings.top_shape = top_shape;
         self.settings.save();
         self.active = self.settings.for_game(self.program_id());
         if let Some(layout) = self.startup_layout {
@@ -1281,8 +1287,8 @@ impl App {
     fn key(&mut self, event: KeyEvent, consumed: bool) {
         let pressed = event.state == ElementState::Pressed;
         let PhysicalKey::Code(code) = event.physical_key else { return };
-        // Escape leaves a controller binding waiting for a button as it was
-        if pressed && code == KeyCode::Escape && self.menus.rebinding_pad.take().is_some() {
+        // Escape cancels a pending controller button or C-stick override rebind
+        if pressed && code == KeyCode::Escape && (self.menus.rebinding_pad.take().is_some() || self.menus.rebinding_cstick.take().is_some()) {
             return;
         }
         // a binding waiting for a key takes it, Escape leaves it as it was
@@ -1365,8 +1371,24 @@ impl App {
                 sync_decode_runtime_env(&self.active, self.detected_input_family, self.data_dir.as_deref());
             }
         }
+        // Tilting the right analog stick while rebinding a C-stick direction resets it to analog Right stick (auto).
+        if let Some(index) = self.menus.rebinding_cstick {
+            if self.gamepads.right_stick_tilted() {
+                self.menus.rebinding_cstick = None;
+                if let Some((_, bound)) = self.settings.pad.cstick_all_mut().into_iter().nth(index) {
+                    *bound = None;
+                }
+                self.apply_settings();
+                self.menus.toast = Some(("C-stick set to Right stick (auto)".to_owned(), Instant::now()));
+            }
+        }
         for &button in &pressed {
-            if let Some(index) = self.menus.rebinding_pad.take() {
+            if let Some(index) = self.menus.rebinding_cstick.take() {
+                if let Some((_, bound)) = self.settings.pad.cstick_all_mut().into_iter().nth(index) {
+                    *bound = Some(button);
+                }
+                self.apply_settings();
+            } else if let Some(index) = self.menus.rebinding_pad.take() {
                 if let Some((_, bound)) = self.settings.pad.all_mut().into_iter().nth(index) {
                     *bound = button;
                 }
@@ -1380,7 +1402,7 @@ impl App {
                 self.keyboard.release();
             }
         }
-        if self.game.is_some() && !self.menus.over_game() && self.menus.rebinding_pad.is_none() {
+        if self.game.is_some() && !self.menus.over_game() && self.menus.rebinding_pad.is_none() && self.menus.rebinding_cstick.is_none() {
             let l3_unbound = self
                 .settings
                 .pad
@@ -1522,6 +1544,12 @@ impl App {
         self.apply_volume();
         self.apply_layout();
         sync_decode_runtime_env(&self.active, self.detected_input_family, self.data_dir.as_deref());
+        sync_dump_textures_runtime(
+            &self.active,
+            self.options.dump_textures.as_deref(),
+            self.data_dir.as_deref(),
+            self.program_id().or(Some(single_screen::DECODE_PROGRAM_ID)),
+        );
         if let Some(dir) = &self.data_dir {
             if !env_truthy_local("DECODE_VANILLA") {
                 let _ = std::fs::write(dir.join("lang.txt"), format!("{}\n", self.active.decode_lang.code_str()));
@@ -1862,6 +1890,29 @@ impl App {
                     match std::fs::create_dir_all(&folder) {
                         Ok(()) => show_folder(&folder),
                         Err(error) => self.menus.message = Some(format!("The cheats folder can't be made: {error}")),
+                    }
+                }
+            }
+            Action::OpenTexturesFolder => {
+                let program_id = self.program_id().unwrap_or(single_screen::DECODE_PROGRAM_ID);
+                if let Some(data_dir) = &self.data_dir {
+                    let folder = zakuro_core::mods::dir(data_dir, program_id).join("textures");
+                    match std::fs::create_dir_all(&folder) {
+                        Ok(()) => show_folder(&folder),
+                        Err(error) => self.menus.message = Some(format!("The textures folder can't be made: {error}")),
+                    }
+                }
+            }
+            Action::OpenDumpTexturesFolder => {
+                let program_id = self.program_id().unwrap_or(single_screen::DECODE_PROGRAM_ID);
+                if let Some(folder) = resolve_dump_textures_dir(
+                    self.options.dump_textures.as_deref(),
+                    self.data_dir.as_deref(),
+                    Some(program_id),
+                ) {
+                    match std::fs::create_dir_all(&folder) {
+                        Ok(()) => show_folder(&folder),
+                        Err(error) => self.menus.message = Some(format!("The texture dump folder can't be made: {error}")),
                     }
                 }
             }
@@ -2337,9 +2388,7 @@ impl App {
                 }
                 None => actions.extend(menus.library(ui, library, settings, jobs, waiting)),
             }
-            let own = program_id.is_some_and(|id| settings.has_own(id));
-            actions.extend(menus.settings(ui.ctx(), settings, own));
-            actions.extend(menus.game_settings(ui.ctx(), settings));
+            actions.extend(menus.settings(ui.ctx(), settings, false));
             if menus.multiplayer_open {
                 actions.extend(menus.multiplayer(ui.ctx(), settings, room.as_ref()));
             }
@@ -2628,6 +2677,11 @@ fn sync_decode_runtime_env(settings: &Settings, detected_family: InputGlyphFamil
     }
     set_env_live("DECODE_FPS", if settings.decode_fps_60 { "60" } else { "30" });
     set_env_live("DECODE_NO_SUBTITLES", if settings.cutscene_subtitles { "0" } else { "1" });
+    set_env_live("DECODE_NO_ANALOG_CAMERA", if settings.right_stick_camera { "0" } else { "1" });
+    set_env_live("DECODE_INVERT_CAM_X", if settings.right_stick_invert_x { "1" } else { "0" });
+    set_env_live("DECODE_INVERT_CAM_Y", if settings.right_stick_invert_y { "1" } else { "0" });
+    let sens = format!("{:.3}", settings.right_stick_sensitivity.clamp(0.25, 2.5));
+    set_env_live("DECODE_CAM_SENS", &sens);
 
     let family = settings.button_prompts.resolve(detected_family);
     set_env_live("DECODE_INPUT_GLYPHS", family.code_str());
@@ -2656,6 +2710,34 @@ fn sync_decode_runtime_env(settings: &Settings, detected_family: InputGlyphFamil
             set_env_live("DECODE_STRINGS_FILE", &file.to_string_lossy());
         }
     }
+}
+
+fn resolve_dump_textures_dir(
+    cli_dir: Option<&str>,
+    data_dir: Option<&Path>,
+    program_id: Option<u64>,
+) -> Option<PathBuf> {
+    if let Some(dir) = cli_dir.filter(|s| !s.trim().is_empty()) {
+        return Some(PathBuf::from(dir));
+    }
+    let id = program_id.unwrap_or(single_screen::DECODE_PROGRAM_ID);
+    data_dir.map(|root| root.join("dumps").join("textures").join(format!("{id:016X}")))
+}
+
+fn sync_dump_textures_runtime(
+    settings: &Settings,
+    cli_dir: Option<&str>,
+    data_dir: Option<&Path>,
+    program_id: Option<u64>,
+) {
+    let enabled = settings.dump_textures || cli_dir.is_some();
+    let dir = if enabled {
+        resolve_dump_textures_dir(cli_dir, data_dir, program_id)
+    } else {
+        None
+    };
+    let scale = settings.dump_textures_scale.clamp(1, 8);
+    zakuro_gpu::pack::set_dump_textures(dir, scale);
 }
 
 fn sync_widescreen_env(shape: settings::TopShape) {

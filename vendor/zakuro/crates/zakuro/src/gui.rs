@@ -16,6 +16,7 @@ impl Gui {
     pub fn new(window: &Window) -> Gui {
         let ctx = egui::Context::default();
         ctx.set_fonts(fonts(system_fonts()));
+        crate::setup_ui::apply_digivice_visuals(&ctx);
         let state = egui_winit::State::new(
             ctx.clone(),
             ViewportId::ROOT,

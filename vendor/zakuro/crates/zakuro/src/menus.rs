@@ -12,8 +12,10 @@ use crate::library::{Game, Library, ICON_SIZE};
 use crate::recompile::{Job, Stage, Wanted};
 use crate::gamepad::button_name;
 use crate::settings::{
-    game_key, ButtonPromptMode, CameraSource, DecodeTextLang, Filter, GameSettings, Keys, Language, MicrophoneSource, Orientation, PadButtons, Renderer, Screens, Settings, Stereo3d, TopShape,
+    ButtonPromptMode, CameraSource, DecodeTextLang, Filter, Keys, Language, MicrophoneSource, Orientation, PadButtons, Renderer, Screens, Settings, Stereo3d, TopShape,
 };
+#[cfg(test)]
+use crate::settings::{game_key, GameSettings};
 use crate::single_screen::SingleScreenMode;
 use zakuro_gpu::PipCorner;
 
@@ -65,6 +67,10 @@ pub enum Action {
     ReloadCheats,
     /// show the cheats folder (no judgment)
     CheatsFolder,
+    /// open the active game's custom texture pack folder
+    OpenTexturesFolder,
+    /// open the active game's dumped textures folder
+    OpenDumpTexturesFolder,
     /// open the graphical First-Run ROM and mod setup view
     OpenSetup,
 }
@@ -84,6 +90,8 @@ pub struct Menus {
     pub rebinding: Option<usize>,
     /// the controller binding waiting for a button, by its place in PadButtons::all_mut
     pub rebinding_pad: Option<usize>,
+    /// the optional C-stick direction waiting for a button, by its place in PadButtons::cstick_all_mut
+    pub rebinding_cstick: Option<usize>,
     /// something to tell the user, till they close it
     pub message: Option<String>,
     /// something to tell the user for a moment, over the game, and since when
@@ -378,8 +386,8 @@ impl Menus {
                                 if ui.button("Mods").on_hover_text("Open the game's mods folder. Files placed in its romfs subfolder replace matching RomFS assets (3DS LayeredFS layout), and custom HD texture packs go in its textures subfolder.").clicked() {
                                     actions.push(Action::Mods(game.program_id));
                                 }
-                                if ui.button("Settings").on_hover_text("What this game has of its own, over the general settings.").clicked() {
-                                    self.game_settings = Some((game.program_id, game.name.clone()));
+                                if ui.button("Settings").on_hover_text("Open Re:Code settings.").clicked() {
+                                    self.settings_open = true;
                                 }
                             });
                         });
@@ -396,7 +404,7 @@ impl Menus {
         &mut self,
         ui: &mut egui::Ui,
         name: &str,
-        program_id: Option<u64>,
+        _program_id: Option<u64>,
         fps: Option<f32>,
         recompiled: bool,
         fast: bool,
@@ -480,9 +488,6 @@ impl Menus {
                 ui.add_space(4.0);
                 if wide(ui, "Settings") {
                     self.settings_open = true;
-                }
-                if let Some(program_id) = program_id.filter(|_| wide(ui, "Settings for this game")) {
-                    self.game_settings = Some((program_id, name.to_owned()));
                 }
                 if wide(ui, "Cheats") {
                     self.cheats_open = true;
@@ -688,8 +693,8 @@ impl Menus {
         actions
     }
 
-    /// the settings window, when open, own says the running game has settings of its own, which go over these
-    pub fn settings(&mut self, ctx: &egui::Context, settings: &mut Settings, own: bool) -> Vec<Action> {
+    /// the unified settings window, when open
+    pub fn settings(&mut self, ctx: &egui::Context, settings: &mut Settings, _own: bool) -> Vec<Action> {
         let mut actions = Vec::new();
         let before = settings.clone();
         let mut open = self.settings_open;
@@ -702,9 +707,6 @@ impl Menus {
             .default_size([460.0, room])
             .max_height(room)
             .show(ctx, |ui| {
-                if own {
-                    ui.label(RichText::new("This game has settings of its own, which go over these. They are in Settings for this game, in the menu.").weak());
-                }
                 ui.heading("Games");
                 ui.horizontal(|ui| {
                     match &settings.games {
@@ -762,6 +764,37 @@ impl Menus {
                 ui.add_enabled_ui(settings.hardware_rasterizer, |ui| {
                     resolution(ui, &mut settings.resolution);
                     texture_packs(ui, &mut settings.texture_packs);
+                    let dump_count = zakuro_gpu::pack::dump_textures_count();
+                    let dump_label = if settings.dump_textures {
+                        format!("Dump textures ({dump_count} saved)")
+                    } else {
+                        "Dump textures".to_owned()
+                    };
+                    ui.checkbox(&mut settings.dump_textures, dump_label)
+                        .on_hover_text("Export every rendered guest texture as a PNG named tex1_<w>x<h>_<hash>_<fmt>_mip0.png so you can author custom texture packs.");
+                    ui.add_enabled(
+                        settings.dump_textures,
+                        egui::Slider::new(&mut settings.dump_textures_scale, 1..=4)
+                            .text("Dump scale")
+                            .suffix("x"),
+                    )
+                    .on_hover_text("Integer scale factor applied to dumped PNGs (1x is native 3DS resolution).");
+                    ui.horizontal(|ui| {
+                        if ui
+                            .button("Open textures folder")
+                            .on_hover_text("Open the custom texture pack folder where replacement PNGs are loaded from.")
+                            .clicked()
+                        {
+                            actions.push(Action::OpenTexturesFolder);
+                        }
+                        if ui
+                            .button("Open dump folder")
+                            .on_hover_text("Open the folder where dumped texture PNGs are saved.")
+                            .clicked()
+                        {
+                            actions.push(Action::OpenDumpTexturesFolder);
+                        }
+                    });
                 });
                 let interpolates = settings.hardware_rasterizer && settings.renderer == Renderer::Vulkan;
                 ui.add_enabled_ui(interpolates, |ui| interpolation(ui, &mut settings.frame_interpolation));
@@ -868,6 +901,7 @@ impl Menus {
                         if ui.add_sized([110.0, 20.0], egui::Button::new(text)).clicked() {
                             self.rebinding = Some(i);
                             self.rebinding_pad = None;
+                            self.rebinding_cstick = None;
                         }
                         if i % 2 == 1 {
                             ui.end_row();
@@ -882,12 +916,48 @@ impl Menus {
 
                 ui.separator();
                 ui.heading("Controller");
+                ui.checkbox(&mut settings.right_stick_camera, "Right stick camera")
+                    .on_hover_text("Use the right analog stick (and ZL/ZR or C-stick bindings) to smoothly rotate the 3D field camera.");
+                ui.add_enabled_ui(settings.right_stick_camera, |ui| {
+                    ui.add(
+                        egui::Slider::new(&mut settings.right_stick_sensitivity, 0.25..=2.5)
+                            .text("Camera sensitivity")
+                            .custom_formatter(|v, _| format!("{v:.2}x")),
+                    );
+                    ui.horizontal(|ui| {
+                        ui.checkbox(&mut settings.right_stick_invert_x, "Invert camera X");
+                        ui.checkbox(&mut settings.right_stick_invert_y, "Invert camera Y");
+                    });
+                });
                 egui::Grid::new("controller").num_columns(4).spacing([12.0, 4.0]).show(ui, |ui| {
                     for (i, (name, button)) in settings.pad.all_mut().into_iter().enumerate() {
                         ui.label(name);
                         let text = if self.rebinding_pad == Some(i) { "press a button…" } else { button_name(*button) };
-                        if ui.add_sized([110.0, 20.0], egui::Button::new(text)).clicked() {
+                        if ui.add_sized([124.0, 20.0], egui::Button::new(text)).clicked() {
                             self.rebinding_pad = Some(i);
+                            self.rebinding = None;
+                            self.rebinding_cstick = None;
+                        }
+                        if i % 2 == 1 {
+                            ui.end_row();
+                        }
+                    }
+                });
+                ui.add_space(4.0);
+                ui.label(RichText::new("Optional C-stick button overrides (leave on Right stick to use the analog stick):").weak());
+                egui::Grid::new("controller_cstick").num_columns(4).spacing([12.0, 4.0]).show(ui, |ui| {
+                    for (i, (name, bound)) in settings.pad.cstick_all_mut().into_iter().enumerate() {
+                        ui.label(name);
+                        let text = if self.rebinding_cstick == Some(i) {
+                            "press button / tilt stick…"
+                        } else if let Some(btn) = *bound {
+                            button_name(btn)
+                        } else {
+                            "Right stick (auto)"
+                        };
+                        if ui.add_sized([132.0, 20.0], egui::Button::new(text)).clicked() {
+                            self.rebinding_cstick = Some(i);
+                            self.rebinding_pad = None;
                             self.rebinding = None;
                         }
                         if i % 2 == 1 {
@@ -895,16 +965,22 @@ impl Menus {
                         }
                     }
                 });
-                ui.label(RichText::new("The circle pad is the left stick, and Home opens the menu over the game.").weak());
+                ui.label(RichText::new("Left stick is the circle pad, right stick rotates the 3D camera, and Home opens the pause menu.").weak());
                 if ui.button("Default controller").clicked() {
                     settings.pad = PadButtons::default();
+                    settings.right_stick_camera = true;
+                    settings.right_stick_invert_x = false;
+                    settings.right_stick_invert_y = false;
+                    settings.right_stick_sensitivity = 1.0;
                     self.rebinding_pad = None;
+                    self.rebinding_cstick = None;
                 }
             });
         self.settings_open = open;
         if !open {
             self.rebinding = None;
             self.rebinding_pad = None;
+            self.rebinding_cstick = None;
         }
         if *settings != before {
             actions.push(Action::Settings);
@@ -912,7 +988,8 @@ impl Menus {
         actions
     }
 
-    /// the window of what a game has of its own, when open
+    /// the window of what a game has of its own, when open (retained for legacy per-game test coverage)
+    #[cfg(test)]
     pub fn game_settings(&mut self, ctx: &egui::Context, settings: &mut Settings) -> Vec<Action> {
         let mut actions = Vec::new();
         let Some((program_id, name)) = self.game_settings.clone() else { return actions };
@@ -1101,6 +1178,7 @@ impl Menus {
 /// a row of a game's own settings
 /// ticked, the game has a value of its own, starting from the general one
 /// unticked, it follows the general one, which shows greyed out
+#[cfg(test)]
 fn own<T: Clone>(ui: &mut egui::Ui, own: &mut Option<T>, general: &T, row: impl FnOnce(&mut egui::Ui, &mut T)) {
     ui.horizontal(|ui| {
         let mut ticked = own.is_some();
@@ -1394,5 +1472,57 @@ mod tests {
         assert_eq!(key_name(KeyCode::ArrowUp), "Up");
         assert_eq!(key_name(KeyCode::Digit1), "1");
         assert_eq!(key_name(KeyCode::Enter), "Enter");
+    }
+
+    #[test]
+    fn digivice_visuals_and_single_unified_settings_menu_are_consistent() {
+        let ctx = egui::Context::default();
+        crate::setup_ui::apply_digivice_visuals(&ctx);
+        let visuals = ctx.global_style().visuals.clone();
+        assert_eq!(visuals.window_fill, Color32::from_rgb(8, 28, 48));
+        assert_eq!(visuals.panel_fill, Color32::from_rgb(6, 20, 36));
+        assert_eq!(visuals.window_stroke.color, Color32::from_rgb(91, 224, 255));
+
+        fn collect_texts(shape: &egui::Shape, out: &mut Vec<String>) {
+            match shape {
+                egui::Shape::Text(t) => out.push(t.galley.text().to_owned()),
+                egui::Shape::Vec(children) => {
+                    for child in children {
+                        collect_texts(child, out);
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        let mut menus = Menus { menu_open: true, ..Menus::default() };
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, Vec2::new(1280.0, 720.0));
+        let mut texts = Vec::new();
+        for _ in 0..3 {
+            let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            let output = ctx.run_ui(input, |ui| {
+                menus.game(
+                    ui,
+                    "Digimon Re:Digitize Re:Code",
+                    Some(crate::single_screen::DECODE_PROGRAM_ID),
+                    Some(60.0),
+                    true,
+                    false,
+                    &[],
+                    0,
+                    None,
+                );
+            });
+            texts.clear();
+            for clipped in &output.shapes {
+                collect_texts(&clipped.shape, &mut texts);
+            }
+            output.drop_without_applying_deltas();
+        }
+        assert!(texts.iter().any(|t| t == "Settings"), "Pause menu must contain Settings: {texts:?}");
+        assert!(
+            !texts.iter().any(|t| t.contains("Settings for this game")),
+            "Duplicate per-game settings entry must not appear: {texts:?}"
+        );
     }
 }

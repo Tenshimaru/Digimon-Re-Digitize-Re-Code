@@ -20,6 +20,11 @@
 #include <stdlib.h>
 #include "overrides.h"
 
+#ifdef _WIN32
+__declspec(dllimport) unsigned long __stdcall GetEnvironmentVariableA(
+    const char *lpName, char *lpBuffer, unsigned long nSize);
+#endif
+
 /* Mathematical constants matching ARM11 VFPv2 single-precision literals in P10_EXE. */
 #define DECODE_PI      3.14159265358979323846f
 #define DECODE_HALF_PI 1.57079632679489661923f
@@ -27,6 +32,7 @@
 /* Global 3DS P10_EXE addresses verified in extracted/code.bin (base 0x00100000). */
 #define DECODE_GLOBAL_KEEP_TABLE_VA    0x004E7D00u
 #define DECODE_ACTIVE_PAD_INDEX_VA     0x004E50D4u
+#define DECODE_CAM_OPTIONS_VA          0x004E50D8u
 #define DECODE_FRAME_TICKS_VA          0x004EB418u
 #define DECODE_ADDRESS_ARBITER_VA      0x004EC270u
 #define DECODE_TEXT_SPEED_TABLE_VA     0x004B1E10u
@@ -39,6 +45,11 @@
 #define DECODE_EXTRAPAD_WANT_CONN_VA   0x00525D81u
 #define DECODE_EXTRAPAD_LIGHT_EVENT_VA 0x00525D94u
 #define DECODE_RESOURCE_MGR_VA         0x0052A934u
+#define DECODE_HID_SHM_PTR_VA          0x00538C64u
+
+/* Host C-stick / ZL / ZR extension written at the unused tail of the 4 KiB HID shared page. */
+#define DECODE_HID_CSTICK_EXT_OFF      0x0F00u
+#define DECODE_HID_CSTICK_MAGIC        0x4353544Bu
 
 /* PadState struct offsets (0x00525BA0 / 0x00525A90, updated by 0x001080B4). */
 #define DECODE_PAD_HELD_OFF     0x08u
@@ -48,6 +59,10 @@
 #define DECODE_PAD_CSTICK_Y_OFF 0x20u
 #define DECODE_PAD_BTN_ZL       0x00004000u
 #define DECODE_PAD_BTN_ZR       0x00008000u
+#define DECODE_PAD_BTN_CS_RIGHT 0x01000000u
+#define DECODE_PAD_BTN_CS_LEFT  0x02000000u
+#define DECODE_PAD_BTN_CS_UP    0x04000000u
+#define DECODE_PAD_BTN_CS_DOWN  0x08000000u
 
 /* SceneTamerCamera struct offsets (vptr @ 0x004CCCCC). */
 #define DECODE_CAM_TARGET_OFF       0x0ACu
@@ -120,9 +135,50 @@ static uint32_t g_life_last_warn;
 static uint32_t g_life_last_death;
 static uint32_t g_life_last_dying;
 
-static int decode_env_truthy(const char *name) {
+static int decode_read_env(const char *name, char *buf, size_t cap) {
+#ifdef _WIN32
+    unsigned long n = GetEnvironmentVariableA(name, buf, (unsigned long)cap);
+    if (n > 0u && n < (unsigned long)cap) {
+        buf[n] = '\0';
+        return 1;
+    }
+    if (n == 0u) {
+        buf[0] = '\0';
+        return 0;
+    }
+#endif
     const char *val = getenv(name);
-    return val != NULL && val[0] != '\0' && strcmp(val, "0") != 0;
+    if (val == NULL || val[0] == '\0') {
+        buf[0] = '\0';
+        return 0;
+    }
+    size_t len = strlen(val);
+    if (len >= cap) len = cap - 1u;
+    memcpy(buf, val, len);
+    buf[len] = '\0';
+    return 1;
+}
+
+static int decode_env_truthy(const char *name) {
+    char buf[32];
+    if (!decode_read_env(name, buf, sizeof(buf))) return 0;
+    return strcmp(buf, "0") != 0 && strcmp(buf, "false") != 0 && strcmp(buf, "FALSE") != 0;
+}
+
+static int decode_analog_camera_enabled(void) {
+    if (decode_env_truthy("DECODE_VANILLA")) return 0;
+    return !decode_env_truthy("DECODE_NO_ANALOG_CAMERA");
+}
+
+static float decode_camera_sensitivity(void) {
+    char buf[32];
+    if (!decode_read_env("DECODE_CAM_SENS", buf, sizeof(buf))) return 1.0f;
+    char *end = NULL;
+    float parsed = strtof(buf, &end);
+    if (end == buf || !isfinite(parsed)) return 1.0f;
+    if (parsed < 0.25f) return 0.25f;
+    if (parsed > 3.0f) return 3.0f;
+    return parsed;
 }
 
 static const DecodeQolConfig *decode_qol_config(void) {
@@ -274,20 +330,68 @@ static void decode_apply_fast_text_speed(Context *ctx, uint32_t msg_self) {
 }
 
 /*
+ * Reads the host C-stick / ZL / ZR extension block written by hid::update() into
+ * the unused tail (+0x0F00) of the 4 KiB HID shared memory page. P10_EXE stripped
+ * nn::hid::CTR::ExtraPad::Initialize(), leaving 0x004EC1E8 == 0 so ir:USER never
+ * starts; this direct HID extension guarantees reliable right-stick camera input.
+ */
+static int decode_read_host_cstick(Context *ctx, float *out_x, float *out_y, uint32_t *out_extra) {
+    *out_x = 0.0f;
+    *out_y = 0.0f;
+    *out_extra = 0u;
+    if (READ_PAGES(ctx)[DECODE_HID_SHM_PTR_VA >> 12] == NULL) {
+        return 0;
+    }
+    uint32_t hid_shm = mem_read32(ctx, DECODE_HID_SHM_PTR_VA);
+    if (hid_shm == 0u || (hid_shm & 0xFFFu) != 0u || READ_PAGES(ctx)[hid_shm >> 12] == NULL) {
+        return 0;
+    }
+    uint32_t ext_va = hid_shm + DECODE_HID_CSTICK_EXT_OFF;
+    if (mem_read32(ctx, ext_va) != DECODE_HID_CSTICK_MAGIC) {
+        return 0;
+    }
+    float hx = decode_read_f32(ctx, ext_va + 4u);
+    float hy = decode_read_f32(ctx, ext_va + 8u);
+    uint32_t extra = mem_read32(ctx, ext_va + 12u);
+    if (!isfinite(hx)) hx = 0.0f;
+    if (!isfinite(hy)) hy = 0.0f;
+    *out_x = decode_clamp_f32(hx, -1.0f, 1.0f);
+    *out_y = decode_clamp_f32(hy, -1.0f, 1.0f);
+    *out_extra = extra;
+    return 1;
+}
+
+/*
  * 1. SceneTamerCamera::input @ 0x0015C8B8 (ARM)
  *
- * Runs original L/R/D-Pad camera input, then activates P10_EXE's built-in
- * Circle Pad Pro worker thread (g_ExtraPadManager @ 0x00525D70 -> ir:USER)
- * so Re:Code's C-Stick axes and ZL/ZR buttons populate PadState (+0x1C/+0x20).
+ * Runs original L/R/D-Pad camera input, mirrors host C-stick state into PadState
+ * (+0x1C/+0x20) when P10_EXE's stripped ExtraPad path leaves them zero, and keeps
+ * g_ExtraPadManager signaled for compatibility.
  */
 RECOMP_OVERRIDE(0x0015C8B8) {
-    if (!decode_qol_config()->analog_camera) {
+    if (!decode_analog_camera_enabled()) {
         TAIL_CALL(RECOMP_ORIGINAL(0x0015C8B8));
     }
 
     ctx->r[15] = 0x0015C8B8u;
     ctx->thumb = 0u;
     CALL(RECOMP_ORIGINAL(0x0015C8B8));
+
+    {
+        uint32_t pad_va = decode_active_pad_va(ctx);
+        float hx = 0.0f, hy = 0.0f;
+        uint32_t extra = 0u;
+        if (decode_read_host_cstick(ctx, &hx, &hy, &extra)) {
+            float cur_x = decode_read_f32(ctx, pad_va + DECODE_PAD_CSTICK_X_OFF);
+            float cur_y = decode_read_f32(ctx, pad_va + DECODE_PAD_CSTICK_Y_OFF);
+            if (!isfinite(cur_x)) cur_x = 0.0f;
+            if (!isfinite(cur_y)) cur_y = 0.0f;
+            if (cur_x == 0.0f && cur_y == 0.0f && (hx != 0.0f || hy != 0.0f)) {
+                decode_write_f32(ctx, pad_va + DECODE_PAD_CSTICK_X_OFF, hx);
+                decode_write_f32(ctx, pad_va + DECODE_PAD_CSTICK_Y_OFF, hy);
+            }
+        }
+    }
 
     if (mem_read8(ctx, DECODE_EXTRAPAD_WANT_CONN_VA) == 0u) {
         mem_write8(ctx, DECODE_EXTRAPAD_WANT_CONN_VA, 1u);
@@ -316,9 +420,11 @@ RECOMP_OVERRIDE(0x0015C8B8) {
  *
  * Applies smooth C-Stick (and ZL/ZR) yaw/pitch rotation before the original
  * SceneTamerCamera::update computes the frame's 3D view matrix at 0x0015BBC8.
+ * Respects both P10_EXE's in-game OptionMenu camera reverse flags (0x004E50D8)
+ * and Re:Code host camera invert/sensitivity settings.
  */
 RECOMP_OVERRIDE(0x0015CA74) {
-    if (!decode_qol_config()->analog_camera) {
+    if (!decode_analog_camera_enabled()) {
         TAIL_CALL(RECOMP_ORIGINAL(0x0015CA74));
     }
 
@@ -335,16 +441,53 @@ RECOMP_OVERRIDE(0x0015CA74) {
         cx = decode_clamp_f32(cx, -1.0f, 1.0f);
         cy = decode_clamp_f32(cy, -1.0f, 1.0f);
 
+        uint32_t extra = 0u;
+        float hx = 0.0f, hy = 0.0f;
+        if (decode_read_host_cstick(ctx, &hx, &hy, &extra)) {
+            if (cx == 0.0f && cy == 0.0f) {
+                cx = hx;
+                cy = hy;
+                if (hx != 0.0f || hy != 0.0f) {
+                    decode_write_f32(ctx, pad_va + DECODE_PAD_CSTICK_X_OFF, hx);
+                    decode_write_f32(ctx, pad_va + DECODE_PAD_CSTICK_Y_OFF, hy);
+                }
+            }
+        }
+
+        uint32_t held = mem_read32(ctx, pad_va + DECODE_PAD_HELD_OFF) | extra;
         if (cx == 0.0f) {
-            uint32_t held = mem_read32(ctx, pad_va + DECODE_PAD_HELD_OFF);
-            cx = ((held & DECODE_PAD_BTN_ZR) ? 1.0f : 0.0f) -
-                 ((held & DECODE_PAD_BTN_ZL) ? 1.0f : 0.0f);
+            if ((held & (DECODE_PAD_BTN_CS_RIGHT | DECODE_PAD_BTN_CS_LEFT)) != 0u) {
+                cx = ((held & DECODE_PAD_BTN_CS_RIGHT) ? 1.0f : 0.0f) -
+                     ((held & DECODE_PAD_BTN_CS_LEFT) ? 1.0f : 0.0f);
+            } else {
+                cx = ((held & DECODE_PAD_BTN_ZR) ? 1.0f : 0.0f) -
+                     ((held & DECODE_PAD_BTN_ZL) ? 1.0f : 0.0f);
+            }
+        }
+        if (cy == 0.0f && (held & (DECODE_PAD_BTN_CS_UP | DECODE_PAD_BTN_CS_DOWN)) != 0u) {
+            cy = ((held & DECODE_PAD_BTN_CS_UP) ? 1.0f : 0.0f) -
+                 ((held & DECODE_PAD_BTN_CS_DOWN) ? 1.0f : 0.0f);
         }
 
         if (cx != 0.0f || cy != 0.0f) {
+            /* 0x004E50D8[0] = Left/Right Camera Reverse, [1] = Up/Down Camera Reverse (verified @ 0x0030839C). */
+            int game_inv_x = 0;
+            int game_inv_y = 0;
+            if (READ_PAGES(ctx)[DECODE_CAM_OPTIONS_VA >> 12] != NULL) {
+                game_inv_x = mem_read8(ctx, DECODE_CAM_OPTIONS_VA + 0u) != 0u;
+                game_inv_y = mem_read8(ctx, DECODE_CAM_OPTIONS_VA + 1u) != 0u;
+            }
+            if (game_inv_x ^ decode_env_truthy("DECODE_INVERT_CAM_X")) {
+                cx = -cx;
+            }
+            if (game_inv_y ^ decode_env_truthy("DECODE_INVERT_CAM_Y")) {
+                cy = -cy;
+            }
+
             int32_t ticks = (int32_t)mem_read32(ctx, DECODE_FRAME_TICKS_VA);
             float dt = (ticks > 0) ? ((float)ticks * (1.0f / 300.0f)) : (1.0f / 30.0f);
             if (dt > 0.1f) dt = 0.1f;
+            float sens = decode_camera_sensitivity();
 
             float pitch = decode_read_f32(ctx, self + DECODE_CAM_PITCH_OFF);
             float yaw = decode_read_f32(ctx, self + DECODE_CAM_YAW_OFF);
@@ -352,8 +495,8 @@ RECOMP_OVERRIDE(0x0015CA74) {
             float b1 = decode_read_f32(ctx, self + DECODE_CAM_PITCH_LO_OFF);
 
             if (isfinite(pitch) && isfinite(yaw)) {
-                yaw = decode_wrap_angle(yaw - cx * DECODE_CAM_YAW_RAD_PER_SEC * dt);
-                pitch -= cy * DECODE_CAM_PITCH_RAD_PER_SEC * dt;
+                yaw = decode_wrap_angle(yaw - cx * DECODE_CAM_YAW_RAD_PER_SEC * sens * dt);
+                pitch -= cy * DECODE_CAM_PITCH_RAD_PER_SEC * sens * dt;
 
                 if (isfinite(b0) && isfinite(b1) && fabsf(b0 - b1) > 1e-4f) {
                     float lo = (b0 < b1) ? b0 : b1;

@@ -148,7 +148,7 @@ impl SetupState {
         can_open_library: bool,
     ) -> Vec<SetupAction> {
         let mut actions = Vec::new();
-        configure_egui_visuals(ui.ctx());
+        apply_digivice_visuals(ui.ctx());
 
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE)
@@ -1211,9 +1211,11 @@ impl SetupState {
     }
 }
 
-fn configure_egui_visuals(ctx: &egui::Context) {
+/// Applies the unified Digivice cobalt-blue / cyan / amber visual theme across all
+/// Re:Code egui overlays (ROM setup, library, pause menu, settings, cheats, multiplayer).
+pub(crate) fn apply_digivice_visuals(ctx: &egui::Context) {
     let mut visuals = egui::Visuals::dark();
-    visuals.panel_fill = Color32::TRANSPARENT;
+    visuals.panel_fill = Color32::from_rgb(6, 20, 36);
     visuals.window_fill = Color32::from_rgb(8, 28, 48);
     visuals.window_stroke = Stroke::new(1.2, palette::CYAN);
     visuals.window_corner_radius = CornerRadius::same(2);

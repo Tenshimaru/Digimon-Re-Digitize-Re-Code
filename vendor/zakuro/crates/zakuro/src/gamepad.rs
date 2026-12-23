@@ -159,6 +159,22 @@ impl Gamepads {
             })
     }
 
+    /// returns true when any connected controller's right analog stick is tilted past the deadzone
+    pub fn right_stick_tilted(&self) -> bool {
+        let reports = self.pro.reports();
+        if reports.iter().any(|r| r.right[0].hypot(r.right[1]) > 0.45) {
+            return true;
+        }
+        let Some(gilrs) = &self.gilrs else { return false };
+        gilrs.gamepads().any(|(_, pad)| {
+            if left_out(&pad, &reports) {
+                return false;
+            }
+            let [rx, ry] = read_right_stick(&pad);
+            rx.hypot(ry) > 0.45
+        })
+    }
+
     /// what the controllers hold down, over what the keyboard does
     pub fn apply(&self, mut state: InputState) -> InputState {
         let reports = self.pro.reports();
@@ -168,10 +184,15 @@ impl Gamepads {
                     state.buttons.set(button, true);
                 }
             }
-            sticks(&mut state, report.left, report.right);
+            let mut right = report.right;
+            apply_cstick_buttons(&mut state, &mut right, &self.buttons, |b| report.buttons.contains(&b));
+            sticks(&mut state, report.left, right);
         }
         let Some(gilrs) = &self.gilrs else { return state };
-        let is_default_faces = self.buttons == PadButtons::default();
+        let is_default_faces = self.buttons.a == Button::East
+            && self.buttons.b == Button::South
+            && self.buttons.x == Button::North
+            && self.buttons.y == Button::West;
         let vanilla = std::env::var("DECODE_VANILLA").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
         for (_, pad) in gilrs.gamepads() {
             if left_out(&pad, &reports) {
@@ -201,10 +222,48 @@ impl Gamepads {
                 }
             }
             let left = [pad.value(Axis::LeftStickX), pad.value(Axis::LeftStickY)];
-            let right = [pad.value(Axis::RightStickX), pad.value(Axis::RightStickY)];
+            let mut right = read_right_stick(&pad);
+            apply_cstick_buttons(&mut state, &mut right, &self.buttons, |b| pad.is_pressed(b));
             sticks(&mut state, left, right);
         }
         state
+    }
+}
+
+/// reads the right analog stick from standard axes, falling back to Z/RZ only on unmapped
+/// DirectInput controllers that expose no `RightStickX`/`RightStickY` axis data at all
+fn read_right_stick(pad: &Gamepad) -> [f32; 2] {
+    let rx = pad.value(Axis::RightStickX);
+    let ry = pad.value(Axis::RightStickY);
+    if rx != 0.0 || ry != 0.0 || pad.axis_data(Axis::RightStickX).is_some() || pad.axis_data(Axis::RightStickY).is_some() {
+        return [rx, ry];
+    }
+    [pad.value(Axis::RightZ), pad.value(Axis::LeftZ)]
+}
+
+/// applies optional user-bound C-stick direction buttons over the right analog stick
+fn apply_cstick_buttons(
+    state: &mut InputState,
+    right: &mut [f32; 2],
+    buttons: &PadButtons,
+    is_pressed: impl Fn(Button) -> bool,
+) {
+    let mut bx = 0.0f32;
+    let mut by = 0.0f32;
+    for (dir, bound) in buttons.cstick_map() {
+        if bound.is_some_and(&is_pressed) {
+            state.buttons.set(dir, true);
+            match dir {
+                PadState::C_STICK_RIGHT => bx += 1.0,
+                PadState::C_STICK_LEFT => bx -= 1.0,
+                PadState::C_STICK_UP => by += 1.0,
+                PadState::C_STICK_DOWN => by -= 1.0,
+                _ => {}
+            }
+        }
+    }
+    if bx != 0.0 || by != 0.0 {
+        *right = [bx, by];
     }
 }
 
@@ -235,8 +294,8 @@ pub fn button_name(button: Button) -> &'static str {
         Button::Select => "Back / Select",
         Button::Start => "Start",
         Button::Mode => "Home",
-        Button::LeftThumb => "Left stick",
-        Button::RightThumb => "Right stick",
+        Button::LeftThumb => "Left stick click (L3)",
+        Button::RightThumb => "Right stick click (R3)",
         Button::DPadUp => "D-pad up",
         Button::DPadDown => "D-pad down",
         Button::DPadLeft => "D-pad left",

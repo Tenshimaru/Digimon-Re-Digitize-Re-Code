@@ -7,6 +7,11 @@ use crate::kernel::sync::ResetType;
 use crate::System;
 
 pub const SHARED_MEMORY_SIZE: u32 = 0x2B0;
+/// Offset within the 4 KiB HID shared-memory page carrying host C-stick and ZL/ZR state
+/// for native AOT camera overrides (outside the standard 0x2B0 HID ring layout).
+pub const CSTICK_EXT_OFFSET: u32 = 0x0F00;
+/// FourCC magic ("CSTK") validating the host C-stick extension block at `CSTICK_EXT_OFFSET`.
+pub const CSTICK_EXT_MAGIC: u32 = 0x4353_544B;
 
 /// offsets of the four ring buffers in the shared block
 const PAD_BASE: u32 = 0x00;
@@ -328,6 +333,24 @@ pub fn update(system: &mut System, input: InputState) {
             system.kernel.signal_event(event);
         }
     }
+
+    // Write host C-stick and ZL/ZR extension into the unused tail of the 4 KiB HID page
+    // so native camera overrides receive live analog stick values even when ir:USER is inactive.
+    let cx = if input.c_stick_x.is_finite() {
+        input.c_stick_x.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    let cy = if input.c_stick_y.is_finite() {
+        input.c_stick_y.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    let extra = (input.buttons & (PadState::ZL | PadState::ZR | C_STICK)).bits();
+    put32(system, base + CSTICK_EXT_OFFSET, CSTICK_EXT_MAGIC);
+    put32(system, base + CSTICK_EXT_OFFSET + 4, cx.to_bits());
+    put32(system, base + CSTICK_EXT_OFFSET + 8, cy.to_bits());
+    put32(system, base + CSTICK_EXT_OFFSET + 12, extra);
 }
 
 /// a rotation, w then x, y and z
@@ -428,5 +451,42 @@ mod tests {
         let speed = rate.iter().map(|r| r * r).sum::<f32>().sqrt();
         assert!((speed - expected).abs() < expected * 0.01, "{speed} against {expected}");
         assert!(rate[0].abs() < 1e-3 && rate[1].abs() < 1e-3, "{rate:?}");
+    }
+
+    #[test]
+    fn update_writes_cstick_extension_without_touching_pad_ring() {
+        let mut system = System::new(crate::Config::default());
+        let block = system
+            .memory
+            .phys
+            .allocate(crate::memory::MemoryRegion::Base, SHARED_MEMORY_SIZE)
+            .expect("HID page");
+        system.services.hid.shared_memory_paddr = block.addr;
+
+        let input = InputState {
+            buttons: PadState::A | PadState::ZL | PadState::C_STICK_LEFT,
+            circle_x: 0.25,
+            circle_y: -0.5,
+            c_stick_x: -0.75,
+            c_stick_y: 0.4,
+            ..InputState::default()
+        };
+        update(&mut system, input);
+
+        let mut ext = [0u8; 16];
+        system.memory.read_physical(block.addr + CSTICK_EXT_OFFSET, &mut ext);
+        assert_eq!(u32::from_le_bytes(ext[0..4].try_into().unwrap()), CSTICK_EXT_MAGIC);
+        assert!((f32::from_le_bytes(ext[4..8].try_into().unwrap()) - (-0.75)).abs() < 1e-6);
+        assert!((f32::from_le_bytes(ext[8..12].try_into().unwrap()) - 0.4).abs() < 1e-6);
+        assert_eq!(
+            u32::from_le_bytes(ext[12..16].try_into().unwrap()),
+            (PadState::ZL | PadState::C_STICK_LEFT).bits()
+        );
+
+        let mut pad_word = [0u8; 4];
+        system.memory.read_physical(block.addr + PAD_BASE + 0x1C, &mut pad_word);
+        let pad_bits = u32::from_le_bytes(pad_word);
+        assert_ne!(pad_bits & PadState::A.bits(), 0);
+        assert_eq!(pad_bits & (PadState::ZL | PadState::C_STICK_LEFT).bits(), 0);
     }
 }

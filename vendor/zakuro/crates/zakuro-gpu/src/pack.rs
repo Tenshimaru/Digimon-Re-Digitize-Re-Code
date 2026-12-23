@@ -7,7 +7,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use crate::format::morton_interleave;
@@ -949,27 +949,114 @@ pub(crate) fn halve(texels: &mut Vec<u8>, above: Level) -> Level {
     level
 }
 
-/// DECODE_TEXTURE_HASHES / ZAKURO_TEXTURE_HASHES=<file> writes each texture's hashes there when first seen
-/// DECODE_DUMP_TEXTURES / ZAKURO_DUMP_TEXTURES=<folder> saves each one at DECODE_DUMP_SCALE / ZAKURO_DUMP_SCALE
+struct DumpState {
+    hash_file: Option<std::fs::File>,
+    dump_dir: Option<PathBuf>,
+    scale: u32,
+    seen: HashSet<u64>,
+}
+
+static DUMP_ENV_INIT: AtomicBool = AtomicBool::new(false);
+static DUMP_RECORDING: AtomicBool = AtomicBool::new(false);
+static DUMP_TEXTURES_ACTIVE: AtomicBool = AtomicBool::new(false);
+static DUMP_TEXTURES_COUNT: AtomicUsize = AtomicUsize::new(0);
+
+fn dump_state() -> &'static Mutex<DumpState> {
+    static STATE: OnceLock<Mutex<DumpState>> = OnceLock::new();
+    STATE.get_or_init(|| {
+        Mutex::new(DumpState {
+            hash_file: None,
+            dump_dir: None,
+            scale: 1,
+            seen: HashSet::new(),
+        })
+    })
+}
+
+fn ensure_dump_env_initialized() {
+    if DUMP_ENV_INIT.load(Ordering::Acquire) {
+        return;
+    }
+    let mut state = dump_state().lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if DUMP_ENV_INIT.load(Ordering::Relaxed) {
+        return;
+    }
+    let file = std::env::var_os("DECODE_TEXTURE_HASHES")
+        .or_else(|| std::env::var_os("ZAKURO_TEXTURE_HASHES"))
+        .filter(|p| !p.is_empty())
+        .and_then(|path| std::fs::OpenOptions::new().create(true).append(true).open(path).ok());
+    let dump = std::env::var_os("DECODE_DUMP_TEXTURES")
+        .or_else(|| std::env::var_os("ZAKURO_DUMP_TEXTURES"))
+        .filter(|p| !p.is_empty())
+        .map(PathBuf::from);
+    let scale = std::env::var("DECODE_DUMP_SCALE")
+        .or_else(|_| std::env::var("ZAKURO_DUMP_SCALE"))
+        .ok()
+        .and_then(|scale| scale.parse().ok())
+        .unwrap_or(1u32)
+        .clamp(1, 8);
+    state.hash_file = file;
+    state.dump_dir = dump;
+    state.scale = scale;
+    let has_dump = state.dump_dir.is_some();
+    let active = has_dump || state.hash_file.is_some();
+    DUMP_TEXTURES_ACTIVE.store(has_dump, Ordering::Release);
+    DUMP_RECORDING.store(active, Ordering::Release);
+    DUMP_ENV_INIT.store(true, Ordering::Release);
+}
+
+/// Enables or disables live runtime texture dumping to `dir` at `scale` (1..=8).
+/// Turning dumping on or changing the target folder clears the seen set and bumps
+/// the texture-cache epoch so textures already on screen are dumped on the next frame.
+pub fn set_dump_textures(dir: Option<PathBuf>, scale: u32) {
+    ensure_dump_env_initialized();
+    let scale = scale.clamp(1, 8);
+    let mut state = dump_state().lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    let changed = state.dump_dir != dir || state.scale != scale;
+    let newly_enabled = dir.is_some() && changed;
+    state.dump_dir = dir;
+    state.scale = scale;
+    if newly_enabled {
+        state.seen.clear();
+        DUMP_TEXTURES_COUNT.store(0, Ordering::Relaxed);
+    }
+    let has_dump = state.dump_dir.is_some();
+    let active = has_dump || state.hash_file.is_some();
+    DUMP_TEXTURES_ACTIVE.store(has_dump, Ordering::Release);
+    DUMP_RECORDING.store(active, Ordering::Release);
+    drop(state);
+    if newly_enabled {
+        VARIANT_EPOCH.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+/// Returns whether PNG texture dumping is currently active.
+pub fn dump_textures_enabled() -> bool {
+    ensure_dump_env_initialized();
+    DUMP_TEXTURES_ACTIVE.load(Ordering::Acquire)
+}
+
+/// Returns how many unique textures have been dumped in the current session.
+pub fn dump_textures_count() -> usize {
+    DUMP_TEXTURES_COUNT.load(Ordering::Relaxed)
+}
+
+/// Returns the current texture dump directory, if dumping is active.
+pub fn dump_textures_dir() -> Option<PathBuf> {
+    ensure_dump_env_initialized();
+    dump_state()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .dump_dir
+        .clone()
+}
+
+/// Records hashes and/or saves PNGs for each unique guest texture when dumping is enabled.
 pub(crate) fn record(data: &[u8], texels: &[[u8; 4]], format: TextureFormat, width: u32, height: u32) {
-    /// the file, the folder, the scale, and the textures already seen
-    type Record = Mutex<(Option<std::fs::File>, Option<PathBuf>, u32, std::collections::HashSet<u64>)>;
-    static RECORD: OnceLock<Record> = OnceLock::new();
-    let record = RECORD.get_or_init(|| {
-        let file = std::env::var_os("DECODE_TEXTURE_HASHES")
-            .or_else(|| std::env::var_os("ZAKURO_TEXTURE_HASHES"))
-            .and_then(|path| std::fs::OpenOptions::new().create(true).append(true).open(path).ok());
-        let dump = std::env::var_os("DECODE_DUMP_TEXTURES")
-            .or_else(|| std::env::var_os("ZAKURO_DUMP_TEXTURES"))
-            .map(PathBuf::from);
-        let scale = std::env::var("DECODE_DUMP_SCALE")
-            .or_else(|_| std::env::var("ZAKURO_DUMP_SCALE"))
-            .ok()
-            .and_then(|scale| scale.parse().ok())
-            .unwrap_or(1u32)
-            .clamp(1, 8);
-        Mutex::new((file, dump, scale, std::collections::HashSet::new()))
-    });
+    ensure_dump_env_initialized();
+    if !DUMP_RECORDING.load(Ordering::Acquire) {
+        return;
+    }
     let mut rows = Vec::new();
     let (Some(bytes), Some(laid_out)) = (
         hash(Hashing::Bytes, data, format, width, height, &mut rows),
@@ -977,25 +1064,25 @@ pub(crate) fn record(data: &[u8], texels: &[[u8; 4]], format: TextureFormat, wid
     ) else {
         return;
     };
-    let mut record = record.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    let (file, dump, scale, seen) = &mut *record;
-    if !seen.insert(bytes) {
+    let mut state = dump_state().lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if !state.seen.insert(bytes) {
         return;
     }
     let number = match format {
         TextureFormat::Unknown(number) => number,
         _ => (0..14).find(|&number| TextureFormat::from_raw(number) == format).unwrap_or(0),
     };
-    if let Some(file) = file {
+    if let Some(file) = state.hash_file.as_mut() {
         let _ = std::io::Write::write_all(file, format!("{width}x{height} {number} {bytes:016X} {laid_out:016X}\n").as_bytes());
     }
-    if let Some(dump) = dump.as_ref().filter(|_| width.is_power_of_two() && height.is_power_of_two()) {
+    if let Some(dump) = state.dump_dir.as_ref().filter(|_| width.is_power_of_two() && height.is_power_of_two()) {
+        let scale = state.scale.clamp(1, 8);
         let path = dump.join(format!("tex1_{width}x{height}_{laid_out:016X}_{number}_mip0.png"));
-        let (wide, high) = (width * *scale, height * *scale);
+        let (wide, high) = (width * scale, height * scale);
         let mut scaled = Vec::with_capacity((wide * high * 4) as usize);
         for y in 0..high {
             for x in 0..wide {
-                scaled.extend_from_slice(&texels[((y / *scale) * width + x / *scale) as usize]);
+                scaled.extend_from_slice(&texels[((y / scale) * width + x / scale) as usize]);
             }
         }
         let written = std::fs::create_dir_all(dump).and_then(|()| std::fs::File::create(&path)).map_err(|error| error.to_string()).and_then(|file| {
@@ -1004,21 +1091,21 @@ pub(crate) fn record(data: &[u8], texels: &[[u8; 4]], format: TextureFormat, wid
             encoder.set_depth(png::BitDepth::Eight);
             encoder.write_header().and_then(|mut writer| writer.write_image_data(&scaled)).map_err(|error| error.to_string())
         });
-        if let Err(error) = written {
-            log::warn!("could not save {}, {error}", path.display());
+        match written {
+            Ok(()) => {
+                DUMP_TEXTURES_COUNT.fetch_add(1, Ordering::Relaxed);
+            }
+            Err(error) => {
+                log::warn!("could not save {}, {error}", path.display());
+            }
         }
     }
 }
 
-/// does DECODE_TEXTURE_HASHES/ZAKURO_TEXTURE_HASHES or DECODE_DUMP_TEXTURES/ZAKURO_DUMP_TEXTURES ask for textures
+/// Returns true when texture hash logging or PNG texture dumping is enabled.
 pub(crate) fn recording() -> bool {
-    static RECORDING: OnceLock<bool> = OnceLock::new();
-    *RECORDING.get_or_init(|| {
-        std::env::var_os("DECODE_TEXTURE_HASHES").is_some()
-            || std::env::var_os("ZAKURO_TEXTURE_HASHES").is_some()
-            || std::env::var_os("DECODE_DUMP_TEXTURES").is_some()
-            || std::env::var_os("ZAKURO_DUMP_TEXTURES").is_some()
-    })
+    ensure_dump_env_initialized();
+    DUMP_RECORDING.load(Ordering::Acquire)
 }
 
 #[cfg(test)]
@@ -1357,6 +1444,51 @@ mod tests {
         assert_ne!(pt_ps_mat.cache_key(), ps_mat.cache_key());
 
         set_active_prompt_variant(PromptVariant::Nintendo);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn runtime_texture_dump_toggles_and_reloads_upright_via_pack_open() {
+        let dir = std::env::temp_dir().join(format!("zakuro-dump-roundtrip-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+
+        let format = TextureFormat::Rgba8;
+        let (width, height) = (8u32, 8u32);
+        let mut state = 0xCAFE_BABE_1234_5678u64;
+        let data: Vec<u8> = (0..(width * height * 4) as usize).map(|_| next_byte(&mut state)).collect();
+        let data_slice = data.as_slice();
+        let texels: Vec<[u8; 4]> = (0..height)
+            .flat_map(|y| (0..width).map(move |x| crate::texture::sample_texel(data_slice, format, width, x, y)))
+            .collect();
+
+        let ep_before = variant_epoch();
+        set_dump_textures(Some(dir.clone()), 2);
+        assert!(dump_textures_enabled());
+        assert!(recording());
+        assert!(variant_epoch() > ep_before, "enabling dump bumps epoch to flush cached textures");
+        assert_eq!(dump_textures_count(), 0);
+
+        record(&data, &texels, format, width, height);
+        assert_eq!(dump_textures_count(), 1);
+        // Duplicate call for the same texture does not re-write or double count.
+        record(&data, &texels, format, width, height);
+        assert_eq!(dump_textures_count(), 1);
+
+        // Reload dumped PNG directly as a texture pack and confirm 1:1 orientation and pixel match.
+        set_active_pack_locale(PackLocale::English);
+        set_active_prompt_variant(PromptVariant::Nintendo);
+        let pack = Pack::open(&dir).expect("dumped folder opens as a valid texture pack");
+        let mut rows = Vec::new();
+        let mat = pack.find(&data, format, width, height, &mut rows).expect("dumped PNG matches guest hash");
+        let pic = read_png(&mat.path, mat.flipped, 4096).expect("dumped PNG decodes cleanly");
+        assert_eq!((pic.width, pic.height), (width * 2, height * 2));
+        // Top-left (0, 0) and bottom-right (w-1, h-1) must match exact upright texels.
+        assert_eq!(&pic.texels[0..4], &texels[0]);
+        let br_idx = (((height * 2 - 1) * (width * 2) + (width * 2 - 1)) * 4) as usize;
+        assert_eq!(&pic.texels[br_idx..br_idx + 4], &texels[(width * height - 1) as usize]);
+
+        set_dump_textures(None, 1);
+        assert!(!dump_textures_enabled());
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

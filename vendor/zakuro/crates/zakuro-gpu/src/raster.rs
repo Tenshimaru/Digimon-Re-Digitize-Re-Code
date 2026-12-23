@@ -1625,13 +1625,11 @@ impl TextureCache {
 
     /// a new command list starts, and memory may have changed since the last
     pub fn begin_list(&mut self) {
-        if self.pack.is_some() {
-            let epoch = crate::pack::variant_epoch();
-            if self.pack_epoch != epoch {
-                self.pack_epoch = epoch;
-                self.entries.clear();
-                self.texels = 0;
-            }
+        let epoch = crate::pack::variant_epoch();
+        if self.pack_epoch != epoch {
+            self.pack_epoch = epoch;
+            self.entries.clear();
+            self.texels = 0;
         }
         self.list += 1;
         self.written.clear();

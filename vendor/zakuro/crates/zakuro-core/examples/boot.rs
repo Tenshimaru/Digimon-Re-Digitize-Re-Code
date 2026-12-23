@@ -745,6 +745,7 @@ fn save_single_screen_composite(system: &mut zakuro_core::System, frame: u64, pa
     let camp_menu_a = read_u32(&mut system.memory, 0x004F_9FBC);
     let camp_menu_b = read_u32(&mut system.memory, 0x004F_9F5C);
     let talk_state = read_u32(&mut system.memory, 0x0055_83F8);
+    let title_ui_count = read_u32(&mut system.memory, 0x0052_6770);
 
     let mode_override = std::env::var("DECODE_SINGLE_SCREEN_MODE").unwrap_or_default();
     let (phase_name, spec) = match mode_override.trim().to_ascii_lowercase().as_str() {
@@ -781,6 +782,9 @@ fn save_single_screen_composite(system: &mut zakuro_core::System, frame: u64, pa
                 margin_ratio: 0.03,
             },
         ),
+        _ if camp_mode <= 1 && title_ui_count != 0 => {
+            ("InteractiveDeck", SingleScreenSpec::InteractiveDeck)
+        }
         _ if camp_mode <= 1 => ("CinematicFull", SingleScreenSpec::CinematicFull),
         _ if camp_mode == 3 => (
             "FieldMinimap",

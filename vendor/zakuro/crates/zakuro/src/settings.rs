@@ -644,6 +644,15 @@ pub struct PadButtons {
     pub right: Button,
     pub zl: Button,
     pub zr: Button,
+    /// Optional button overrides for C-stick camera directions; `None` uses the analog right stick.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub c_up: Option<Button>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub c_down: Option<Button>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub c_left: Option<Button>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub c_right: Option<Button>,
 }
 
 impl Default for PadButtons {
@@ -663,11 +672,33 @@ impl Default for PadButtons {
             right: Button::DPadRight,
             zl: Button::LeftTrigger2,
             zr: Button::RightTrigger2,
+            c_up: None,
+            c_down: None,
+            c_left: None,
+            c_right: None,
         }
     }
 }
 
 impl PadButtons {
+    /// Optional C-stick button bindings for players who prefer button camera controls over the analog right stick.
+    pub fn cstick_all_mut(&mut self) -> [(&'static str, &mut Option<Button>); 4] {
+        [
+            ("C-stick up", &mut self.c_up),
+            ("C-stick down", &mut self.c_down),
+            ("C-stick left", &mut self.c_left),
+            ("C-stick right", &mut self.c_right),
+        ]
+    }
+
+    pub fn cstick_map(&self) -> [(PadState, Option<Button>); 4] {
+        [
+            (PadState::C_STICK_UP, self.c_up),
+            (PadState::C_STICK_DOWN, self.c_down),
+            (PadState::C_STICK_LEFT, self.c_left),
+            (PadState::C_STICK_RIGHT, self.c_right),
+        ]
+    }
     /// every binding w/ the name it goes by, to show and change them
     pub fn all_mut(&mut self) -> [(&'static str, &mut Button); 14] {
         [
@@ -819,6 +850,24 @@ pub struct Settings {
     pub resolution: u32,
     /// draw the texture packs put in games' mods folders
     pub texture_packs: bool,
+    /// dump guest textures as PNGs while playing so custom texture packs can be authored
+    #[serde(default)]
+    pub dump_textures: bool,
+    /// integer upscaling factor (1..=4) for dumped texture PNGs
+    #[serde(default = "default_one_u32")]
+    pub dump_textures_scale: u32,
+    /// enable right-stick / C-stick analog 3D field camera control
+    #[serde(default = "default_true")]
+    pub right_stick_camera: bool,
+    /// invert right-stick horizontal camera yaw
+    #[serde(default)]
+    pub right_stick_invert_x: bool,
+    /// invert right-stick vertical camera pitch
+    #[serde(default)]
+    pub right_stick_invert_y: bool,
+    /// right-stick camera rotation sensitivity multiplier (0.25..=2.5)
+    #[serde(default = "default_one_f32")]
+    pub right_stick_sensitivity: f32,
     /// draw a picture in between each two of a game at 30 fps
     pub frame_interpolation: bool,
     /// run a game's recompiled code when it has some, instead of interpreting everything
@@ -894,6 +943,12 @@ impl Default for Settings {
             hardware_rasterizer: true,
             resolution: 3,
             texture_packs: true,
+            dump_textures: false,
+            dump_textures_scale: 1,
+            right_stick_camera: true,
+            right_stick_invert_x: false,
+            right_stick_invert_y: false,
+            right_stick_sensitivity: 1.0,
             frame_interpolation: false,
             recompiled: true,
             scale: 2,
@@ -930,6 +985,14 @@ impl Default for Settings {
 
 fn default_true() -> bool {
     true
+}
+
+fn default_one_u32() -> u32 {
+    1
+}
+
+fn default_one_f32() -> f32 {
+    1.0
 }
 
 /// a setting's value, or its default when the file holds one this build does not recognize (from a newer Re:Code build),
@@ -997,6 +1060,17 @@ impl Settings {
         zakuro_gpu::Stereo { mode: self.stereo.mode(), swap: self.swap_eyes }
     }
 
+    /// Folds any legacy per-game overrides for Decode (`00040000000AFC00`) into the unified
+    /// top-level settings so there is a single authoritative settings surface.
+    pub fn consolidate_decode_per_game(&mut self) -> bool {
+        let key = game_key(crate::single_screen::DECODE_PROGRAM_ID);
+        if let Some(own) = self.per_game.remove(&key) {
+            own.over(self);
+            return true;
+        }
+        false
+    }
+
     /// the saved settings, or the defaults when there are none
     pub fn load() -> Settings {
         let Some(primary) = path() else { return Settings::default() };
@@ -1005,7 +1079,7 @@ impl Settings {
         } else {
             legacy_path().filter(|legacy| legacy.exists()).unwrap_or(primary)
         };
-        match std::fs::read_to_string(&read_path) {
+        let mut loaded = match std::fs::read_to_string(&read_path) {
             Ok(text) => toml::from_str(&text).unwrap_or_else(|error| {
                 // kept aside, the next save would write over it
                 let aside = read_path.with_extension("toml.bad");
@@ -1018,7 +1092,17 @@ impl Settings {
                 Settings::default()
             }),
             Err(_) => Settings::default(),
+        };
+        loaded.dump_textures_scale = loaded.dump_textures_scale.clamp(1, 4);
+        loaded.right_stick_sensitivity = if loaded.right_stick_sensitivity.is_finite() {
+            loaded.right_stick_sensitivity.clamp(0.25, 2.5)
+        } else {
+            1.0
+        };
+        if loaded.consolidate_decode_per_game() {
+            loaded.save();
         }
+        loaded
     }
 
     pub fn save(&self) {
@@ -1149,5 +1233,29 @@ mod tests {
             layout = layout.next();
         }
         assert_eq!(layout, Screens::Stacked);
+    }
+
+    #[test]
+    fn consolidate_decode_per_game_folds_legacy_overrides_into_unified_settings() {
+        let mut settings = Settings {
+            resolution: 3,
+            layout: Screens::Stacked,
+            ..Settings::default()
+        };
+        settings.per_game.insert(
+            game_key(crate::single_screen::DECODE_PROGRAM_ID),
+            GameSettings {
+                resolution: Some(5),
+                layout: Some(Screens::SingleScreen),
+                top_shape: Some(TopShape::Wide16x9),
+                ..GameSettings::default()
+            },
+        );
+        assert!(settings.consolidate_decode_per_game());
+        assert!(!settings.has_own(crate::single_screen::DECODE_PROGRAM_ID));
+        assert_eq!(settings.resolution, 5);
+        assert_eq!(settings.layout, Screens::SingleScreen);
+        assert_eq!(settings.top_shape, TopShape::Wide16x9);
+        assert!(!settings.consolidate_decode_per_game());
     }
 }

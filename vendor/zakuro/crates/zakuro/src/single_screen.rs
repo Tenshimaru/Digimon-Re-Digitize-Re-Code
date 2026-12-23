@@ -23,6 +23,10 @@ pub const CAMP_ACTIVE_MENU_VA: u32 = 0x004F_9FBC;
 pub const CAMP_SUB_MENU_VA: u32 = 0x004F_9F5C;
 /// `CampRoot + 0x1D8` active `Camp_Talk` state (`0` when idle, non-zero while story dialogue is open).
 pub const CAMP_TALK_STATE_VA: u32 = 0x0055_83F8;
+/// Active UI object count in the title/front-end intrusive list (`0x0052672C + 0x44`, maintained by `0x0032CA40`).
+/// `0` during logos, FMVs, and the Title "Press Start" prompt; non-zero (`>= 1`) once the bottom-screen
+/// Title Menu ("New Game / Load Game / Local Play") or save-slot picker is open.
+pub const TITLE_UI_LIST_COUNT_VA: u32 = 0x0052_6770;
 
 /// Pixel-exact normalized crop `[u0, v0, du, dv]` of the Area Minimap (`[50, 42, 302, 222]` in `320x240`),
 /// excluding the left 5-button touch rail (`[2, 24, 44, 236]`) and outer scrollbars.
@@ -211,8 +215,16 @@ pub fn inspect_decode_phase(memory: &mut Memory) -> DecodeUiPhase {
     let camp_menu_a = read_guest_u32(memory, CAMP_ACTIVE_MENU_VA).unwrap_or(0);
     let camp_menu_b = read_guest_u32(memory, CAMP_SUB_MENU_VA).unwrap_or(0);
     let talk_state = read_guest_u32(memory, CAMP_TALK_STATE_VA).unwrap_or(0);
+    let title_ui_count = read_guest_u32(memory, TITLE_UI_LIST_COUNT_VA).unwrap_or(0);
 
-    classify_decode_state(camp_mode, battle_mgr, camp_menu_a, camp_menu_b, talk_state)
+    classify_decode_state_with_title(
+        camp_mode,
+        battle_mgr,
+        camp_menu_a,
+        camp_menu_b,
+        talk_state,
+        title_ui_count,
+    )
 }
 
 /// Pure classifier separated for unit testing across all `P10_EXE` campaign and menu states.
@@ -222,6 +234,18 @@ pub fn classify_decode_state(
     camp_menu_a: u32,
     camp_menu_b: u32,
     talk_state: u32,
+) -> DecodeUiPhase {
+    classify_decode_state_with_title(camp_mode, battle_mgr, camp_menu_a, camp_menu_b, talk_state, 0)
+}
+
+/// Pure classifier including the title-menu bottom-screen UI object count (`TITLE_UI_LIST_COUNT_VA`).
+pub fn classify_decode_state_with_title(
+    camp_mode: u32,
+    battle_mgr: u32,
+    camp_menu_a: u32,
+    camp_menu_b: u32,
+    talk_state: u32,
+    title_ui_count: u32,
 ) -> DecodeUiPhase {
     if camp_mode == 4 || camp_menu_a != 0 || camp_menu_b != 0 {
         return DecodeUiPhase::InteractiveDeck;
@@ -233,6 +257,9 @@ pub fn classify_decode_state(
         return DecodeUiPhase::BattleHud;
     }
     if camp_mode <= 1 {
+        if title_ui_count != 0 {
+            return DecodeUiPhase::InteractiveDeck;
+        }
         return DecodeUiPhase::CinematicFull;
     }
     if camp_mode == 3 {
@@ -652,6 +679,20 @@ mod tests {
         assert_eq!(
             classify_decode_state(6, 0, 0, 0, 0),
             DecodeUiPhase::InteractiveDeck
+        );
+        // Title Screen bottom-screen menu after pressing Start switches to InteractiveDeck
+        assert_eq!(
+            classify_decode_state_with_title(1, 0, 0, 0, 0, 0),
+            DecodeUiPhase::CinematicFull
+        );
+        assert_eq!(
+            classify_decode_state_with_title(1, 0, 0, 0, 0, 1),
+            DecodeUiPhase::InteractiveDeck
+        );
+        // Active story dialogue still takes priority over title_ui_count
+        assert_eq!(
+            classify_decode_state_with_title(1, 0, 0, 0, 0x0F, 1),
+            DecodeUiPhase::CinematicFull
         );
     }
 
