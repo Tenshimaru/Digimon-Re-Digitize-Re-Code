@@ -185,9 +185,11 @@ Bonus Modern 3D boss recordings: [boss_01_signpost_forest_greymon_modern.mp4](do
 
 ### Quick start (Launcher or CLI)
 
-In the packaged release (`Digimon-Revival-ReCode-v1.0.0-win-x64.zip`), you can optionally open `Digimon Revival.exe` for guided setup and automatic updates, point it to your decrypted `.3ds`/`.cci`/`.cxi` image, pick your presets, and click **Start Game**.
+In the [Releases](https://github.com/Tenshimaru/Digimon-Re-Digitize-Re-Code/releases/tag/v1.0.0) page, download **`Digimon-Re-Digitize-Re-Code-v1.0.0-win-x64.exe`** (single self-contained executable with a guided TUI setup wizard and all runtime assets embedded). Just run it and follow the prompts to point to your decrypted `.3ds`/`.cci`/`.cxi` image.
 
-Everything also runs directly without the launcher:
+You can also optionally download **`Digimon-Revival-v1.0.0-win-x64.exe`** (single self-contained companion launcher) for guided updates and incremental per-species Modern 3D Models downloads.
+
+Direct CLI flags (skipping the TUI):
 
 ```powershell
 # Launch with an explicit configuration profile
@@ -240,7 +242,7 @@ python -B tools/build_ui_font_ttf.py --rom ".\Digimon World Re-Digitize Decode (
 .\scripts\run_decode.ps1 -Lang en -Widescreen 16:9 -Layout single
 ```
 
-<sub>Optional flags: <code>--fps &lt;60|30&gt;</code>, <code>--widescreen &lt;off|16:9|21:9&gt;</code>, <code>--layout &lt;single|...&gt;</code>, <code>--button-prompts &lt;auto|3ds|xbox|ps|kb&gt;</code>, <code>--no-subtitles</code>, <code>--vanilla</code> (1:1 original console parity), and <code>--strict-recomp</code> (zero-interpreter verification).</sub>
+<sub>Optional flags: <code>--tui</code> / <code>--no-tui</code>, <code>--fps &lt;60|30&gt;</code>, <code>--widescreen &lt;off|16:9|21:9&gt;</code>, <code>--layout &lt;single|...&gt;</code>, <code>--button-prompts &lt;auto|3ds|xbox|ps|kb&gt;</code>, <code>--no-subtitles</code>, <code>--vanilla</code> (1:1 original console parity), and <code>--strict-recomp</code> (zero-interpreter verification).</sub>
 
 <p align="center">
   <img src="docs/screenshots/readme_assets/divider_plain.png" alt="Footer divider" width="100%">
