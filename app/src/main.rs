@@ -7,6 +7,9 @@ use std::process;
 
 use serde::{Deserialize, Serialize};
 
+mod embedded_data;
+mod tui;
+
 const DECODE_PROGRAM_ID: u64 = 0x0004_0000_000A_FC00;
 const DECODE_MOD_ID_DIR: &str = "00040000000AFC00";
 const DECODE_DLL_NAME: &str = "00040000000afc00.dll";
@@ -193,6 +196,8 @@ Installer & Re:Code Options:
   --dump-textures-scale <1..8>     Nearest-neighbor integer upscale for dumped textures
   --texture-hashes <file>          Append observed guest texture hashes to file
   --setup                          Open the graphical First-Run ROM and mod setup screen
+  --tui                            Open the interactive terminal setup wizard (auto on first run)
+  --no-tui                         Disable automatic terminal setup wizard when ROM is missing
   --dump-setup-ui <file.png>       Render the First-Run Setup UI offscreen to PNG and exit
   --vanilla                        Disable all QoL/camera/translation mods & widescreen (1:1 3DS)
   --widescreen <off|16:9|21:9>     Top screen aspect ratio (default: 16:9, or off w/ --vanilla)
@@ -260,6 +265,8 @@ struct ParsedCli {
     texture_hashes: Option<String>,
     no_subtitles: bool,
     setup: bool,
+    tui: bool,
+    no_tui: bool,
     dump_setup_ui: Option<String>,
     interpreter: bool,
     strict_recomp: bool,
@@ -532,6 +539,12 @@ where
             }
             "--setup" => {
                 parsed.setup = true;
+            }
+            "--tui" | "--setup-tui" => {
+                parsed.tui = true;
+            }
+            "--no-tui" => {
+                parsed.no_tui = true;
             }
             "--no-subtitles" => {
                 parsed.no_subtitles = true;
@@ -1323,6 +1336,38 @@ fn main() {
         .explicit_data
         .clone()
         .unwrap_or_else(|| resolve_default_data_dir(&exe_path, &workspace_root));
+    let data_dir = embedded_data::ensure_writable_data_dir(&data_dir);
+    let is_headless_early = cli.forwarded.iter().any(|a| a == "--headless");
+    let exe_dir = exe_path
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| cwd.clone());
+
+    let extracted_count = if embedded_data::needs_extraction(&data_dir) {
+        let show_tui_bar = !is_headless_early && !cli.no_tui && tui::is_interactive_tty();
+        match embedded_data::extract_if_needed(&data_dir, |done, total, rel| {
+            if show_tui_bar {
+                tui::render_extraction_progress(done, total, rel);
+            }
+        }) {
+            Ok(n) => {
+                if n > 0 && !show_tui_bar && !is_headless_early {
+                    eprintln!(
+                        "Re:Code: unpacked {n} bundled assets ({:.1} MiB) into '{}'",
+                        embedded_data::embedded_payload_bytes() as f64 / (1024.0 * 1024.0),
+                        data_dir.display()
+                    );
+                }
+                n
+            }
+            Err(err) => {
+                eprintln!("Re:Code: failed to unpack embedded runtime data: {err}");
+                process::exit(1);
+            }
+        }
+    } else {
+        0
+    };
 
     if let Some((cfg_path, cfg)) = load_recode_config(cli.config_file.as_deref(), &data_dir) {
         set_process_env("DECODE_CONFIG", &cfg_path.to_string_lossy());
@@ -1423,7 +1468,71 @@ fn main() {
 
     let is_headless = cli.forwarded.iter().any(|a| a == "--headless");
     let launch_setup = cli.setup;
-    let rom_path = if cli.test_pattern || cli.dump_setup_ui.is_some() || cli.setup {
+    let rom_path = if cli.tui {
+        let existing_cfg = load_recode_config(cli.config_file.as_deref(), &data_dir)
+            .map(|(_, c)| c)
+            .unwrap_or_default();
+        match tui::run_tui_installer(
+            &exe_dir,
+            &data_dir,
+            existing_cfg,
+            validate_decode_rom,
+            extracted_count,
+            embedded_data::has_embedded_payload(),
+        ) {
+            Ok(tui::TuiOutcome::LaunchNow { rom_path, config }) => {
+                let cfg_path = cli
+                    .config_file
+                    .clone()
+                    .unwrap_or_else(|| data_dir.join(RECODE_CONFIG_FILE));
+                if let Ok(json) = serde_json::to_string_pretty(&config) {
+                    let _ = fs::write(&cfg_path, format!("{json}\n"));
+                    set_process_env("DECODE_CONFIG", &cfg_path.to_string_lossy());
+                }
+                if let Err(err) = run_installer(
+                    &rom_path,
+                    &data_dir,
+                    &port_dir,
+                    Some(&config.language),
+                    &cli.patches,
+                ) {
+                    eprintln!("Re:Code setup failed: {err}");
+                    process::exit(1);
+                }
+                if !cli.vanilla {
+                    apply_recode_config_env(&config);
+                    apply_recode_config_defaults(&mut cli, &config);
+                    apply_language_env(&config.language, &data_dir);
+                }
+                Some(rom_path)
+            }
+            Ok(tui::TuiOutcome::SavedAndExit { rom_path, config }) => {
+                let cfg_path = cli
+                    .config_file
+                    .clone()
+                    .unwrap_or_else(|| data_dir.join(RECODE_CONFIG_FILE));
+                if let Ok(json) = serde_json::to_string_pretty(&config) {
+                    let _ = fs::write(&cfg_path, format!("{json}\n"));
+                }
+                if let Err(err) = run_installer(
+                    &rom_path,
+                    &data_dir,
+                    &port_dir,
+                    Some(&config.language),
+                    &cli.patches,
+                ) {
+                    eprintln!("Re:Code setup failed: {err}");
+                    process::exit(1);
+                }
+                return;
+            }
+            Ok(tui::TuiOutcome::Cancelled) => return,
+            Err(err) => {
+                eprintln!("Re:Code TUI error: {err}");
+                process::exit(1);
+            }
+        }
+    } else if cli.test_pattern || cli.dump_setup_ui.is_some() || cli.setup {
         None
     } else {
         match discover_rom(cli.explicit_rom.as_deref(), &data_dir, &workspace_root) {
@@ -1433,14 +1542,80 @@ fn main() {
                 process::exit(1);
             }
             Err(err) => {
-                // Configuration & ROM selection live in the dedicated Digimon Revival launcher.
-                let game_dir = data_dir.parent().unwrap_or(&workspace_root);
-                if try_delegate_to_revival_launcher(&exe_path, game_dir) {
-                    return;
+                // Self-contained first-run journey: launch the built-in TUI installer directly when interactive.
+                if !cli.no_tui && tui::is_interactive_tty() {
+                    let existing_cfg = load_recode_config(cli.config_file.as_deref(), &data_dir)
+                        .map(|(_, c)| c)
+                        .unwrap_or_default();
+                    match tui::run_tui_installer(
+                        &exe_dir,
+                        &data_dir,
+                        existing_cfg,
+                        validate_decode_rom,
+                        extracted_count,
+                        embedded_data::has_embedded_payload(),
+                    ) {
+                        Ok(tui::TuiOutcome::LaunchNow { rom_path, config }) => {
+                            let cfg_path = cli
+                                .config_file
+                                .clone()
+                                .unwrap_or_else(|| data_dir.join(RECODE_CONFIG_FILE));
+                            if let Ok(json) = serde_json::to_string_pretty(&config) {
+                                let _ = fs::write(&cfg_path, format!("{json}\n"));
+                                set_process_env("DECODE_CONFIG", &cfg_path.to_string_lossy());
+                            }
+                            if let Err(e) = run_installer(
+                                &rom_path,
+                                &data_dir,
+                                &port_dir,
+                                Some(&config.language),
+                                &cli.patches,
+                            ) {
+                                eprintln!("Re:Code setup failed: {e}");
+                                process::exit(1);
+                            }
+                            if !cli.vanilla {
+                                apply_recode_config_env(&config);
+                                apply_recode_config_defaults(&mut cli, &config);
+                                apply_language_env(&config.language, &data_dir);
+                            }
+                            Some(rom_path)
+                        }
+                        Ok(tui::TuiOutcome::SavedAndExit { rom_path, config }) => {
+                            let cfg_path = cli
+                                .config_file
+                                .clone()
+                                .unwrap_or_else(|| data_dir.join(RECODE_CONFIG_FILE));
+                            if let Ok(json) = serde_json::to_string_pretty(&config) {
+                                let _ = fs::write(&cfg_path, format!("{json}\n"));
+                            }
+                            if let Err(e) = run_installer(
+                                &rom_path,
+                                &data_dir,
+                                &port_dir,
+                                Some(&config.language),
+                                &cli.patches,
+                            ) {
+                                eprintln!("Re:Code setup failed: {e}");
+                                process::exit(1);
+                            }
+                            return;
+                        }
+                        Ok(tui::TuiOutcome::Cancelled) => return,
+                        Err(e) => {
+                            eprintln!("Re:Code TUI error: {e}");
+                            process::exit(1);
+                        }
+                    }
+                } else {
+                    let game_dir = data_dir.parent().unwrap_or(&workspace_root);
+                    if try_delegate_to_revival_launcher(&exe_path, game_dir) {
+                        return;
+                    }
+                    eprintln!("Re:Code: {err}");
+                    eprintln!("Run with --tui or --install \"<path-to-rom.3ds>\" to complete setup.");
+                    process::exit(1);
                 }
-                eprintln!("Re:Code: {err}");
-                eprintln!("Open \"Digimon Revival.exe\" to select your ROM, language, graphics, and mods.");
-                process::exit(1);
             }
         }
     };

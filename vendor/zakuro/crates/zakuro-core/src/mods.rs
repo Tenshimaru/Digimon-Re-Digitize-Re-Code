@@ -109,43 +109,53 @@ fn decompressed(bytes: Vec<u8>, title: &Title) -> Vec<u8> {
     lz77::decompress(&bytes).unwrap_or(bytes)
 }
 
-/// optional ReArise 3D Models mod pack folder under `<data_dir>/mods_available/rearise_models`
-/// or `<data_dir>/mods/00040000000AFC00/rearise_models`
+/// optional Modern 3D Models pack folder under `<data_dir>/mods_available/modern_models`
+/// or `<data_dir>/mods/00040000000AFC00/modern_models` (legacy `rearise_models` fallback preserved).
 pub fn rearise_mod_dir(data_dir: &Path) -> PathBuf {
-    let available = data_dir.join("mods_available").join("rearise_models");
-    if available.is_dir() {
-        return available;
+    let mod_root = dir(data_dir, 0x0004_0000_000A_FC00);
+    for candidate in [
+        data_dir.join("mods_available").join("modern_models"),
+        mod_root.join("modern_models"),
+        data_dir.join("mods_available").join("rearise_models"),
+        mod_root.join("rearise_models"),
+    ] {
+        if candidate.is_dir() {
+            return candidate;
+        }
     }
-    let linked = dir(data_dir, 0x0004_0000_000A_FC00).join("rearise_models");
-    if linked.is_dir() {
-        return linked;
-    }
-    available
+    data_dir.join("mods_available").join("modern_models")
 }
 
 pub fn rearise_mod_enabled() -> bool {
     if std::env::var("DECODE_VANILLA").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true")) {
         return false;
     }
-    std::env::var("DECODE_MOD_REARISE").is_ok_and(|v| {
-        let t = v.trim();
-        t == "1" || t.eq_ignore_ascii_case("true") || t.eq_ignore_ascii_case("on")
-    })
+    for var in ["DECODE_MOD_MODERN", "DECODE_MOD_REARISE"] {
+        if std::env::var(var).is_ok_and(|v| {
+            let t = v.trim();
+            t == "1" || t.eq_ignore_ascii_case("true") || t.eq_ignore_ascii_case("on")
+        }) {
+            return true;
+        }
+    }
+    false
 }
 
 pub fn rearise_mod_enabled_in(data_dir: &Path) -> bool {
     if std::env::var("DECODE_VANILLA").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true")) {
         return false;
     }
-    if let Ok(v) = std::env::var("DECODE_MOD_REARISE") {
-        let t = v.trim();
-        if !t.is_empty() {
-            return t == "1" || t.eq_ignore_ascii_case("true") || t.eq_ignore_ascii_case("on");
+    for var in ["DECODE_MOD_MODERN", "DECODE_MOD_REARISE"] {
+        if let Ok(v) = std::env::var(var) {
+            let t = v.trim();
+            if !t.is_empty() {
+                return t == "1" || t.eq_ignore_ascii_case("true") || t.eq_ignore_ascii_case("on");
+            }
         }
     }
-    dir(data_dir, 0x0004_0000_000A_FC00)
-        .join("rearise_models.enabled")
-        .is_file()
+    let mod_root = dir(data_dir, 0x0004_0000_000A_FC00);
+    mod_root.join("modern_models.enabled").is_file()
+        || mod_root.join("rearise_models.enabled").is_file()
 }
 
 /// lays the title's mods over it, logging what they changed
