@@ -7,14 +7,14 @@
     "matched_btx_occurrences": 73365,
     "matched_unique_utf16_hashes": 25159,
     "overall_occurrence_coverage_pct": 100.0,
-    "psp_unique_source_port_rate_pct": 100.0
+    "unique_hash_coverage_pct": 100.0
   },
   "emitted_bundle": {
     "output_file": "port/data/strings/strings_en_shared.json",
-    "total_json_keys": 25533,
-    "global_hash_keys": 24775,
-    "context_hash_and_id_keys": 758,
-    "max_utf16_units": 1351,
+    "total_json_keys": 25159,
+    "global_hash_keys": 25159,
+    "context_hash_and_id_keys": 0,
+    "max_utf16_units": 1355,
     "entries_exceeding_bss_fallback_1399_units": 0,
     "guest_arena_bytes": 65520,
     "guest_bss_fallback_bytes": 2800
