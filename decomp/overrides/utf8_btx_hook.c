@@ -17,10 +17,11 @@
  *
  * Runtime configuration:
  *   DECODE_VANILLA=1          Bypass all string overrides (100% original Japanese).
- *   DECODE_LANG=ja|en|pt      Select language bundle:
+ *   DECODE_LANG=ja|en|pt|es   Select language bundle:
  *                             - ja: bypass all string overrides (100% original Japanese).
  *                             - en: load strings_en_shared.json, then layer strings_override.json.
  *                             - pt: load strings_pt_shared.json (if present), then layer strings_override.json.
+ *                             - es: load strings_es_shared.json (if present), then layer strings_override.json.
  *   DECODE_STRINGS_FILE=path  Load UTF-8 JSON or TSV overrides directly from `path`.
  */
 
@@ -1723,6 +1724,27 @@ static void decode_ensure_initialized(void) {
         return;
     }
 
+    if (has_lang && decode_lang_matches(lang_buf, "es")) {
+        static const char *const kEsRel[] = {
+            "port/data/strings/strings_es_shared.json",
+            "data/strings/strings_es_shared.json",
+            "strings/strings_es_shared.json"
+        };
+        static const char *const kEsDll[] = {
+            "strings/strings_es_shared.json",
+            "data/strings/strings_es_shared.json"
+        };
+        (void)decode_try_load_first_matching(
+            &g_utf8_store.base_table,
+            kEsRel,
+            sizeof(kEsRel) / sizeof(kEsRel[0]),
+            kEsDll,
+            sizeof(kEsDll) / sizeof(kEsDll[0])
+        );
+        decode_load_user_overrides(&g_utf8_store);
+        return;
+    }
+
     decode_load_user_overrides(&g_utf8_store);
 }
 
@@ -1943,16 +1965,26 @@ static int decode_try_match_button_phrase(
                decode_u16_ascii_lower(p[0]) == 'b' &&
                decode_u16_ascii_lower(p[1]) == 'o' &&
                decode_u16_ascii_lower(p[2]) == 't') {
-        /* PT-BR: "Botão <X>" (U+00E3) or "Botões L/R" (U+00F5) */
-        if (rem >= 10u && decode_u16_ascii_lower(p[3]) == 0x00F5u &&
+        /* PT-BR: "Botão <X>" (U+00E3) or "Botões L/R" (U+00F5)
+         * ES:    "Botón <X>" (U+00F3) or "Botones L/R" / "Botones L y R" */
+        if (rem >= 10u && (p[3] == 0x00F5u || p[3] == 0x00D5u) &&
             decode_u16_ascii_lower(p[4]) == 'e' && decode_u16_ascii_lower(p[5]) == 's' && p[6] == ' ') {
             if (decode_match_u16_ci(p + 7u, rem - 7u, "L/R", &mlen) ||
                 decode_match_u16_ci(p + 7u, rem - 7u, "L e R", &mlen)) {
                 mlen += 7u;
                 lr_pair = 1;
             }
-        } else if (decode_u16_ascii_lower(p[3]) == 0x00E3u &&
-                   decode_u16_ascii_lower(p[4]) == 'o' && p[5] == ' ') {
+        } else if (rem >= 11u &&
+                   decode_u16_ascii_lower(p[3]) == 'o' && decode_u16_ascii_lower(p[4]) == 'n' &&
+                   decode_u16_ascii_lower(p[5]) == 'e' && decode_u16_ascii_lower(p[6]) == 's' && p[7] == ' ') {
+            if (decode_match_u16_ci(p + 8u, rem - 8u, "L/R", &mlen) ||
+                decode_match_u16_ci(p + 8u, rem - 8u, "L y R", &mlen)) {
+                mlen += 8u;
+                lr_pair = 1;
+            }
+        } else if ((((p[3] == 0x00E3u || p[3] == 0x00C3u) && decode_u16_ascii_lower(p[4]) == 'o') ||
+                    ((p[3] == 0x00F3u || p[3] == 0x00D3u) && decode_u16_ascii_lower(p[4]) == 'n')) &&
+                   p[5] == ' ') {
             const uint16_t * q = p + 6u;
             uint32_t qrem = rem - 6u;
             uint32_t sub = 0u;
@@ -1967,7 +1999,7 @@ static int decode_try_match_button_phrase(
                 slot = DECODE_BTN_SELECT;
             } else if (qrem >= 1u && (qrem == 1u || !decode_is_word_u16(q[1]))) {
                 uint16_t ch = q[0];
-                /* Only uppercase A/B/X/Y/L/R or U+00D7 so lowercase PT-BR "botão aí" never false-matches. */
+                /* Only uppercase A/B/X/Y/L/R or U+00D7 so lowercase "botão aí" / "botón a" never false-matches. */
                 if (ch == 'A') { mlen = 7u; slot = DECODE_BTN_A; }
                 else if (ch == 'B' || ch == 0x00D7u) { mlen = 7u; slot = DECODE_BTN_B; }
                 else if (ch == 'X') { mlen = 7u; slot = DECODE_BTN_X; }

@@ -370,6 +370,7 @@ fn format_setting_value(cfg: &RecodeConfig, kind: &SettingKind) -> String {
     match kind {
         SettingKind::Lang => match cfg.language.as_str() {
             "pt" => "PT-BR (Portugues)".to_owned(),
+            "es" => "ES (Espanol)".to_owned(),
             "ja" => "JP (Original)".to_owned(),
             _ => "EN (English)".to_owned(),
         },
@@ -407,7 +408,7 @@ fn format_setting_value(cfg: &RecodeConfig, kind: &SettingKind) -> String {
 
 fn step_setting(cfg: &mut RecodeConfig, kind: &SettingKind, forward: bool) {
     match kind {
-        SettingKind::Lang => cfg.language = cycle_str(&cfg.language, &["en", "pt", "ja"], forward),
+        SettingKind::Lang => cfg.language = cycle_str(&cfg.language, &["en", "pt", "es", "ja"], forward),
         SettingKind::Layout => {
             cfg.layout = cycle_str(
                 &cfg.layout,

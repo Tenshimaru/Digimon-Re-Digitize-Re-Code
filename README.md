@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub>Standalone native Windows x86_64 edition of <i>Digimon World Re:Digitize Decode</i> (<code>CTR-P-ADJJ</code>, Title ID <code>00040000000AFC00</code>) powered by pure ahead-of-time static recompilation, hardware Vulkan rendering, true Hor+ widescreen, native <code>60 FPS</code>, complete <code>EN</code> and <code>PT-BR</code> localization, online Colosseum networking, and optional Modern 3D Models.</sub>
+  <sub>Standalone native Windows x86_64 edition of <i>Digimon World Re:Digitize Decode</i> (<code>CTR-P-ADJJ</code>, Title ID <code>00040000000AFC00</code>) powered by pure ahead-of-time static recompilation, hardware Vulkan rendering, true Hor+ widescreen, native <code>60 FPS</code>, a fresh <code>EN</code>, <code>PT-BR</code>, and <code>ES</code> localization faithful to the Japanese original, online Colosseum networking, and optional Modern 3D Models.</sub>
 </p>
 
 <a id="gallery"></a>
@@ -61,8 +61,8 @@ Automatically adapts between full-screen cinema, field minimap, tactical battle 
   <img src="docs/screenshots/readme_assets/divider_localization.png" alt="Localization and ReCodeUI Font" width="100%">
 </p>
 
-- **100.0% Script Coverage**: `25,159 / 25,159` unique strings (`73,365 / 73,365` occurrences) in both English and Brazilian Portuguese with canonical Japanese Digimon terminology, proportional word-wrap, and native Latin-1 accented glyphs.
-- **Original-Style TrueType Font & Dynamic Sprites**: Generates `ReCodeUI.ttf` (`347` glyphs covering ASCII, `55` Latin-1 accents, symbols, and Kana) directly from the game's original sprite glyph sheets and renders `15` flat UI-font atlases dynamically in memory (all `56` area-map nameplates, care menu strip, error banners, and voice-cast credits) for `EN`, `PT-BR`, and `ES`.
+- **New Faithful Localization (100.0% Script Coverage)**: A fresh English, Brazilian Portuguese, and Spanish localization covering all `25,159 / 25,159` unique strings (`73,365 / 73,365` occurrences), written directly from the original Japanese 3DS script to stay faithful to the tone, dialogue, and official Japanese Digimon terminology, paired with proportional word-wrap and native Latin-1 accented and punctuation glyphs (`á..ú`, `ñ`, `ç`, `¡`, `¿`).
+- **Original-Style TrueType Font & Dynamic Sprites**: Generates `ReCodeUI.ttf` (`349` glyphs covering ASCII, `57` Latin-1 accents and punctuation, symbols, and Kana) directly from the game's original sprite glyph sheets and renders `15` flat UI-font atlases dynamically in memory (all `56` area-map nameplates, care menu strip, error banners, and voice-cast credits) for `EN`, `PT-BR`, and `ES`.
 - **Dynamic Button Prompts & Cinema Subtitles**: Automatically adapts control labels for `PlayStation`, `Xbox`, `Keyboard/Mouse`, and `3DS`, paired with borderless synchronized subtitles across all `6/6` cutscenes.
 
 | Live PT-BR dialogue (`DECODE_LANG=pt`, accented text) | Cutscene subtitles (`EN`) |
@@ -174,7 +174,7 @@ Bonus Modern 3D boss recordings: [boss_01_signpost_forest_greymon_modern.mp4](do
 
 | Core Engineering | Visuals & Display | Localization & Community |
 | :--- | :--- | :--- |
-| **`100.00%` Native AOT x86_64**<br>`0.00%` CPU interpretation and `0` interpreted shader draws. | **True Hor+ Widescreen**<br>Expanded `16:9` and `21:9` 3D camera frustums with zero stretched 2D UI. | **Complete `EN` + `PT-BR` Localization**<br>`25,159 / 25,159` unique strings with canonical terminology and word-wrap. |
+| **`100.00%` Native AOT x86_64**<br>`0.00%` CPU interpretation and `0` interpreted shader draws. | **True Hor+ Widescreen**<br>Expanded `16:9` and `21:9` 3D camera frustums with zero stretched 2D UI. | **New Faithful `EN` + `PT-BR` + `ES` Localization**<br>All `25,159 / 25,159` unique strings translated directly from the Japanese original with consistent terminology and word-wrap. |
 | **Delta-Scaled `60 FPS`**<br>Smooth `1.0x` game speed with instant `F3` toggle back to `30 FPS`. | **Context-Aware Single Screen**<br>Auto-adapts between cinema view, field minimap, battle PiP, and Digivice deck. | **`ReCodeUI.ttf` + Dynamic Sprites**<br>Native TrueType font traced from original sheets plus live in-memory atlas rendering. |
 | **Optional Companion Launcher**<br>Easy automatic updates and settings via the optional `Digimon Revival` launcher. Everything works without it. | **Optional Modern 3D Models**<br>Swap the original base models for `182` Modern Digimon Models (`83.5%` roster) with `4x` HD textures. | **Online Colosseum & Rooms**<br>Rankings, LAN/internet `nwm::UDS` rooms, Cloud StreetPass, and QR scanning. |
 
@@ -195,7 +195,7 @@ Direct CLI flags (skipping the TUI):
 # Launch with an explicit configuration profile
 & ".\port\bin\Digimon Re-Digitize Re-Code.exe" --config ".\port\data\recode_config.json"
 
-# Validate and register your decrypted .3ds ROM (en/pt/ja)
+# Validate and register your decrypted .3ds ROM (en/pt/es/ja)
 & ".\port\bin\Digimon Re-Digitize Re-Code.exe" --install "Digimon World Re-Digitize Decode (Japan).3ds" --lang pt
 
 # Optional: pass a Colosseum QR card and join the online relay room
@@ -235,7 +235,7 @@ Prerequisites: Rust (`>= 1.95`), LLVM Clang (`clang.exe` + `llvm-rc.exe`), Pytho
 # 2. Generate the native TrueType UI font (ReCodeUI.ttf) for dynamic UI-font sprites
 python -B tools/build_ui_font_ttf.py --rom ".\Digimon World Re-Digitize Decode (Japan).3ds"
 
-# 3. Register your ROM and choose default language (en, pt, ja)
+# 3. Register your ROM and choose default language (en, pt, es, ja)
 .\scripts\install_decode.ps1 -RomPath ".\Digimon World Re-Digitize Decode (Japan).3ds" -Lang en
 
 # 4. Launch directly from CLI

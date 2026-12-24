@@ -170,7 +170,7 @@ Digimon Re:Digitize Re:Code - Standalone Native PC Runtime
 
 Usage:
   \"Digimon Re-Digitize Re-Code.exe\" [rom.3ds|.cci|.cxi|.cia] [options]
-  \"Digimon Re-Digitize Re-Code.exe\" --install <rom-path> [--lang <ja|en|pt|path>] [--patch <ips|bps|mod-dir>]
+  \"Digimon Re-Digitize Re-Code.exe\" --install <rom-path> [--lang <ja|en|pt|es|path>] [--patch <ips|bps|mod-dir>]
 
 Zero-Argument 1-Click Launch:
   Running Digimon Re-Digitize Re-Code.exe with no arguments automatically resolves the
@@ -188,7 +188,7 @@ Installer & Re:Code Options:
   --patch <ips|bps|mod-dir>        With --install: copy .ips/.bps into
                                    port/data/mods/00040000000AFC00/exefs/ or mod folder
                                    into port/data/mods/00040000000AFC00/romfs/
-  --lang <ja|en|pt|path>           Set active text & texture language or strings JSON/TSV
+  --lang <ja|en|pt|es|path>        Set active text & texture language or strings JSON/TSV
   --button-prompts <mode>          Button prompt icons & tokens: auto (default), 3ds, xbox, ps, kb
   --fps <60|30>                    Target frame rate (default: 60, or 30 w/ --vanilla; F3 toggles)
   --no-subtitles                   Disable synchronized FMV cutscene subtitles
@@ -528,7 +528,7 @@ where
             "--lang" => {
                 let val = args
                     .next()
-                    .ok_or_else(|| "--lang requires a value (<ja|en|pt|path>)".to_owned())?;
+                    .ok_or_else(|| "--lang requires a value (<ja|en|pt|es|path>)".to_owned())?;
                 parsed.lang = Some(val);
             }
             other if other.starts_with("--lang=") => {
@@ -875,13 +875,14 @@ fn normalize_lang_choice(raw: &str) -> Result<String, String> {
         "ja" | "jp" | "jpn" | "japanese" => Ok("ja".to_owned()),
         "en" | "eng" | "english" => Ok("en".to_owned()),
         "pt" | "pt-br" | "pt_br" | "por" | "portuguese" => Ok("pt".to_owned()),
+        "es" | "esp" | "spa" | "spanish" | "espanol" | "español" => Ok("es".to_owned()),
         _ => {
             let p = Path::new(trimmed);
             if p.is_file() {
                 Ok(clean_canonical_path(p)?.to_string_lossy().into_owned())
             } else {
                 Err(format!(
-                    "unknown language or missing strings file '{trimmed}' (expected ja, en, pt, or path to JSON/TSV)"
+                    "unknown language or missing strings file '{trimmed}' (expected ja, en, pt, es, or path to JSON/TSV)"
                 ))
             }
         }
@@ -927,6 +928,25 @@ fn apply_language_env(lang: &str, data_dir: &Path) {
                     "strings_pt_shared.json",
                     "strings_pt.json",
                     "strings_sample_pt_en.json",
+                    "strings_override.json",
+                ] {
+                    let candidate = strings_dir.join(name);
+                    if candidate
+                        .metadata()
+                        .is_ok_and(|m| m.is_file() && m.len() > 4)
+                    {
+                        set_process_env("DECODE_STRINGS_FILE", &candidate.to_string_lossy());
+                        break;
+                    }
+                }
+            }
+        }
+        "es" | "esp" | "spa" | "spanish" | "espanol" | "español" => {
+            set_process_env("DECODE_LANG", "es");
+            if env::var_os("DECODE_STRINGS_FILE").is_none() {
+                for name in [
+                    "strings_es_shared.json",
+                    "strings_es.json",
                     "strings_override.json",
                 ] {
                     let candidate = strings_dir.join(name);

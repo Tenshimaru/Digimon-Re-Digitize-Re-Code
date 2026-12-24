@@ -32,6 +32,8 @@ pub struct SubtitleCue {
     pub en: String,
     #[serde(default)]
     pub pt: String,
+    #[serde(default)]
+    pub es: String,
 }
 
 impl SubtitleCue {
@@ -40,6 +42,13 @@ impl SubtitleCue {
             "pt" => {
                 if !self.pt.is_empty() {
                     &self.pt
+                } else {
+                    &self.en
+                }
+            }
+            "es" => {
+                if !self.es.is_empty() {
+                    &self.es
                 } else {
                     &self.en
                 }
@@ -239,7 +248,8 @@ mod tests {
                             "speaker": "Taiga",
                             "ja": "行くぞ！",
                             "en": "Let's go!",
-                            "pt": "Vamos lá!"
+                            "pt": "Vamos lá!",
+                            "es": "¡Vamos!"
                         }
                     ]
                 }
@@ -259,6 +269,10 @@ mod tests {
         assert_eq!(
             overlay.active_cue("MOVIE\\OP3D.MOFLEX", 2500, "pt"),
             Some(("Taiga", "Vamos lá!"))
+        );
+        assert_eq!(
+            overlay.active_cue("movie/op3d.moflex", 2500, "es"),
+            Some(("Taiga", "¡Vamos!"))
         );
         assert_eq!(overlay.active_cue("movie/op3d.moflex", 2500, "ja"), None);
     }

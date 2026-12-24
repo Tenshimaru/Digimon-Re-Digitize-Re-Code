@@ -54,7 +54,8 @@ enum {
     DIA_UMLAUT,
     DIA_RING,
     DIA_CEDILLA,
-    DIA_ORDINAL_BAR
+    DIA_ORDINAL_BAR,
+    DIA_INVERT_180
 };
 
 typedef struct Latin1Spec {
@@ -132,7 +133,9 @@ static const Latin1Spec g_latin1_specs[] = {
     { 0x00FFu, 'y', DIA_UMLAUT,  0 },
     /* Portuguese / Spanish punctuation & ordinals */
     { 0x00AAu, 'a', DIA_ORDINAL_BAR, 0 },
-    { 0x00BAu, 'o', DIA_ORDINAL_BAR, 0 }
+    { 0x00BAu, 'o', DIA_ORDINAL_BAR, 0 },
+    { 0x00A1u, '!', DIA_INVERT_180,  0 },
+    { 0x00BFu, '?', DIA_INVERT_180,  0 }
 };
 
 static int tnfo_is_vanilla_live(void) {
@@ -417,6 +420,15 @@ static void tnfo_patch_latin1(Context *ctx, uint32_t kcap_va, uint32_t vram_va) 
             }
             tnfo_draw_diacritic(out_px, out_w, out_h, DIA_ORDINAL_BAR, cx, 0, 9);
             out_top = 12;
+        } else if (spec->dia == DIA_INVERT_180) {
+            /* Spanish inverted '¡'/'¿': rotate native '!'/'?' by 180 deg and drop 2px below baseline. */
+            out_h = src_h;
+            for (uint32_t y = 0u; y < src_h && y < out_h; ++y) {
+                for (uint32_t x = 0u; x < src_w && (x + pad_x) < out_w; ++x) {
+                    out_px[y][x + pad_x] = src_px[(src_h - 1u) - y][(src_w - 1u) - x];
+                }
+            }
+            out_top = (int8_t)(b_top - 2);
         } else if (spec->base_cp == 'i') {
             /* Dotless 'i' stem from rows 4..13 shifted into y=4..14, diacritic in y=0..2. */
             for (uint32_t y = 4u; y < src_h && y < out_h; ++y) {

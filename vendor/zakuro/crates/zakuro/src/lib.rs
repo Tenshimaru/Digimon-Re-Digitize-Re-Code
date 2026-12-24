@@ -241,6 +241,13 @@ where
         .and_then(|m| (m != ButtonPromptMode::Auto).then(|| m.resolve(InputGlyphFamily::KeyboardMouse)))
         .or_else(|| gamepads.last_family())
         .unwrap_or(InputGlyphFamily::KeyboardMouse);
+    if let Some(env_lang) = std::env::var("DECODE_LANG")
+        .ok()
+        .and_then(|v| DecodeTextLang::parse(&v))
+    {
+        active.decode_lang = env_lang;
+        settings.decode_lang = env_lang;
+    }
     sync_widescreen_env(active.top_shape);
     sync_decode_runtime_env(&active, detected_input_family, data_dir.as_deref());
     let subtitles = SubtitleOverlay::new(data_dir.as_deref());
@@ -2701,6 +2708,7 @@ fn sync_decode_runtime_env(settings: &Settings, detected_family: InputGlyphFamil
         let file = match settings.decode_lang {
             DecodeTextLang::English => strings_dir.join("strings_en_shared.json"),
             DecodeTextLang::Portuguese => strings_dir.join("strings_pt_shared.json"),
+            DecodeTextLang::Spanish => strings_dir.join("strings_es_shared.json"),
             DecodeTextLang::Japanese => {
                 set_env_live("DECODE_STRINGS_FILE", "");
                 return;

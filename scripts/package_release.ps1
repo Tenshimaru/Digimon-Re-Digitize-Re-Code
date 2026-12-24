@@ -105,10 +105,10 @@ Copy-Item -LiteralPath $RuntimeExe -Destination (Join-Path $gameSubdir 'Digimon 
 Write-Host "[3/6] Staging clean localization, subtitles, QR pack, and 4x localized UI textures..."
 $srcData = Join-Path $repoRoot 'port\data'
 
-# Strings (EN & PT-BR canonical localized bundles)
+# Strings (EN, PT-BR, and ES localized bundles)
 $dstStrings = Join-Path $gameDataDir 'strings'
 New-Item -ItemType Directory -Path $dstStrings -Force | Out-Null
-foreach ($sFile in @('strings_en_shared.json', 'strings_pt_shared.json')) {
+foreach ($sFile in @('strings_en_shared.json', 'strings_pt_shared.json', 'strings_es_shared.json')) {
     $sp = Join-Path $srcData "strings\$sFile"
     if (Test-Path -LiteralPath $sp -PathType Leaf) {
         Copy-Item -LiteralPath $sp -Destination (Join-Path $dstStrings $sFile) -Force

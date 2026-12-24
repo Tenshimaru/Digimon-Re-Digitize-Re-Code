@@ -836,6 +836,7 @@ impl SetupState {
         let lang_val = match settings.decode_lang {
             DecodeTextLang::English => "ENGLISH",
             DecodeTextLang::Portuguese => "PT-BR",
+            DecodeTextLang::Spanish => "ESPAÑOL",
             DecodeTextLang::Japanese => "JAPANESE",
         };
         let fps_val = if settings.decode_fps_60 {
@@ -989,6 +990,7 @@ impl SetupState {
                 .selected_text(match settings.decode_lang {
                     DecodeTextLang::English => "English (100% translated)",
                     DecodeTextLang::Portuguese => "Português (PT-BR, 100% translated)",
+                    DecodeTextLang::Spanish => "Español (ES, 100% translated)",
                     DecodeTextLang::Japanese => "Japanese (original)",
                 })
                 .show_ui(ui, |ui| {
@@ -1001,6 +1003,11 @@ impl SetupState {
                         &mut settings.decode_lang,
                         DecodeTextLang::Portuguese,
                         "Português (PT-BR, 100% translated)",
+                    );
+                    ui.selectable_value(
+                        &mut settings.decode_lang,
+                        DecodeTextLang::Spanish,
+                        "Español (ES, 100% translated)",
                     );
                     ui.selectable_value(
                         &mut settings.decode_lang,

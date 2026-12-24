@@ -63,6 +63,7 @@ fn pack_embedded_data(manifest_dir: &Path, out_dir: &Path) {
     for rel_file in [
         "strings/strings_en_shared.json",
         "strings/strings_pt_shared.json",
+        "strings/strings_es_shared.json",
         "textures/dynamic_text_sprites.json",
         "fonts/ReCodeUI.ttf",
     ] {

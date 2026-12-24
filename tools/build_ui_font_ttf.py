@@ -104,6 +104,8 @@ LATIN1_SPECS: dict[int, tuple[int, str]] = {
     0x00FF: (ord("y"), "umlaut"),
     0x00AA: (ord("a"), "ordinal_a"),
     0x00BA: (ord("o"), "ordinal_o"),
+    0x00A1: (ord("!"), "invert_180"),
+    0x00BF: (ord("?"), "invert_180"),
 }
 
 EXTRA_CODEPOINTS: tuple[int, ...] = (
@@ -377,6 +379,13 @@ def build_font(rom_path: Path, out_ttf: Path) -> dict[str, Any]:
             continue
         bmp, b_lb, b_top, b_adv = native_cache[base_cp]
         is_upper = chr(base_cp).isupper()
+        if dia == "invert_180":
+            rot_bmp = bmp[::-1, ::-1].copy()
+            contours = _bitmap_to_contours(rot_bmp, b_left=b_lb, b_top=b_top - 2)
+            glyph_contours[cp] = contours
+            glyph_advances[cp] = max(int(round(b_adv * UNITS_PER_PX)), 120)
+            continue
+
         if dia in ("ordinal_a", "ordinal_o"):
             base_c = _bitmap_to_contours(bmp, b_left=b_lb, b_top=b_top, scale_x=0.68, scale_y=0.68, offset_y=360.0)
             x0, _y0, x1, _y1 = _contours_bounds(base_c)

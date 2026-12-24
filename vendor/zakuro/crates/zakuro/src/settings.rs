@@ -316,13 +316,15 @@ pub enum DecodeTextLang {
     #[default]
     English,
     Portuguese,
+    Spanish,
     Japanese,
 }
 
 impl DecodeTextLang {
-    pub const ALL: [DecodeTextLang; 3] = [
+    pub const ALL: [DecodeTextLang; 4] = [
         DecodeTextLang::English,
         DecodeTextLang::Portuguese,
+        DecodeTextLang::Spanish,
         DecodeTextLang::Japanese,
     ];
 
@@ -330,6 +332,7 @@ impl DecodeTextLang {
         match value.trim().to_ascii_lowercase().as_str() {
             "en" | "eng" | "english" => Some(DecodeTextLang::English),
             "pt" | "pt-br" | "pt_br" | "por" | "portuguese" => Some(DecodeTextLang::Portuguese),
+            "es" | "esp" | "spa" | "spanish" | "espanol" | "español" => Some(DecodeTextLang::Spanish),
             "ja" | "jp" | "jpn" | "japanese" => Some(DecodeTextLang::Japanese),
             _ => None,
         }
@@ -339,6 +342,7 @@ impl DecodeTextLang {
         match self {
             DecodeTextLang::English => "en",
             DecodeTextLang::Portuguese => "pt",
+            DecodeTextLang::Spanish => "es",
             DecodeTextLang::Japanese => "ja",
         }
     }
@@ -347,6 +351,7 @@ impl DecodeTextLang {
         match self {
             DecodeTextLang::English => "English",
             DecodeTextLang::Portuguese => "Português (PT-BR)",
+            DecodeTextLang::Spanish => "Español (ES)",
             DecodeTextLang::Japanese => "Japanese (Original)",
         }
     }
@@ -355,6 +360,7 @@ impl DecodeTextLang {
         match self {
             DecodeTextLang::English => zakuro_gpu::pack::PackLocale::English,
             DecodeTextLang::Portuguese => zakuro_gpu::pack::PackLocale::Portuguese,
+            DecodeTextLang::Spanish => zakuro_gpu::pack::PackLocale::Spanish,
             DecodeTextLang::Japanese => zakuro_gpu::pack::PackLocale::Japanese,
         }
     }
