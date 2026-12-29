@@ -726,77 +726,28 @@ fn save_picture((pixels, width, height): &zakuro_core::Screen, path: &str) {
     let _ = std::fs::write(path, ppm);
 }
 
-/// composites the active 16:9 / 21:9 single-screen view using P10_EXE's verified .bss UI flags
-fn save_single_screen_composite(system: &mut zakuro_core::System, frame: u64, path: &str) {
-    use zakuro_gpu::{compose_single_screen_rgba, PipCorner, SingleScreenSpec};
-    const MINIMAP_CROP: [f32; 4] = [50.0 / 320.0, 42.0 / 240.0, 252.0 / 320.0, 180.0 / 240.0];
+/// Compose the same automatic HUD as the interactive frontend.
+fn render_single_screen_rgb(
+    system: &mut zakuro_core::System,
+) -> (u32, u32, Vec<u8>, &'static str, zakuro_core::decode_ui::DecodeUiState) {
+    use zakuro_core::decode_ui::{DecodeUiPhase, DecodeUiState};
+    use zakuro_gpu::{compose_single_screen_rgba, PipCorner};
 
-    let read_u32 = |mem: &mut zakuro_core::memory::Memory, va: u32| -> u32 {
-        if !mem.is_readable(va, 4) {
-            return 0;
-        }
-        let mut b = [0u8; 4];
-        mem.read_bytes(va, &mut b);
-        u32::from_le_bytes(b)
-    };
-
-    let camp_mode = read_u32(&mut system.memory, 0x0055_82F8);
-    let battle_mgr = read_u32(&mut system.memory, 0x004E_5250);
-    let camp_menu_a = read_u32(&mut system.memory, 0x004F_9FBC);
-    let camp_menu_b = read_u32(&mut system.memory, 0x004F_9F5C);
-    let talk_state = read_u32(&mut system.memory, 0x0055_83F8);
-    let title_ui_count = read_u32(&mut system.memory, 0x0052_6770);
-
+    let state = DecodeUiState::read(&mut system.memory);
     let mode_override = std::env::var("DECODE_SINGLE_SCREEN_MODE").unwrap_or_default();
-    let (phase_name, spec) = match mode_override.trim().to_ascii_lowercase().as_str() {
-        "deck" => ("DeckOverride", SingleScreenSpec::InteractiveDeck),
-        "hidden" => ("HiddenOverride", SingleScreenSpec::CinematicFull),
-        "minimap" => (
-            "MinimapOverride",
-            SingleScreenSpec::CornerPip {
-                corner: PipCorner::TopRight,
-                uv_crop: MINIMAP_CROP,
-                height_ratio: 0.28,
-                margin_ratio: 0.03,
-            },
-        ),
-        "pip" => (
-            "PipOverride",
-            SingleScreenSpec::CornerPip {
-                corner: PipCorner::TopRight,
-                uv_crop: [0.0, 0.0, 1.0, 1.0],
-                height_ratio: 0.30,
-                margin_ratio: 0.03,
-            },
-        ),
-        _ if camp_mode == 4 || camp_menu_a != 0 || camp_menu_b != 0 => {
-            ("InteractiveDeck", SingleScreenSpec::InteractiveDeck)
-        }
-        _ if talk_state != 0 => ("CinematicFull", SingleScreenSpec::CinematicFull),
-        _ if battle_mgr != 0 || camp_mode == 0x1F => (
-            "BattleHud",
-            SingleScreenSpec::CornerPip {
-                corner: PipCorner::TopRight,
-                uv_crop: [0.0, 0.0, 1.0, 1.0],
-                height_ratio: 0.30,
-                margin_ratio: 0.03,
-            },
-        ),
-        _ if camp_mode <= 1 && title_ui_count != 0 => {
-            ("InteractiveDeck", SingleScreenSpec::InteractiveDeck)
-        }
-        _ if camp_mode <= 1 => ("CinematicFull", SingleScreenSpec::CinematicFull),
-        _ if camp_mode == 3 => (
-            "FieldMinimap",
-            SingleScreenSpec::CornerPip {
-                corner: PipCorner::TopRight,
-                uv_crop: MINIMAP_CROP,
-                height_ratio: 0.28,
-                margin_ratio: 0.03,
-            },
-        ),
-        _ => ("InteractiveDeck", SingleScreenSpec::InteractiveDeck),
+    let (phase_name, phase) = match mode_override.trim().to_ascii_lowercase().as_str() {
+        "deck" => ("DeckOverride", DecodeUiPhase::InteractiveDeck),
+        "hidden" => ("HiddenOverride", DecodeUiPhase::CinematicFull),
+        "minimap" => ("MinimapOverride", DecodeUiPhase::FieldMinimap),
+        "pip" => ("PipOverride", DecodeUiPhase::BattleHud),
+        _ => match state.phase() {
+            DecodeUiPhase::CinematicFull => ("CinematicFull", DecodeUiPhase::CinematicFull),
+            DecodeUiPhase::BattleHud => ("BattleHud", DecodeUiPhase::BattleHud),
+            DecodeUiPhase::FieldMinimap => ("FieldMinimap", DecodeUiPhase::FieldMinimap),
+            DecodeUiPhase::InteractiveDeck => ("InteractiveDeck", DecodeUiPhase::InteractiveDeck),
+        },
     };
+    let spec = phase.spec(PipCorner::TopRight);
 
     let aspect_str = std::env::var("DECODE_WIDESCREEN_ASPECT").unwrap_or_else(|_| "1.777778".into());
     let aspect: f32 = match aspect_str.trim() {
@@ -820,13 +771,21 @@ fn save_single_screen_composite(system: &mut zakuro_core::System, frame: u64, pa
         (&btm_px, btm_sw, btm_sh),
     );
     maybe_draw_headless_subtitle(system, &mut rgba, out_w, out_h);
-    let mut ppm = format!("P6\n{out_w} {out_h}\n255\n").into_bytes();
+    let mut rgb = Vec::with_capacity((out_w as usize) * (out_h as usize) * 3);
     for chunk in rgba.as_chunks::<4>().0 {
-        ppm.extend_from_slice(&chunk[..3]);
+        rgb.extend_from_slice(&chunk[..3]);
     }
+    (out_w, out_h, rgb, phase_name, state)
+}
+
+fn save_single_screen_composite(system: &mut zakuro_core::System, frame: u64, path: &str) {
+    let (out_w, out_h, rgb, phase_name, state) = render_single_screen_rgb(system);
+    let mut ppm = format!("P6\n{out_w} {out_h}\n255\n").into_bytes();
+    ppm.extend_from_slice(&rgb);
     let _ = std::fs::write(path, ppm);
     println!(
-        "[single-screen] frame {frame}: phase={phase_name} ({out_w}x{out_h}) state=(mode=0x{camp_mode:02X}, battle=0x{battle_mgr:08X}, menu=0x{camp_menu_a:08X}/0x{camp_menu_b:08X}, talk=0x{talk_state:02X}) -> {path}"
+        "[single-screen] frame {frame}: phase={phase_name} ({out_w}x{out_h}) state=(mode=0x{:02X}, battle=0x{:08X}, menu=0x{:08X}/0x{:08X}, talk=0x{:02X}, field_effect=0x{:08X}) -> {path}",
+        state.camp_mode, state.battle_mgr, state.camp_menu_a, state.camp_menu_b, state.talk_state, state.field_digivice_effect
     );
 }
 

@@ -51,6 +51,7 @@ use subtitles::SubtitleOverlay;
 
 pub use zakuro_core::memory::Memory;
 pub use zakuro_core::recompiled::Linked;
+pub use zakuro_core::state::VERSION as STATE_VERSION;
 
 use crate::settings::Orientation;
 
@@ -87,6 +88,20 @@ where
     I: IntoIterator<Item = S>,
     S: Into<String>,
 {
+    run_with_save_root(args, linked, overlay, None);
+}
+
+/// The launcher may keep player progress separate from replaceable game assets.
+pub fn run_with_save_root<I, S>(
+    args: I,
+    linked: Option<Linked>,
+    overlay: Option<Box<dyn GameOverlay>>,
+    save_root: Option<PathBuf>,
+)
+where
+    I: IntoIterator<Item = S>,
+    S: Into<String>,
+{
     report::init();
 
     let options = match cli::parse_from(args) {
@@ -119,7 +134,13 @@ where
     let data_dir = options.data.clone().map(PathBuf::from).or_else(default_data_dir);
     if let Some(dir) = &data_dir {
         report::to_file(dir);
-        bring_saves(dir);
+        if save_root.is_none() && options.data.is_none() {
+            bring_saves(dir);
+        }
+    }
+    let save_root = save_root.or_else(|| data_dir.clone());
+    if let Some(root) = &save_root {
+        log::info!("Player data directory: {}", root.display());
     }
 
     let mut active = settings.clone();
@@ -276,6 +297,7 @@ where
         subtitles,
         setup_open,
         setup: SetupState::default(),
+        save_root,
         data_dir,
         game: None,
         menus: {
@@ -589,6 +611,7 @@ struct App {
     overlay: Option<Box<dyn GameOverlay>>,
     overlay_corner: Option<String>,
     data_dir: Option<PathBuf>,
+    save_root: Option<PathBuf>,
     game: Option<Running>,
     library: Library,
     subtitles: SubtitleOverlay,
@@ -926,6 +949,7 @@ impl App {
         Config {
             new3ds: self.options.new3ds,
             data_dir: self.data_dir.clone(),
+            save_root: self.save_root.clone(),
             language: settings.language.code(),
             recompiled: self.options.recompiled.clone().filter(|_| !interpret).map(Into::into),
             linked: self.linked.filter(|_| !interpret),
@@ -2248,7 +2272,7 @@ impl App {
     /// the file of a slot of the running game's save states
     fn state_path(&self, slot: u8) -> Option<PathBuf> {
         let program_id = self.game.as_ref()?.system.title.as_ref()?.program_id();
-        Some(self.data_dir.as_ref()?.join("states").join(format!("{program_id:016X}")).join(format!("{slot}.state")))
+        Some(self.save_root.as_ref()?.join("states").join(format!("{program_id:016X}")).join(format!("{slot}.state")))
     }
 
     /// saves the running game's state to the slot chosen

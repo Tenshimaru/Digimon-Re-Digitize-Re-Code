@@ -54,6 +54,11 @@ impl HostArchive {
         HostArchive { root: root.into() }
     }
 
+    pub(crate) fn rebase(&mut self, user_dir: &Path) -> Result<(), String> {
+        self.root = restored_path(&self.root, user_dir, user_dir)?;
+        Ok(())
+    }
+
     /// the running title's own save data
     pub fn save_data(base: &Path, program_id: u64) -> HostArchive {
         HostArchive::at(base.join("savedata").join(format!("{program_id:016X}")))
@@ -237,6 +242,22 @@ impl HostArchive {
         entries.sort_by(|a, b| a.name.cmp(&b.name));
         Ok(entries)
     }
+}
+
+/// Older quick saves stored absolute host paths but omitted the profile root.
+/// Keep only the archive suffix, even when the old installation still exists.
+pub(crate) fn restored_path(saved: &Path, user_dir: &Path, save_dir: &Path) -> Result<PathBuf, String> {
+    use std::path::Component;
+    for parent in saved.ancestors().filter(|p| p.file_name().is_some_and(|n| n == "user")) {
+        let Ok(relative) = saved.strip_prefix(parent) else { continue };
+        if ["savedata", "extdata", "nand", "sdmc"].iter().any(|prefix| relative.starts_with(prefix))
+            && relative.components().all(|c| matches!(c, Component::Normal(part) if !part.to_string_lossy().contains(':')))
+        {
+            let base = if relative.starts_with("savedata") { save_dir } else { user_dir };
+            return Ok(base.join(relative));
+        }
+    }
+    Err("The quick save contains an invalid player data path.".into())
 }
 
 /// reads up to buffer.len() bytes at offset, returns how many were there to read

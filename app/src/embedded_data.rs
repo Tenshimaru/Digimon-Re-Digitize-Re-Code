@@ -29,13 +29,14 @@ fn embedded_entry_count() -> usize {
     EMBEDDED_DATA_COUNT_STR.trim().parse().unwrap_or(0)
 }
 
-fn is_dir_writable(dir: &Path) -> bool {
+pub(crate) fn is_dir_writable(dir: &Path) -> bool {
     if fs::create_dir_all(dir).is_err() {
         return false;
     }
     let probe = dir.join(format!(".recode-write-probe-{}", std::process::id()));
-    match fs::write(&probe, b"ok") {
-        Ok(()) => {
+    match fs::File::create_new(&probe) {
+        Ok(file) => {
+            drop(file);
             let _ = fs::remove_file(&probe);
             true
         }
@@ -49,10 +50,7 @@ pub fn ensure_writable_data_dir(preferred: &Path) -> PathBuf {
     if is_dir_writable(preferred) {
         return preferred.to_path_buf();
     }
-    if let Some(local_app) = std::env::var_os("LOCALAPPDATA") {
-        let fallback = PathBuf::from(local_app)
-            .join("Digimon Re-Digitize Re-Code")
-            .join("data");
+    if let Some(fallback) = crate::save_data::local_root() {
         if is_dir_writable(&fallback) {
             return fallback;
         }

@@ -291,7 +291,7 @@ fn host_archive_for(system: &System, archive_id: u32, path: &[u8]) -> Option<Hos
             .map_or(0, |b| u32::from_le_bytes(b.try_into().unwrap()))
     };
     match archive_id {
-        ARCHIVE_SAVEDATA => Some(HostArchive::save_data(base, system.kernel.program_id)),
+        ARCHIVE_SAVEDATA => Some(HostArchive::save_data(&system.save_user_dir(), system.kernel.program_id)),
         // path, media type, then the 64 bit extra data id
         ARCHIVE_EXTDATA | ARCHIVE_SHARED_EXTDATA => {
             let id = word(4) as u64 | ((word(8) as u64) << 32);
@@ -574,7 +574,7 @@ fn user_command(system: &mut System, buffer: &CommandBuffer, header: Header) -> 
                 files: buffer.get(&mut system.memory, 3),
                 duplicate_data: buffer.get(&mut system.memory, 6) & 0xFF != 0,
             };
-            let archive = HostArchive::save_data(&system.services.fs.user_dir, system.kernel.program_id);
+            let archive = HostArchive::save_data(&system.save_user_dir(), system.kernel.program_id);
             let result = archive.format(info);
             reply_result(system, buffer, command, result);
             true

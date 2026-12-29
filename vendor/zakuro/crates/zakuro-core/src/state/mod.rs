@@ -14,13 +14,14 @@ use crate::cheats::Overwrote;
 use crate::cro::CroManager;
 use crate::kernel::Kernel;
 use crate::memory::MapState;
-use crate::services::fs::SavedFile;
+use crate::services::fs::{FileBacking, SavedFile, ARCHIVE_SAVEDATA};
+use crate::services::host_archive::{restored_path, HostArchive};
 use crate::services::ServiceState;
 use crate::{GuestMemory, Pacing, System, HISTORY_LENGTH};
 
 const MAGIC: &[u8; 8] = b"ZAKUROST";
 /// what a state holds changes from one version to the next
-const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// everything but memory, as it's written
 #[derive(Serialize)]
@@ -163,7 +164,7 @@ impl System {
             return Err("it was saved from another game".into());
         }
         let state = reader.section()?;
-        let saved: Saved = postcard::from_bytes(&state).map_err(|error| format!("the state could not be read, {error}"))?;
+        let mut saved: Saved = postcard::from_bytes(&state).map_err(|error| format!("the state could not be read, {error}"))?;
         let memories = [reader.section()?, reader.section()?, reader.section()?, reader.section()?];
         let phys = &self.memory.phys;
         let sizes = [phys.fcram.len(), phys.vram.len(), phys.dsp_ram.len(), phys.axi_wram.len()];
@@ -171,10 +172,27 @@ impl System {
             return Err("the console's memory is not the size the state has".into());
         }
         let (images, layers) = images(self);
+        let user_dir = &self.services.fs.user_dir;
+        let save_dir = self.save_user_dir();
         let mut files = std::collections::HashMap::new();
         for (handle, file) in saved.files {
-            let file = file.open((&images, &layers)).ok_or("an open file of the state reads from no image of the game's")?;
+            let mut file = file.open((&images, &layers)).ok_or("an open file of the state reads from no image of the game's")?;
+            if let FileBacking::Host(path) = &mut file.backing {
+                *path = restored_path(path, user_dir, &save_dir)?;
+            }
             files.insert(handle, file);
+        }
+        // The game keeps its save archive mounted across the whole session.
+        // Rebinding only FsState::user_dir leaves that handle on the old disk.
+        for archive in saved.services.fs.archives.values_mut() {
+            let Some(host) = &mut archive.host else { continue };
+            if archive.id == ARCHIVE_SAVEDATA {
+                *host = HostArchive::save_data(&save_dir, self.kernel.program_id);
+                let path = host.resolve("").map_err(|_| "Invalid save archive path")?;
+                std::fs::create_dir_all(&path).map_err(|e| format!("Cannot open {}: {e}", path.display()))?;
+            } else {
+                host.rebase(user_dir)?;
+            }
         }
 
         // all of it read, the console takes it
@@ -278,6 +296,33 @@ mod tests {
     use crate::kernel::sync::ResetType;
     use crate::memory::{MemoryRegion, MemoryState, Permission};
     use crate::services::tests::system_with_thread;
+
+    #[test]
+    fn quick_load_rebinds_open_save_archive_and_file_to_current_profile() {
+        use crate::services::fs::{FileBacking, OpenArchive, OpenFile, ARCHIVE_SAVEDATA};
+        use crate::services::host_archive::HostArchive;
+        let (mut system, _) = system_with_thread();
+        let temp = std::env::temp_dir().join(format!("recode-state-rebind-{}", std::process::id()));
+        let old = temp.join("old/user");
+        let current = temp.join("current/user");
+        let archive = HostArchive::save_data(&old, system.kernel.program_id);
+        let path = archive.resolve("d00.bin").unwrap();
+        system.services.fs.user_dir = old.clone();
+        system.services.fs.archives.insert(1, OpenArchive { id: ARCHIVE_SAVEDATA, ncch_path: None, host: Some(archive) });
+        system.services.fs.files.insert(2, OpenFile { path: "/d00.bin".into(), backing: FileBacking::Host(path) });
+        let state = system.save_state().unwrap();
+        system.services.fs.user_dir = temp.join("assets/user");
+        system.config.save_root = Some(temp.join("current"));
+        system.load_state(&state).unwrap();
+        let restored = system.services.fs.archives[&1].host.as_ref().unwrap();
+        let expected = HostArchive::save_data(&current, system.kernel.program_id);
+        assert_eq!(restored, &expected);
+        assert_eq!(system.services.fs.user_dir, temp.join("assets/user"));
+        let created = restored.open_file("d00.bin", true).unwrap();
+        assert!(matches!(&system.services.fs.files[&2].backing, FileBacking::Host(path) if *path == created));
+        assert!(!old.exists());
+        std::fs::remove_dir_all(temp).unwrap();
+    }
 
     /// whatever changes after a state is saved goes back to how it was when it's loaded, registers, memory,
     /// the memory map and the kernel's objects

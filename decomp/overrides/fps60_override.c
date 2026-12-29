@@ -53,6 +53,9 @@
 #define DECODE_ENGINE_VBLANK_INT_OFF 0x1Cu
 #define DECODE_FRAME_TICKS_INT_VA    0x004EB418u
 #define DECODE_FRAME_STEP_FLOAT_VA   0x004EB41Cu
+/* The movie manager owns this lock from setup (0x00426834) through shutdown
+ * (0x004283D0), including buffering, skip prompts and the last queued frame. */
+#define DECODE_MOVIE_LOCK_VA         0x00538250u
 
 static uint32_t decode_fps60_read_env(const char *name, char *buf, uint32_t buf_cap) {
     if (buf == NULL || buf_cap == 0u) {
@@ -151,6 +154,11 @@ RECOMP_OVERRIDE(0x001088AC) {
  */
 RECOMP_OVERRIDE(0x001084EC) {
     uint32_t target_fps = decode_fps60_target_live();
+    /* Keep the decoder on its original two-VBlank schedule. Read the live
+     * preference again after teardown, including any changes made during playback. */
+    if (target_fps == 60u && mem_read32(ctx, DECODE_MOVIE_LOCK_VA) != 0u) {
+        target_fps = 30u;
+    }
     if (target_fps == 60u || target_fps == 30u) {
         uint32_t flags = mem_read32(ctx, DECODE_ENGINE_TIMING_VA + DECODE_ENGINE_FLAGS_OFF);
         if ((flags & 4u) != 0u) {

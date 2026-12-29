@@ -12,32 +12,10 @@ use zakuro_gpu::{single_screen_layout, PipCorner, ScreenOrientation, SingleScree
 
 pub const DECODE_PROGRAM_ID: u64 = 0x0004_0000_000A_FC00;
 
-/// Verified `P10_EXE` `.bss` addresses (`extracted/code.bin`, base `0x00100000`).
-/// `CampRoot + 0x0D8` master UI mode (`1` = Title/Intro, `3` = Field, `4` = Camp/Menu, `0x1F` = Battle).
-pub const CAMP_ROOT_MODE_VA: u32 = 0x0055_82F8;
-/// Active `BattleManager*` singleton (`0` outside combat, heap pointer during real-time battle).
-pub const BATTLE_MGR_PTR_VA: u32 = 0x004E_5250;
-/// Active `Camp_CF*` root menu pointer (`0` when closed, heap pointer when Digivice/Bag/Save is open).
-pub const CAMP_ACTIVE_MENU_VA: u32 = 0x004F_9FBC;
-/// Active `Camp` sub-menu pointer (`0` when closed, heap pointer inside nested menus).
-pub const CAMP_SUB_MENU_VA: u32 = 0x004F_9F5C;
-/// `CampRoot + 0x1D8` active `Camp_Talk` state (`0` when idle, non-zero while story dialogue is open).
-pub const CAMP_TALK_STATE_VA: u32 = 0x0055_83F8;
-/// Active UI object count in the title/front-end intrusive list (`0x0052672C + 0x44`, maintained by `0x0032CA40`).
-/// `0` during logos, FMVs, and the Title "Press Start" prompt; non-zero (`>= 1`) once the bottom-screen
-/// Title Menu ("New Game / Load Game / Local Play") or save-slot picker is open.
-pub const TITLE_UI_LIST_COUNT_VA: u32 = 0x0052_6770;
-
-/// Pixel-exact normalized crop `[u0, v0, du, dv]` of the Area Minimap (`[50, 42, 302, 222]` in `320x240`),
-/// excluding the left 5-button touch rail (`[2, 24, 44, 236]`) and outer scrollbars.
-pub const MINIMAP_UV_CROP: [f32; 4] = [
-    50.0 / 320.0,
-    42.0 / 240.0,
-    252.0 / 320.0,
-    180.0 / 240.0,
-];
-
-pub const FULL_UV_CROP: [f32; 4] = [0.0, 0.0, 1.0, 1.0];
+pub use zakuro_core::decode_ui::{
+    DecodeUiPhase, DecodeUiState, BATTLE_MGR_PTR_VA, CAMP_ACTIVE_MENU_VA, CAMP_ROOT_MODE_VA, CAMP_SUB_MENU_VA,
+    CAMP_TALK_STATE_VA, FIELD_DIGIVICE_EFFECT_VA, FULL_UV_CROP, MINIMAP_UV_CROP, TITLE_UI_LIST_COUNT_VA,
+};
 
 const TOUCH_PULSE_FRAMES: u8 = 6;
 const PHASE_DEBOUNCE_FRAMES: u8 = 3;
@@ -94,20 +72,6 @@ impl SingleScreenMode {
             SingleScreenMode::Hidden => "Hidden (100% top screen)",
         }
     }
-}
-
-/// Game UI context detected from `P10_EXE` guest RAM.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum DecodeUiPhase {
-    /// Boot, FMVs, Title screen, or active `Camp_Talk` dialogue/cutscenes.
-    #[default]
-    CinematicFull,
-    /// Free-roam 3D field exploration with unlocked Area Minimap.
-    FieldMinimap,
-    /// Real-time 3D combat with active bottom-screen tactical/item strip.
-    BattleHud,
-    /// Paused or modal dual-screen menu (`Camp_CF*`, Save, Item Bag, Shop/Sub-UI).
-    InteractiveDeck,
 }
 
 /// Touch-only or bottom-screen actions in `P10_EXE` mapped to keyboard `3..9`, hover pills, and `L3` gamepad chords.
@@ -196,35 +160,9 @@ impl QuickTouchAction {
     }
 }
 
-/// Safe non-faulting guest u32 read.
-fn read_guest_u32(memory: &mut Memory, vaddr: u32) -> Option<u32> {
-    if !memory.is_readable(vaddr, 4) {
-        return None;
-    }
-    let mut bytes = [0u8; 4];
-    memory.read_bytes(vaddr, &mut bytes);
-    Some(u32::from_le_bytes(bytes))
-}
-
-/// Classifies the current `P10_EXE` UI phase from verified `.bss` state words.
+/// Read the same UI state as offscreen captures.
 pub fn inspect_decode_phase(memory: &mut Memory) -> DecodeUiPhase {
-    let Some(camp_mode) = read_guest_u32(memory, CAMP_ROOT_MODE_VA) else {
-        return DecodeUiPhase::CinematicFull;
-    };
-    let battle_mgr = read_guest_u32(memory, BATTLE_MGR_PTR_VA).unwrap_or(0);
-    let camp_menu_a = read_guest_u32(memory, CAMP_ACTIVE_MENU_VA).unwrap_or(0);
-    let camp_menu_b = read_guest_u32(memory, CAMP_SUB_MENU_VA).unwrap_or(0);
-    let talk_state = read_guest_u32(memory, CAMP_TALK_STATE_VA).unwrap_or(0);
-    let title_ui_count = read_guest_u32(memory, TITLE_UI_LIST_COUNT_VA).unwrap_or(0);
-
-    classify_decode_state_with_title(
-        camp_mode,
-        battle_mgr,
-        camp_menu_a,
-        camp_menu_b,
-        talk_state,
-        title_ui_count,
-    )
+    DecodeUiState::read(memory).phase()
 }
 
 /// Pure classifier separated for unit testing across all `P10_EXE` campaign and menu states.
@@ -247,26 +185,16 @@ pub fn classify_decode_state_with_title(
     talk_state: u32,
     title_ui_count: u32,
 ) -> DecodeUiPhase {
-    if camp_mode == 4 || camp_menu_a != 0 || camp_menu_b != 0 {
-        return DecodeUiPhase::InteractiveDeck;
+    DecodeUiState {
+        camp_mode,
+        battle_mgr,
+        camp_menu_a,
+        camp_menu_b,
+        talk_state,
+        title_ui_count,
+        ..DecodeUiState::default()
     }
-    if talk_state != 0 {
-        return DecodeUiPhase::CinematicFull;
-    }
-    if battle_mgr != 0 || camp_mode == 0x1F {
-        return DecodeUiPhase::BattleHud;
-    }
-    if camp_mode <= 1 {
-        if title_ui_count != 0 {
-            return DecodeUiPhase::InteractiveDeck;
-        }
-        return DecodeUiPhase::CinematicFull;
-    }
-    if camp_mode == 3 {
-        return DecodeUiPhase::FieldMinimap;
-    }
-    // Facility modes (shop, storage, colosseum reception, training gym roulette) use bottom-screen UI.
-    DecodeUiPhase::InteractiveDeck
+    .phase()
 }
 
 /// Resolves the concrete GPU `SingleScreenSpec` from user mode, detected phase, corner, and manual focus toggle.
@@ -283,44 +211,15 @@ pub fn resolve_single_screen_spec(
     match mode {
         SingleScreenMode::Deck => SingleScreenSpec::InteractiveDeck,
         SingleScreenMode::Hidden => SingleScreenSpec::CinematicFull,
-        SingleScreenMode::Minimap => SingleScreenSpec::CornerPip {
+        SingleScreenMode::Minimap => DecodeUiPhase::FieldMinimap.spec(corner),
+        SingleScreenMode::Pip => DecodeUiPhase::BattleHud.spec(corner),
+        SingleScreenMode::Auto if is_decode_title => phase.spec(corner),
+        SingleScreenMode::Auto => SingleScreenSpec::CornerPip {
             corner,
-            uv_crop: MINIMAP_UV_CROP,
+            uv_crop: FULL_UV_CROP,
             height_ratio: 0.28,
             margin_ratio: 0.03,
         },
-        SingleScreenMode::Pip => SingleScreenSpec::CornerPip {
-            corner,
-            uv_crop: FULL_UV_CROP,
-            height_ratio: 0.30,
-            margin_ratio: 0.03,
-        },
-        SingleScreenMode::Auto => {
-            if !is_decode_title {
-                return SingleScreenSpec::CornerPip {
-                    corner,
-                    uv_crop: FULL_UV_CROP,
-                    height_ratio: 0.28,
-                    margin_ratio: 0.03,
-                };
-            }
-            match phase {
-                DecodeUiPhase::CinematicFull => SingleScreenSpec::CinematicFull,
-                DecodeUiPhase::FieldMinimap => SingleScreenSpec::CornerPip {
-                    corner,
-                    uv_crop: MINIMAP_UV_CROP,
-                    height_ratio: 0.28,
-                    margin_ratio: 0.03,
-                },
-                DecodeUiPhase::BattleHud => SingleScreenSpec::CornerPip {
-                    corner,
-                    uv_crop: FULL_UV_CROP,
-                    height_ratio: 0.30,
-                    margin_ratio: 0.03,
-                },
-                DecodeUiPhase::InteractiveDeck => SingleScreenSpec::InteractiveDeck,
-            }
-        }
     }
 }
 
@@ -443,7 +342,7 @@ impl SingleScreenController {
             }
         } else if let Some(since) = self.l3_held_since.take() {
             if !self.l3_chord_used && now.saturating_duration_since(since) <= L3_TAP_MAX_DURATION {
-                self.deck_focus_override = !self.deck_focus_override;
+                // The frontend handles the same toggle as F8, including non-single layouts.
                 event = Some(PadHudEvent::ToggleDeckFocus);
             }
             self.l3_chord_used = false;
@@ -633,6 +532,35 @@ mod tests {
     use super::*;
 
     #[test]
+    fn auto_reveals_the_uncropped_field_commands_on_the_first_active_frame() {
+        use zakuro_core::memory::{MemoryRegion, MemoryState, Permission};
+
+        let mut memory = Memory::new(false, 0x0400_0000);
+        let block = memory.phys.allocate(MemoryRegion::Application, 0x2000).unwrap();
+        memory.map(0x0055_8000, block.addr, 0x1000, Permission::RW, MemoryState::Private);
+        memory.map(0x004E_8000, block.addr + 0x1000, 0x1000, Permission::RW, MemoryState::Private);
+        memory.write_bytes(0x0055_82F8, &3u32.to_le_bytes());
+        let mut controller = SingleScreenController::default();
+        let title = Some(DECODE_PROGRAM_ID);
+        let corner = PipCorner::TopRight;
+        for _ in 0..PHASE_DEBOUNCE_FRAMES {
+            controller.update_from_memory(title, &mut memory);
+        }
+        let field = controller.spec(SingleScreenMode::Auto, corner, title);
+        assert_eq!(field, DecodeUiPhase::FieldMinimap.spec(corner));
+
+        memory.write_bytes(0x004E_89DC, &0x0811_2340u32.to_le_bytes());
+        controller.update_from_memory(title, &mut memory);
+        assert_eq!(controller.spec(SingleScreenMode::Auto, corner, title), SingleScreenSpec::InteractiveDeck);
+        assert_eq!(controller.spec(SingleScreenMode::Minimap, corner, title), field);
+        assert_eq!(controller.spec(SingleScreenMode::Hidden, corner, title), SingleScreenSpec::CinematicFull);
+
+        memory.write_bytes(0x004E_89DC, &0u32.to_le_bytes());
+        controller.update_from_memory(title, &mut memory);
+        assert_eq!(controller.spec(SingleScreenMode::Auto, corner, title), field);
+    }
+
+    #[test]
     fn classifies_all_decode_ui_phases_accurately() {
         // Cold boot (0) and Title / FMV / Railroad intro before Digivice unlock (camp_mode == 1)
         assert_eq!(
@@ -727,6 +655,11 @@ mod tests {
             ctrl.update_gamepad_chords(false, &[], now + Duration::from_millis(90)),
             Some(PadHudEvent::ToggleDeckFocus)
         );
-        assert!(ctrl.deck_focus_override);
+        assert!(!ctrl.deck_focus_override, "the input event must not toggle focus twice");
+        assert!(ctrl.toggle_deck_focus());
+        assert_eq!(
+            ctrl.spec(SingleScreenMode::Auto, PipCorner::TopRight, Some(DECODE_PROGRAM_ID)),
+            SingleScreenSpec::InteractiveDeck
+        );
     }
 }

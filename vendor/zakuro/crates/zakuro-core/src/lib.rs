@@ -5,6 +5,7 @@ pub mod cheats;
 pub mod colosseum_online;
 pub mod enhancements;
 pub mod cro;
+pub mod decode_ui;
 pub mod download_play;
 pub mod hints;
 pub mod idle;
@@ -52,6 +53,8 @@ pub struct Config {
     pub find_recompiled: bool,
     /// where saves and dumped system files live, the cwd when none
     pub data_dir: Option<std::path::PathBuf>,
+    /// Optional persistent profile, independent of the installation's runtime assets.
+    pub save_root: Option<std::path::PathBuf>,
     /// draw on the host GPU thru Vulkan when there's one that can
     pub hardware_renderer: bool,
     /// swap the title's textures for the texture pack in its mods folder, needs the host GPU
@@ -102,6 +105,7 @@ impl Default for Config {
             linked: None,
             find_recompiled: false,
             data_dir: None,
+            save_root: None,
             hardware_renderer: false,
             texture_packs: true,
             update: None,
@@ -254,6 +258,10 @@ pub enum StepOutcome {
 }
 
 impl System {
+    pub(crate) fn save_user_dir(&self) -> std::path::PathBuf {
+        self.config.save_root.as_ref().map_or_else(|| self.services.fs.user_dir.clone(), |root| root.join("user"))
+    }
+
     pub fn new(config: Config) -> System {
         let boot_clock = config.clock.unwrap_or_else(memory::config::host_clock);
         let idle = idle::IdleLoops::new(config.skip_idle_loops);

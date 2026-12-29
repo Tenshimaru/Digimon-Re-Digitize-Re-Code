@@ -8,6 +8,7 @@ use std::process;
 use serde::{Deserialize, Serialize};
 
 mod embedded_data;
+mod save_data;
 mod tui;
 
 const DECODE_PROGRAM_ID: u64 = 0x0004_0000_000A_FC00;
@@ -216,7 +217,7 @@ Runtime & Graphics Options:
   --interpreter                    Run pure ARM11 interpreter instead of recompiled code
   --strict-recomp                  Fault immediately on any ARM11 interpreter fallback
   --recompiled <path>              Explicit path to 00040000000afc00.dll or directory
-  --data <dir>                     Runtime data directory (default: <root>/port/data)
+  --data <dir>                     Use an isolated folder for assets, saves and quick saves
   --headless <frames>              Run offscreen without opening any window and print report
   --profile                        Collect and print CPU sampling profile
   --fast-forward <n>               Cap Tab fast-forward speed multiplier
@@ -1356,7 +1357,15 @@ fn main() {
         .explicit_data
         .clone()
         .unwrap_or_else(|| resolve_default_data_dir(&exe_path, &workspace_root));
-    let data_dir = embedded_data::ensure_writable_data_dir(&data_dir);
+    let data_dir = if cli.explicit_data.is_some() {
+        if !embedded_data::is_dir_writable(&data_dir) {
+            eprintln!("Re:Code: Cannot write to the selected profile at {}", data_dir.display());
+            process::exit(1);
+        }
+        data_dir
+    } else {
+        embedded_data::ensure_writable_data_dir(&data_dir)
+    };
     let is_headless_early = cli.forwarded.iter().any(|a| a == "--headless");
     let exe_dir = exe_path
         .parent()
@@ -1649,7 +1658,15 @@ fn main() {
     if launch_setup && !runtime_args.iter().any(|a| a == "--setup") {
         runtime_args.push("--setup".to_owned());
     }
-    zakuro::run_with_args(runtime_args, linked_code, None);
+    let save_root = if cli.explicit_data.is_some() || cli.test_pattern || cli.dump_setup_ui.is_some() {
+        data_dir.clone()
+    } else {
+        save_data::prepare(&data_dir, &exe_dir, &workspace_root, &cwd).unwrap_or_else(|err| {
+            eprintln!("Re:Code: Cannot open the save folder. {err}");
+            process::exit(1);
+        })
+    };
+    zakuro::run_with_save_root(runtime_args, linked_code, None, Some(save_root));
 }
 
 #[cfg(test)]

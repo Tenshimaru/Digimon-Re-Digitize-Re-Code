@@ -202,7 +202,20 @@ Direct CLI flags (skipping the TUI):
 & ".\port\bin\Digimon Re-Digitize Re-Code.exe" --qr ".\port\data\qr\qr_06_storage_omegamon.png" --room "wss://colosseum.digimonrevival.com/ws/uds"
 ```
 
+### Finding your saves
+
+Press **Win + R** and open `%LOCALAPPDATA%\Digimon Re-Digitize Re-Code\data`. Re:Code keeps progress here across updates and moves.
+
+- In-game saves are in `user\savedata\00040000000AFC00`. Slots 1, 2 and 3 use `d00.bin`, `d01.bin` and `d02.bin`. Back up the entire `savedata` folder, including the format file.
+- Quick saves are in `states\00040000000AFC00`. Press F7 to load the selected slot. F5 writes a quick save.
+
+Re:Code looks for previous saves in the installation's data folder and earlier profile locations. It copies progress without replacing existing files or deleting the originals. If your old installation is elsewhere, close the game, back up both folders and run the updated executable alongside the old `data` folder before starting a new campaign.
+
+If you use `--data <dir>`, that folder holds a separate profile and skips automatic import. Launchers that supply this option manage their own backups. Use the launcher's **Saves** action to find those files.
+
 ### Controls & hotkeys
+
+In **Single Screen** with the HUD set to **Auto**, exploration shows the minimap. Activating the Digivice reveals the full touch controls. Press **3** to open the Digivice or tap **L3** to toggle the split view.
 
 | Input | Action |
 | :--- | :--- |
@@ -211,7 +224,7 @@ Direct CLI flags (skipping the TUI):
 | **Left-Click (PiP / Bottom Screen)** | Touch Digivice / inventory buttons directly |
 | **`3` / `4` / `5` / `6` / `7` / `8` / `9`** | Digivice, Items, Praise, Scold, Sleep, Area Map, Submenu Back |
 | **Controller `L3` (Tap / Hold + D-Pad, Y, X, B)** | Tap toggles Digivice split; hold `L3` + chord triggers touch actions |
-| **`F3`** | Toggle frame rate live (`60 FPS` / `30 FPS`) at `1.0x` game speed |
+| **`F3`** | Switch gameplay between 60 and 30 FPS. Movies use 30 FPS and restore the selected rate when playback ends. |
 | **`F4`** | Cycle single-screen PiP corner |
 | **`F6`** | Cycle HUD mode (`Auto` -> `Minimap` -> `PiP` -> `Deck` -> `Hidden`) |
 | **`F8`** | Toggle `InteractiveDeck` split |
