@@ -1,0 +1,110 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "Tenshimaru/Digimon-Re-Digitize-Re-Code",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your decrypted Japanese copy of Digimon World Re:Digitize Decode",
+      "formats": [
+        { "type": "file", "extensions": ["3ds", "cci", "cxi", "cia"] }
+      ],
+      "check": { "ids": ["00040000000AFC00"] }
+    }
+  ],
+  "start": {
+    "program": [
+      "games/digimon-redigitize-recode/Digimon Re-Digitize Re-Code.exe",
+      "Digimon Re-Digitize Re-Code.exe"
+    ],
+    "args": [
+      "{input:game}",
+      "--data", "{data}",
+      "--config", "{data}/recode_config.json",
+      "--no-tui"
+    ],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "format": "json",
+      "file": [{ "path": "{data}/recode_config.json" }],
+      "game_path": "rom_path",
+      "new": {
+        "language": "en",
+        "resolution_scale": "3",
+        "fps_60": "true",
+        "widescreen": "16:9",
+        "fullscreen": "false",
+        "button_prompts": "auto",
+        "volume": "1.0"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "language", "label": "Language", "group": "Game",
+      "choices": [
+        { "label": "English", "set": { "language": "en" } },
+        { "label": "Portuguese (Brazil)", "set": { "language": "pt" } },
+        { "label": "Spanish", "set": { "language": "es" } }
+      ],
+      "defaults": { "language": "en" }
+    },
+    {
+      "id": "resolution", "label": "Resolution scale", "group": "Display",
+      "choices": [
+        { "label": "1x", "set": { "resolution_scale": "1" } },
+        { "label": "2x", "set": { "resolution_scale": "2" } },
+        { "label": "3x", "set": { "resolution_scale": "3" } },
+        { "label": "4x", "set": { "resolution_scale": "4" } }
+      ],
+      "defaults": { "resolution_scale": "3" }
+    },
+    {
+      "id": "fps", "label": "Frame rate", "group": "Display",
+      "choices": [
+        { "label": "30 FPS", "set": { "fps_60": "false" } },
+        { "label": "60 FPS", "set": { "fps_60": "true" } }
+      ],
+      "defaults": { "fps_60": "true" }
+    },
+    {
+      "id": "aspect", "label": "Aspect ratio", "group": "Display",
+      "choices": [
+        { "label": "Original", "set": { "widescreen": "off" } },
+        { "label": "16:9", "set": { "widescreen": "16:9" } },
+        { "label": "21:9", "set": { "widescreen": "21:9" } }
+      ],
+      "defaults": { "widescreen": "16:9" }
+    },
+    {
+      "id": "fullscreen", "label": "Window mode", "group": "Display",
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "false" } },
+        { "label": "Fullscreen", "set": { "fullscreen": "true" } }
+      ],
+      "defaults": { "fullscreen": "false" }
+    },
+    {
+      "id": "prompts", "label": "Button prompts", "group": "Controls",
+      "choices": [
+        { "label": "Automatic", "set": { "button_prompts": "auto" } },
+        { "label": "Xbox", "set": { "button_prompts": "xbox" } },
+        { "label": "PlayStation", "set": { "button_prompts": "ps" } },
+        { "label": "Keyboard", "set": { "button_prompts": "kb" } }
+      ],
+      "defaults": { "button_prompts": "auto" }
+    },
+    {
+      "id": "volume", "label": "Volume", "group": "Audio",
+      "slider": { "key": "volume", "min": 0, "max": 1, "step": 0.05, "format": "%.2f" },
+      "defaults": { "volume": "1.0" }
+    }
+  ],
+  "saves": [
+    "{data}/user/savedata/00040000000AFC00",
+    "{data}/user/savedata/00040000000AFC00.format",
+    "{data}/states/00040000000AFC00"
+  ]
+}

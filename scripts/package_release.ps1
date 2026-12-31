@@ -87,6 +87,9 @@ $gameSubdir = Join-Path $stageDir 'games\digimon-redigitize-recode'
 $gameDataDir = Join-Path $gameSubdir 'data'
 New-Item -ItemType Directory -Path $stageDir, $gameSubdir, $gameDataDir -Force | Out-Null
 
+$recompLauncherManifest = Join-Path $repoRoot 'packaging\recomplauncher.json'
+Copy-Item -LiteralPath $recompLauncherManifest -Destination (Join-Path $stageDir 'recomplauncher.json')
+
 Write-Host "[1/6] Staging Digimon Revival launcher..."
 Copy-Item -LiteralPath $launcherExe -Destination (Join-Path $stageDir 'Digimon Revival.exe') -Force
 $catalogSrc = Join-Path $LauncherRoot 'games_catalog.json'
@@ -225,6 +228,7 @@ $otaStage = Join-Path 'F:\Temp' "recode-ota-stage-$PID"
 if (Test-Path -LiteralPath $otaStage) { Remove-Item -LiteralPath $otaStage -Recurse -Force }
 New-Item -ItemType Directory -Path (Join-Path $otaStage 'data\strings'), (Join-Path $otaStage 'data\qr'), (Join-Path $otaStage 'data\subtitles'), (Join-Path $otaStage 'data\mods\00040000000AFC00\textures') -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $gameSubdir 'Digimon Re-Digitize Re-Code.exe') -Destination (Join-Path $otaStage 'Digimon Re-Digitize Re-Code.exe') -Force
+Copy-Item -LiteralPath $recompLauncherManifest -Destination (Join-Path $otaStage 'recomplauncher.json')
 & robocopy $dstStrings (Join-Path $otaStage 'data\strings') /E /NFL /NDL /NJH /NJS /NP | Out-Null
 & robocopy (Join-Path $gameDataDir 'qr') (Join-Path $otaStage 'data\qr') /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if (Test-Path -LiteralPath (Join-Path $gameDataDir 'subtitles')) {
