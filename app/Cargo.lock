@@ -1112,7 +1112,7 @@ dependencies = [
 
 [[package]]
 name = "digimon-redigitize-recode"
-version = "0.2.33"
+version = "1.0.1"
 dependencies = [
  "flate2",
  "serde",
