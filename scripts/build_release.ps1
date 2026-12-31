@@ -7,6 +7,8 @@
     An authorized decrypted game image kept outside the checkout.
 .PARAMETER WorkDirectory
     A new scratch directory. The caller owns its cleanup after uploading the ZIP.
+.PARAMETER TexturePackPath
+    The existing localized HD texture directory matching the release checksum manifest.
 .PARAMETER Tag
     Optional release tag. Must equal v followed by the app package version.
 #>
@@ -14,6 +16,7 @@
 param(
     [Parameter(Mandatory)][string]$RomPath,
     [Parameter(Mandatory)][string]$WorkDirectory,
+    [string]$TexturePackPath = $env:RECODE_RELEASE_TEXTURES,
     [string]$Tag
 )
 
@@ -25,6 +28,13 @@ $rom = (Resolve-Path -LiteralPath $RomPath).ProviderPath
 $repoPrefix = [IO.Path]::GetFullPath($repoRoot).TrimEnd('\') + '\'
 if ($rom.StartsWith($repoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
     throw 'Keep the release ROM outside the clean checkout.'
+}
+if (-not $TexturePackPath -or -not (Test-Path -LiteralPath $TexturePackPath -PathType Container)) {
+    throw 'Set RECODE_RELEASE_TEXTURES or pass -TexturePackPath for the stable localized HD texture directory.'
+}
+$textures = (Resolve-Path -LiteralPath $TexturePackPath).ProviderPath
+if ($textures.StartsWith($repoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw 'Keep the release texture source outside the clean checkout.'
 }
 if (-not [Environment]::Is64BitProcess -or -not $IsWindows) {
     throw 'Standalone releases require Windows x64 PowerShell.'
@@ -59,6 +69,7 @@ foreach ($name in 'clang', 'llvm-ar', 'llvm-rc') {
 
 New-Item -ItemType Directory -Path $WorkDirectory | Out-Null
 $work = (Resolve-Path -LiteralPath $WorkDirectory).ProviderPath
+& (Join-Path $PSScriptRoot 'stage_release_textures.ps1') -TexturePackPath $textures
 $venv = Join-Path $work 'python'
 & python -m venv $venv
 if ($LASTEXITCODE -ne 0) { throw 'Failed to create the release Python environment.' }
@@ -125,6 +136,13 @@ try {
     foreach ($relative in @('fonts/ReCodeUI.ttf', 'strings/strings_en_shared.json', 'strings/strings_pt_shared.json', 'strings/strings_es_shared.json')) {
         if (-not (Test-Path -LiteralPath (Join-Path $env:RECOMP_DATA_DIR $relative) -PathType Leaf)) {
             throw "The packaged release did not restore embedded data: $relative"
+        }
+    }
+    foreach ($line in Get-Content -LiteralPath (Join-Path $repoRoot 'packaging/release-textures.sha256')) {
+        $parts = $line -split '  ', 2
+        $path = Join-Path $env:RECOMP_DATA_DIR "mods/00040000000AFC00/textures/$($parts[1])"
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -cne $parts[0]) {
+            throw "The packaged release did not restore a verified HD texture: $($parts[1])"
         }
     }
 }

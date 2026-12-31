@@ -22,6 +22,7 @@ jobs:
         shell: pwsh
     env:
       RECODE_RELEASE_ROM: ${{ vars.RECODE_RELEASE_ROM }}
+      RECODE_RELEASE_TEXTURES: ${{ vars.RECODE_RELEASE_TEXTURES }}
       RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
     steps:
       - name: Prepare isolated build directories
@@ -35,6 +36,13 @@ jobs:
           $checkout = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE).TrimEnd('\') + '\'
           if ($rom.StartsWith($checkout, [StringComparison]::OrdinalIgnoreCase)) {
             throw 'The release ROM must be outside the disposable checkout.'
+          }
+          if (-not $env:RECODE_RELEASE_TEXTURES -or -not (Test-Path -LiteralPath $env:RECODE_RELEASE_TEXTURES -PathType Container)) {
+            throw 'Set RECODE_RELEASE_TEXTURES to the stable localized HD texture directory on the release runner.'
+          }
+          $textures = (Resolve-Path -LiteralPath $env:RECODE_RELEASE_TEXTURES).ProviderPath
+          if ($textures.StartsWith($checkout, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'The release texture source must be outside the disposable checkout.'
           }
           $base = if (Test-Path -LiteralPath 'F:\') { 'F:\Temp' } else { $env:RUNNER_TEMP }
           $cache = if (Test-Path -LiteralPath 'F:\') { 'F:\AI_Cache' } else { Join-Path $env:RUNNER_TOOL_CACHE 'recode' }
@@ -58,7 +66,7 @@ jobs:
 
       - name: Compile, package, and boot the ZIP
         run: |
-          ./scripts/build_release.ps1 -RomPath $env:RECODE_RELEASE_ROM -WorkDirectory (Join-Path $env:RECODE_RELEASE_WORK 'build') -Tag $env:RELEASE_TAG
+          ./scripts/build_release.ps1 -RomPath $env:RECODE_RELEASE_ROM -TexturePackPath $env:RECODE_RELEASE_TEXTURES -WorkDirectory (Join-Path $env:RECODE_RELEASE_WORK 'build') -Tag $env:RELEASE_TAG
 
       - name: Upload standalone release
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -85,6 +93,15 @@ jobs:
           Remove-Item -LiteralPath $item.FullName -Recurse -Force
           $font = Join-Path $env:GITHUB_WORKSPACE 'port/data/fonts/ReCodeUI.ttf'
           if (Test-Path -LiteralPath $font -PathType Leaf) { Remove-Item -LiteralPath $font -Force }
+          $texturePath = Join-Path $env:GITHUB_WORKSPACE 'port/data/mods/00040000000AFC00/textures'
+          if (Test-Path -LiteralPath $texturePath -PathType Container) {
+            $textureItem = Get-Item -LiteralPath $texturePath
+            $workspacePrefix = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE).TrimEnd('\') + '\'
+            if (-not $textureItem.FullName.StartsWith($workspacePrefix, [StringComparison]::OrdinalIgnoreCase) -or $textureItem.FullName -ine [IO.Path]::GetFullPath($texturePath) -or ($textureItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+              throw 'Refusing to clean an unexpected staged texture directory.'
+            }
+            Remove-Item -LiteralPath $textureItem.FullName -Recurse -Force
+          }
 
   publish:
     needs: build

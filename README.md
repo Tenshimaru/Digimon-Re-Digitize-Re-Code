@@ -185,7 +185,7 @@ Bonus Modern 3D boss recordings: [boss_01_signpost_forest_greymon_modern.mp4](do
 
 ### Quick start (CLI or optional Launcher)
 
-In the [Releases](https://github.com/Tenshimaru/Digimon-Re-Digitize-Re-Code/releases/tag/v1.0.0) page, download **`Digimon-Re-Digitize-Re-Code-v1.0.0-win-x64.exe`** (open-source single self-contained executable with a guided TUI setup wizard and all runtime assets embedded). Just run it and follow the prompts to point to your decrypted `.3ds`/`.cci`/`.cxi` image.
+On the [Releases](https://github.com/Tenshimaru/Digimon-Re-Digitize-Re-Code/releases/latest) page, download **`Digimon-Re-Digitize-Re-Code-v1.0.1-win-x64.zip`**. Extract the ZIP and run `Digimon Re-Digitize Re-Code.exe`, then follow the setup prompts to select your decrypted `.3ds`/`.cci`/`.cxi` image. The executable includes the runtime data and localized HD UI textures. The ZIP also contains launcher metadata and legal notices.
 
 If you prefer an optional companion launcher for automatic updates and incremental per-species Modern 3D Models downloads, **`Digimon-Revival-v1.0.0-win-x64.exe`** is available separately on the [official website](https://digimonrevival.com/recode). Everything works standalone from the open-source CLI and repository without it.
 
