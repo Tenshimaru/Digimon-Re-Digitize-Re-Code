@@ -29,6 +29,8 @@
     Static library archiver assigned to AR (defaults to LLVM llvm-ar.exe).
 .PARAMETER Offline
     Pass --offline to Cargo when building Digimon Re-Digitize Re-Code.exe.
+.PARAMETER Locked
+    Require the checked-in Cargo lockfiles without resolving dependency updates.
 .PARAMETER KeepWorkDir
     Retain the scratch build directory after completion for inspection.
 .EXAMPLE
@@ -71,6 +73,9 @@ param(
     [switch]$Offline,
 
     [Parameter()]
+    [switch]$Locked,
+
+    [Parameter()]
     [switch]$KeepWorkDir
 )
 
@@ -96,6 +101,7 @@ if (-not (Test-Path -LiteralPath $RecompExe -PathType Leaf)) {
         $env:CARGO_TARGET_DIR = $recompTargetDir
         $env:CARGO_BUILD_JOBS = [string][Environment]::ProcessorCount
         $cargoArgs = @('build', '--release', '--manifest-path', $recompManifest)
+        if ($Locked) { $cargoArgs += '--locked' }
         if ($Offline) { $cargoArgs += '--offline' }
         & cargo @cargoArgs
         if ($LASTEXITCODE -ne 0) {
@@ -336,6 +342,7 @@ try {
     $cargoArgs.Add('--manifest-path')
     $cargoArgs.Add($resolvedManifest)
     $cargoArgs.Add('--release')
+    if ($Locked) { $cargoArgs.Add('--locked') }
     if ($Offline) {
         $cargoArgs.Add('--offline')
     }

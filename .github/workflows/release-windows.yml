@@ -1,0 +1,114 @@
+name: Windows standalone release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# The dedicated runner has a private local game input and must never run PR code.
+concurrency:
+  group: windows-standalone-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, Windows, X64, recode-release]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      RECODE_RELEASE_ROM: ${{ vars.RECODE_RELEASE_ROM }}
+      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+    steps:
+      - name: Prepare isolated build directories
+        id: prepare
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:RECODE_RELEASE_ROM -or -not (Test-Path -LiteralPath $env:RECODE_RELEASE_ROM -PathType Leaf)) {
+            throw 'Set RECODE_RELEASE_ROM to an authorized decrypted game image on the release runner.'
+          }
+          $rom = (Resolve-Path -LiteralPath $env:RECODE_RELEASE_ROM).ProviderPath
+          $checkout = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE).TrimEnd('\') + '\'
+          if ($rom.StartsWith($checkout, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'The release ROM must be outside the disposable checkout.'
+          }
+          $base = if (Test-Path -LiteralPath 'F:\') { 'F:\Temp' } else { $env:RUNNER_TEMP }
+          $cache = if (Test-Path -LiteralPath 'F:\') { 'F:\AI_Cache' } else { Join-Path $env:RUNNER_TOOL_CACHE 'recode' }
+          $work = Join-Path $base "recode-release-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $work) { throw 'Release scratch directory already exists.' }
+          New-Item -ItemType Directory -Path (Join-Path $work 'tmp') -Force | Out-Null
+          @{
+            RECODE_RELEASE_WORK = $work
+            TEMP = Join-Path $work 'tmp'
+            TMP = Join-Path $work 'tmp'
+            CARGO_HOME = Join-Path $cache 'cargo'
+            PIP_CACHE_DIR = Join-Path $cache 'pip'
+            PYTHONPYCACHEPREFIX = Join-Path $work 'pycache'
+          }.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" >> $env:GITHUB_ENV }
+
+      - name: Check out committed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          clean: true
+
+      - name: Compile, package, and boot the ZIP
+        run: |
+          ./scripts/build_release.ps1 -RomPath $env:RECODE_RELEASE_ROM -WorkDirectory (Join-Path $env:RECODE_RELEASE_WORK 'build') -Tag $env:RELEASE_TAG
+
+      - name: Upload standalone release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64-release
+          path: |
+            ${{ env.RECODE_RELEASE_WORK }}/dist/*.zip
+            ${{ env.RECODE_RELEASE_WORK }}/dist/*.zip.sha256
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+          retention-days: 7
+
+      - name: Remove private build intermediates
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = if (Test-Path -LiteralPath 'F:\') { 'F:\Temp' } else { $env:RUNNER_TEMP }
+          $expected = [IO.Path]::GetFullPath((Join-Path $base "recode-release-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"))
+          $item = Get-Item -LiteralPath $env:RECODE_RELEASE_WORK
+          if ($item.FullName -ine $expected -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Refusing to clean an unexpected release directory.'
+          }
+          Remove-Item -LiteralPath $item.FullName -Recurse -Force
+          $font = Join-Path $env:GITHUB_WORKSPACE 'port/data/fonts/ReCodeUI.ttf'
+          if (Test-Path -LiteralPath $font -PathType Leaf) { Remove-Item -LiteralPath $font -Force }
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64-release
+          path: release
+
+      - name: Verify checksum and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum --check --strict *.zip.sha256)
+          args=(--repo "$GH_REPO" --verify-tag --generate-notes --title "Digimon Re:Digitize Re:Code $RELEASE_TAG")
+          if [[ "${RELEASE_TAG%%+*}" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$RELEASE_TAG" release/*.zip release/*.zip.sha256 "${args[@]}"
